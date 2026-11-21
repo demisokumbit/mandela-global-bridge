@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CargoRouteImport } from './routes/cargo'
 import { Route as FlightsRouteImport } from './routes/flights'
 import { Route as JobsRouteImport } from './routes/jobs'
@@ -18,6 +19,11 @@ import { Route as VisaRouteImport } from './routes/visa'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CargoRoute = CargoRouteImport.update({
@@ -43,6 +49,7 @@ const VisaRoute = VisaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
@@ -65,14 +74,15 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cargo' | '/flights' | '/jobs' | '/visa'
+  fullPaths: '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cargo' | '/flights' | '/jobs' | '/visa'
-  id: '__root__' | '/' | '/cargo' | '/flights' | '/jobs' | '/visa'
+  to: '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
+  id: '__root__' | '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   CargoRoute: typeof CargoRoute
   FlightsRoute: typeof FlightsRoute
   JobsRoute: typeof JobsRoute
@@ -86,6 +96,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cargo': {
@@ -121,6 +138,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   CargoRoute: CargoRoute,
   FlightsRoute: FlightsRoute,
   JobsRoute: JobsRoute,
