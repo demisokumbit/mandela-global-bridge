@@ -7,7 +7,7 @@ import { WhatsAppForm } from "@/components/mandela/WhatsAppForm";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { useI18n } from "@/i18n";
-import { calcCargoTotal, formatAED } from "@/lib/mandela";
+import { cargoQuote, formatAED } from "@/lib/mandela";
 import { useAppData } from "@/lib/store";
 
 export const Route = createFileRoute("/cargo")({
@@ -32,7 +32,7 @@ function CargoPage() {
   const { data } = useAppData();
   const { cargo } = data;
   const [kg, setKg] = useState(10);
-  const total = calcCargoTotal(kg, cargo);
+  const total = cargoQuote(kg, "standard", cargo, data.settings).total;
 
   return (
     <div>
@@ -67,7 +67,7 @@ function CargoPage() {
             <div className="rounded-xl bg-muted p-3">
               <p className="text-muted-foreground">{t("cargo.rate")}</p>
               <p className="mt-0.5 font-bold">
-                {formatAED(cargo.ratePerKg)} <span className="font-normal">{t("cargo.perKg")}</span>
+                {formatAED(cargo.standardRatePerKg)} <span className="font-normal">{t("cargo.perKg")}</span>
               </p>
               {cargo.minKg > 0 && (
                 <p className="text-muted-foreground">{t("cargo.minimum", { kg: cargo.minKg })}</p>
@@ -78,7 +78,7 @@ function CargoPage() {
                 <Truck className="size-3.5" />
                 {t("cargo.delivery")}
               </p>
-              <p className="mt-0.5 font-bold">{cargo.deliveryDays}</p>
+              <p className="mt-0.5 font-bold">{cargo.standardDays}</p>
             </div>
           </div>
           <div className="bg-emerald-gradient mt-4 flex items-center justify-between rounded-2xl p-4 text-emerald-foreground">
@@ -133,7 +133,7 @@ function CargoPage() {
           }
           extraLines={() => [
             `• ${t("cargo.weight")}: ${Number.isFinite(kg) ? kg : 0} kg`,
-            `• ${t("cargo.estimateLine")}: ${formatAED(total)} (${formatAED(cargo.ratePerKg)} ${t("cargo.perKg")})`,
+            `• ${t("cargo.estimateLine")}: ${formatAED(total)} (${formatAED(cargo.standardRatePerKg)} ${t("cargo.perKg")})`,
           ]}
         />
       </div>

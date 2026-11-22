@@ -240,13 +240,13 @@ function AdminPage() {
               }}
             >
               <div className="space-y-1">
-                <Label htmlFor="rate">{t("admin.fields.ratePerKg")}</Label>
+                <Label htmlFor="rate">{t("admin.fields.standardRatePerKg")}</Label>
                 <Input
                   id="rate"
                   type="number"
                   step="0.5"
-                  value={cargo.ratePerKg}
-                  onChange={(e) => setCargo({ ...cargo, ratePerKg: Number(e.target.value) || 0 })}
+                  value={cargo.standardRatePerKg}
+                  onChange={(e) => setCargo({ ...cargo, standardRatePerKg: Number(e.target.value) || 0 })}
                 />
               </div>
               <div className="space-y-1">
@@ -259,11 +259,11 @@ function AdminPage() {
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="days">{t("admin.fields.deliveryDays")}</Label>
+                <Label htmlFor="days">{t("admin.fields.standardDays")}</Label>
                 <Input
                   id="days"
-                  value={cargo.deliveryDays}
-                  onChange={(e) => setCargo({ ...cargo, deliveryDays: e.target.value })}
+                  value={cargo.standardDays}
+                  onChange={(e) => setCargo({ ...cargo, standardDays: e.target.value })}
                 />
               </div>
               <Button type="submit" variant="emerald" className="w-full">
@@ -285,8 +285,8 @@ function AdminPage() {
             title={t("admin.visaPrices")}
             items={data.visaPrices}
             onChange={(visaPrices) => update({ visaPrices })}
-            summary={(p) => `${p.type} · AED ${p.price}`}
-            fields={[{ key: "type" }, { key: "price", type: "number" }, { key: "processing" }]}
+            summary={(p) => `${p.type} · AED ${p.officialFee}`}
+            fields={[{ key: "type" }, { key: "officialFee", type: "number" }, { key: "taxes", type: "number" }, { key: "processing" }]}
           />
         </TabsContent>
 

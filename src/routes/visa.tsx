@@ -7,7 +7,7 @@ import { PageHeader, Section } from "@/components/mandela/PageHeader";
 import { WhatsAppForm } from "@/components/mandela/WhatsAppForm";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useI18n } from "@/i18n";
-import { formatAED } from "@/lib/mandela";
+import { formatAED, visaQuote } from "@/lib/mandela";
 import { useAppData } from "@/lib/store";
 
 export const Route = createFileRoute("/visa")({
@@ -91,7 +91,7 @@ function VisaPage() {
                     {t("visa.processing")}: {p.processing}
                   </p>
                 </div>
-                <span className="shrink-0 font-display font-extrabold text-flag-red">{formatAED(p.price)}</span>
+                <span className="shrink-0 font-display font-extrabold text-flag-red">{formatAED(visaQuote(p, false, data.settings).total)}</span>
               </li>
             ))}
           </ul>
@@ -110,7 +110,7 @@ function VisaPage() {
               label: t("visa.visaType"),
               type: "select",
               required: true,
-              options: data.visaPrices.map((p) => `${p.type} (${formatAED(p.price)})`),
+              options: data.visaPrices.map((p) => `${p.type} (${formatAED(visaQuote(p, false, data.settings).total)})`),
             },
             { name: "nationality", label: t("visa.nationality"), required: true, placeholder: "Ethiopian" },
             { name: "passport", label: t("visa.passportNo") },

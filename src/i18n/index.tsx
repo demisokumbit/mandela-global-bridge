@@ -10,7 +10,7 @@ export type Messages = typeof en;
  * Language registry. To add a language: create ./locales/<code>.json with the same keys
  * as en.json, import it, and append one entry here. Missing keys fall back to English.
  */
-export const LANGUAGES: { code: string; label: string; name: string; messages: Messages }[] = [
+export const LANGUAGES: { code: string; label: string; name: string; messages: Record<string, unknown> }[] = [
   { code: "en", label: "EN", name: "English", messages: en },
   { code: "om", label: "ORO", name: "Afaan Oromoo", messages: om },
   { code: "am", label: "አማ", name: "አማርኛ", messages: am },
