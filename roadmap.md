@@ -1,0 +1,18 @@
+# Mandela Apps (Mandela Global Bridge) — roadmap
+
+- [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
+- [ ] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
+- [ ] Auto-save form drafts + "Resume unfinished draft" banner + "Edit details" on pending requests
+- [ ] Itemized quotes (base + official taxes + service fee) on flights, visa, cargo
+- [ ] MGB payment codes, third-party payer, receipt upload + transaction ID (duplicates blocked)
+- [ ] Digital invoice / e-ticket with QR, PAID & VERIFIED badge, print / PDF
+- [ ] Flights tiers (domestic/international, economy/business, urgent/advance)
+- [ ] Visa tiers (standard/express), anti-scam banner, 4-step tracker
+- [ ] Cargo tiers (express/standard), calculator, tracking lookup, QR legal trade manifest + prohibited checklist
+- [ ] Transparency hub: anonymous whistleblower portal, official verification links, partnership badge
+- [ ] Concierge "Fill it for me" + admin Assisted Requests workspace
+- [ ] Rates gallery, Laws & News hub, Documents & Requirements checklists
+- [ ] Moments feed with comments + admin moderation
+- [ ] Settings: language, privacy, 2FA toggle, privacy & refund policy, payment gateway readiness
+- [ ] Admin: bookings & receipt verification, price & route registry, live flight price checker, settings, analytics
+- [ ] om / am translations for all new text
