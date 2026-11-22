@@ -1,10 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 
 import { DATA_STORAGE_KEY, makeDefaultData, mergeStoredData, type AppData } from "./mandela";
 
+/**
+ * Local-first data repository. Every read/write goes through this provider so the storage
+ * backend (localStorage today) can be swapped for a cloud database in one place.
+ */
+type Patch = Partial<AppData> | ((prev: AppData) => Partial<AppData>);
+
 interface DataContextValue {
   data: AppData;
-  update: (patch: Partial<AppData>) => void;
+  hydrated: boolean;
+  update: (patch: Patch) => void;
   reset: () => void;
 }
 
@@ -12,6 +20,7 @@ const DataContext = createContext<DataContextValue | null>(null);
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AppData>(() => makeDefaultData());
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -20,15 +29,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     } catch {
       /* corrupted storage: keep defaults */
     }
+    setHydrated(true);
   }, []);
 
-  const update = useCallback((patch: Partial<AppData>) => {
+  const update = useCallback((patch: Patch) => {
     setData((prev) => {
-      const next = { ...prev, ...patch };
+      const next = { ...prev, ...(typeof patch === "function" ? patch(prev) : patch) };
       try {
         window.localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(next));
       } catch {
-        /* storage full or blocked */
+        toast.error("Storage is full on this device. Try a smaller photo.");
       }
       return next;
     });
@@ -39,7 +49,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setData(makeDefaultData());
   }, []);
 
-  return <DataContext.Provider value={{ data, update, reset }}>{children}</DataContext.Provider>;
+  return (
+    <DataContext.Provider value={{ data, hydrated, update, reset }}>{children}</DataContext.Provider>
+  );
 }
 
 export function useAppData() {
