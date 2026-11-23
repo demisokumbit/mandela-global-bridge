@@ -16,12 +16,12 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        emerald: "bg-emerald-gradient text-emerald-foreground shadow-card hover:brightness-110",
-        gold: "bg-gold-gradient text-gold-foreground shadow-gold hover:brightness-105",
-        red: "bg-red-gradient text-flag-red-foreground shadow-card hover:brightness-110",
-        charcoal: "bg-charcoal text-charcoal-foreground shadow-card hover:bg-charcoal-soft",
+        emerald: "bg-emerald text-emerald-foreground shadow-card hover:bg-emerald/90",
+        gold: "bg-gold text-gold-foreground shadow-card hover:bg-gold/90",
+        red: "bg-flag-red text-flag-red-foreground shadow-card hover:bg-flag-red/90",
+        charcoal: "bg-charcoal text-charcoal-foreground shadow-card hover:bg-charcoal/85",
         whatsapp:
-          "bg-whatsapp text-whatsapp-foreground shadow-card font-semibold hover:brightness-110 active:scale-[0.98]",
+          "bg-whatsapp text-whatsapp-foreground shadow-card font-semibold hover:bg-whatsapp/90 active:scale-[0.98]",
       },
       size: {
         default: "h-9 px-4 py-2",

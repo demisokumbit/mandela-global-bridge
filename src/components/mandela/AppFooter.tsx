@@ -14,14 +14,14 @@ export function AppFooter() {
   const [open, setOpen] = useState(false);
 
   return (
-    <footer className="mt-10 bg-charcoal text-charcoal-foreground">
+    <footer className="no-print mt-10 bg-slate text-slate-foreground">
       <div className="flag-stripe h-1" />
       <div className="space-y-5 px-5 py-7">
         <a
           href={whatsappUrl(t("app.name"))}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-3 rounded-2xl bg-charcoal-soft p-4 text-sm font-semibold"
+          className="flex items-center gap-3 rounded-2xl bg-slate-foreground/10 p-4 text-sm font-semibold"
         >
           <span className="grid size-10 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground">
             <WhatsAppIcon className="size-5" />
@@ -35,7 +35,7 @@ export function AppFooter() {
           <SunEmblem className="size-10" />
           <p className="text-xs leading-relaxed opacity-75">{t("app.footer")}</p>
         </div>
-        <div className="flex items-center justify-between border-t border-charcoal-soft pt-4 text-xs opacity-60">
+        <div className="flex items-center justify-between border-t border-slate-foreground/15 pt-4 text-xs opacity-60">
           <span>© 2026 {t("app.name")}</span>
           <button
             type="button"

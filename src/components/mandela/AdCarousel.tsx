@@ -45,13 +45,13 @@ export function AdCarousel() {
               onClick={() => setIndex(i)}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                i === active ? "w-5 bg-gold" : "w-1.5 bg-border",
+                i === active ? "w-5 bg-emerald" : "w-1.5 bg-border",
               )}
             />
           ))}
         </div>
       </div>
-      <div className="overflow-hidden rounded-3xl shadow-card">
+      <div className="overflow-hidden rounded-3xl border bg-card shadow-card">
         <div
           className="flex transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${active * 100}%)` }}
@@ -62,20 +62,22 @@ export function AdCarousel() {
               type="button"
               onClick={() => open(ad.link)}
               className={cn(
-                "kente relative flex min-h-32 w-full shrink-0 flex-col justify-between p-5 text-left",
-                toneClasses[ad.tone].tile,
+                "flex min-h-32 w-full shrink-0 flex-col justify-between border-l-[6px] p-5 text-left",
+                toneClasses[ad.tone].border,
               )}
             >
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 <span>{ad.partner}</span>
-                <span className="rounded-full bg-charcoal/25 px-2 py-0.5">{t("app.sponsored")}</span>
+                <span className={cn("rounded-full px-2 py-0.5", toneClasses[ad.tone].chip)}>
+                  {t("app.sponsored")}
+                </span>
               </div>
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div>
-                  <p className="font-display text-lg font-bold leading-snug">{ad.title}</p>
-                  <p className="mt-1 text-sm opacity-85">{ad.subtitle}</p>
+                  <p className="font-display text-lg font-bold leading-snug text-foreground">{ad.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{ad.subtitle}</p>
                 </div>
-                {ad.link && <ArrowUpRight className="size-6 shrink-0" />}
+                {ad.link && <ArrowUpRight className={cn("size-6 shrink-0", toneClasses[ad.tone].text)} />}
               </div>
             </button>
           ))}

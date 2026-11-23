@@ -16,7 +16,7 @@ export function LanguageSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("app.language")}
-        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/50 bg-charcoal-soft px-3 text-sm font-bold text-gold outline-none transition focus-visible:ring-2 focus-visible:ring-gold"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/60 bg-slate px-3 text-sm font-bold text-gold outline-none transition focus-visible:ring-2 focus-visible:ring-gold"
       >
         <Globe className="size-4" />
         {current.label}

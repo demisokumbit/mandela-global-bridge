@@ -2,25 +2,30 @@ import type { Tone } from "@/lib/mandela";
 
 export const TONES: Tone[] = ["emerald", "gold", "red", "charcoal"];
 
-export const toneClasses: Record<Tone, { tile: string; soft: string; accent: string }> = {
+/** Flag colors are used only for chips, icons, badges and borders — never behind body text. */
+export const toneClasses: Record<Tone, { chip: string; text: string; border: string; soft: string }> = {
   emerald: {
-    tile: "bg-emerald-gradient text-emerald-foreground",
-    soft: "bg-emerald-soft text-emerald",
-    accent: "text-gold",
+    chip: "bg-emerald text-emerald-foreground",
+    text: "text-emerald",
+    border: "border-emerald",
+    soft: "bg-emerald-soft",
   },
   gold: {
-    tile: "bg-gold-gradient text-gold-foreground",
-    soft: "bg-gold-soft text-gold-foreground",
-    accent: "text-flag-red",
+    chip: "bg-gold text-gold-foreground",
+    text: "text-gold-foreground",
+    border: "border-gold",
+    soft: "bg-gold-soft",
   },
   red: {
-    tile: "bg-red-gradient text-flag-red-foreground",
-    soft: "bg-flag-red-soft text-flag-red",
-    accent: "text-gold",
+    chip: "bg-flag-red text-flag-red-foreground",
+    text: "text-flag-red",
+    border: "border-flag-red",
+    soft: "bg-flag-red-soft",
   },
   charcoal: {
-    tile: "bg-charcoal-gradient text-charcoal-foreground",
-    soft: "bg-charcoal text-gold",
-    accent: "text-gold",
+    chip: "bg-charcoal text-gold",
+    text: "text-charcoal",
+    border: "border-charcoal",
+    soft: "bg-muted",
   },
 };

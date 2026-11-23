@@ -14,7 +14,10 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CargoRouteImport } from './routes/cargo'
 import { Route as FlightsRouteImport } from './routes/flights'
 import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as VisaRouteImport } from './routes/visa'
+import { Route as InvoiceCodeRouteImport } from './routes/invoice.$code'
+import { Route as PayCodeRouteImport } from './routes/pay.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,9 +44,24 @@ const JobsRoute = JobsRouteImport.update({
   path: '/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VisaRoute = VisaRouteImport.update({
   id: '/visa',
   path: '/visa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvoiceCodeRoute = InvoiceCodeRouteImport.update({
+  id: '/invoice/$code',
+  path: '/invoice/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayCodeRoute = PayCodeRouteImport.update({
+  id: '/pay/$code',
+  path: '/pay/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -53,7 +71,10 @@ export interface FileRoutesByFullPath {
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
+  '/invoice/$code': typeof InvoiceCodeRoute
+  '/pay/$code': typeof PayCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +82,10 @@ export interface FileRoutesByTo {
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
+  '/invoice/$code': typeof InvoiceCodeRoute
+  '/pay/$code': typeof PayCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,14 +94,45 @@ export interface FileRoutesById {
   '/cargo': typeof CargoRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
+  '/invoice/$code': typeof InvoiceCodeRoute
+  '/pay/$code': typeof PayCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/cargo'
+    | '/flights'
+    | '/jobs'
+    | '/track'
+    | '/visa'
+    | '/invoice/$code'
+    | '/pay/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
-  id: '__root__' | '/' | '/admin' | '/cargo' | '/flights' | '/jobs' | '/visa'
+  to:
+    | '/'
+    | '/admin'
+    | '/cargo'
+    | '/flights'
+    | '/jobs'
+    | '/track'
+    | '/visa'
+    | '/invoice/$code'
+    | '/pay/$code'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/cargo'
+    | '/flights'
+    | '/jobs'
+    | '/track'
+    | '/visa'
+    | '/invoice/$code'
+    | '/pay/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -86,7 +141,10 @@ export interface RootRouteChildren {
   CargoRoute: typeof CargoRoute
   FlightsRoute: typeof FlightsRoute
   JobsRoute: typeof JobsRoute
+  TrackRoute: typeof TrackRoute
   VisaRoute: typeof VisaRoute
+  InvoiceCodeRoute: typeof InvoiceCodeRoute
+  PayCodeRoute: typeof PayCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -126,11 +184,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JobsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/visa': {
       id: '/visa'
       path: '/visa'
       fullPath: '/visa'
       preLoaderRoute: typeof VisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invoice/$code': {
+      id: '/invoice/$code'
+      path: '/invoice/$code'
+      fullPath: '/invoice/$code'
+      preLoaderRoute: typeof InvoiceCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay/$code': {
+      id: '/pay/$code'
+      path: '/pay/$code'
+      fullPath: '/pay/$code'
+      preLoaderRoute: typeof PayCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -142,7 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   CargoRoute: CargoRoute,
   FlightsRoute: FlightsRoute,
   JobsRoute: JobsRoute,
+  TrackRoute: TrackRoute,
   VisaRoute: VisaRoute,
+  InvoiceCodeRoute: InvoiceCodeRoute,
+  PayCodeRoute: PayCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
