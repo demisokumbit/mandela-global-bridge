@@ -43,14 +43,13 @@ function Index() {
 
   return (
     <div className="space-y-6 pb-4">
-      <section className="bg-hero relative overflow-hidden px-5 pb-8 pt-7 text-charcoal-foreground">
-        <div className="bg-sun pointer-events-none absolute inset-x-0 bottom-0 h-48 opacity-40" />
+      <section className="relative overflow-hidden bg-slate px-5 pb-14 pt-7 text-slate-foreground">
         <div className="relative flex items-start justify-between gap-4">
           <div className="animate-rise-in">
             <p className="text-sm font-semibold text-gold">{t("home.greeting")}</p>
             <h1 className="mt-1 text-3xl font-extrabold leading-tight">{t("app.name")}</h1>
-            <p className="mt-2 max-w-60 text-sm opacity-80">{t("app.tagline")}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gold/60 bg-gold/15 px-3 py-1 text-xs font-bold text-gold">
+            <p className="mt-2 max-w-60 text-sm text-slate-muted">{t("app.tagline")}</p>
+            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
               <BadgeCheck className="size-4" />
               {t("app.verified")}
             </span>
@@ -75,14 +74,14 @@ function Index() {
               to={c.to}
               style={{ animationDelay: `${i * 70}ms` }}
               className={cn(
-                "kente animate-rise-in group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl p-4 shadow-card transition active:scale-[0.97]",
-                toneClasses[c.tone].tile,
+                "animate-rise-in group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl border border-t-4 bg-card p-4 text-card-foreground shadow-card transition active:scale-[0.97]",
+                toneClasses[c.tone].border,
               )}
             >
               <div
                 className={cn(
-                  "grid size-12 place-items-center rounded-2xl bg-charcoal/20 [&_svg]:size-6",
-                  c.tone === "charcoal" && "bg-gold/15 text-gold",
+                  "grid size-12 place-items-center rounded-2xl [&_svg]:size-6",
+                  toneClasses[c.tone].chip,
                 )}
               >
                 {c.icon}
@@ -91,7 +90,7 @@ function Index() {
                 <p className="font-display text-[15px] font-bold leading-tight">
                   {t(`cards.${c.key}.title`)}
                 </p>
-                <p className="mt-1 flex items-center gap-0.5 text-xs opacity-80">
+                <p className="mt-1 flex items-center gap-0.5 text-xs text-muted-foreground">
                   {t(`cards.${c.key}.desc`)}
                   <ChevronRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5" />
                 </p>
