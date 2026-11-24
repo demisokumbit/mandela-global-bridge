@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppFooter } from "@/components/mandela/AppFooter";
 import { AppHeader } from "@/components/mandela/AppHeader";
+import { BottomNav } from "@/components/mandela/BottomNav";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider } from "@/i18n";
 import { DataProvider } from "@/lib/store";
@@ -134,7 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <DataProvider>
-          <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background shadow-card">
+          <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-16 shadow-card">
             <AppHeader />
             <main className="flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
@@ -142,6 +143,7 @@ function RootComponent() {
             </main>
             <AppFooter />
           </div>
+          <BottomNav />
           <Toaster position="top-center" />
         </DataProvider>
       </I18nProvider>

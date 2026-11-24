@@ -12,8 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CargoRouteImport } from './routes/cargo'
+import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as FlightsRouteImport } from './routes/flights'
 import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as MomentsRouteImport } from './routes/moments'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as RatesRouteImport } from './routes/rates'
+import { Route as RequestsRouteImport } from './routes/requests'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as VisaRouteImport } from './routes/visa'
 import { Route as InvoiceCodeRouteImport } from './routes/invoice.$code'
@@ -34,6 +40,11 @@ const CargoRoute = CargoRouteImport.update({
   path: '/cargo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FlightsRoute = FlightsRouteImport.update({
   id: '/flights',
   path: '/flights',
@@ -42,6 +53,31 @@ const FlightsRoute = FlightsRouteImport.update({
 const JobsRoute = JobsRouteImport.update({
   id: '/jobs',
   path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MomentsRoute = MomentsRouteImport.update({
+  id: '/moments',
+  path: '/moments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RatesRoute = RatesRouteImport.update({
+  id: '/rates',
+  path: '/rates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestsRoute = RequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -69,8 +105,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
+  '/documents': typeof DocumentsRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/moments': typeof MomentsRoute
+  '/news': typeof NewsRoute
+  '/rates': typeof RatesRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
   '/invoice/$code': typeof InvoiceCodeRoute
@@ -80,8 +122,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
+  '/documents': typeof DocumentsRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/moments': typeof MomentsRoute
+  '/news': typeof NewsRoute
+  '/rates': typeof RatesRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
   '/invoice/$code': typeof InvoiceCodeRoute
@@ -92,8 +140,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
+  '/documents': typeof DocumentsRoute
   '/flights': typeof FlightsRoute
   '/jobs': typeof JobsRoute
+  '/moments': typeof MomentsRoute
+  '/news': typeof NewsRoute
+  '/rates': typeof RatesRoute
+  '/requests': typeof RequestsRoute
+  '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/visa': typeof VisaRoute
   '/invoice/$code': typeof InvoiceCodeRoute
@@ -105,8 +159,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cargo'
+    | '/documents'
     | '/flights'
     | '/jobs'
+    | '/moments'
+    | '/news'
+    | '/rates'
+    | '/requests'
+    | '/settings'
     | '/track'
     | '/visa'
     | '/invoice/$code'
@@ -116,8 +176,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cargo'
+    | '/documents'
     | '/flights'
     | '/jobs'
+    | '/moments'
+    | '/news'
+    | '/rates'
+    | '/requests'
+    | '/settings'
     | '/track'
     | '/visa'
     | '/invoice/$code'
@@ -127,8 +193,14 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cargo'
+    | '/documents'
     | '/flights'
     | '/jobs'
+    | '/moments'
+    | '/news'
+    | '/rates'
+    | '/requests'
+    | '/settings'
     | '/track'
     | '/visa'
     | '/invoice/$code'
@@ -139,8 +211,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   CargoRoute: typeof CargoRoute
+  DocumentsRoute: typeof DocumentsRoute
   FlightsRoute: typeof FlightsRoute
   JobsRoute: typeof JobsRoute
+  MomentsRoute: typeof MomentsRoute
+  NewsRoute: typeof NewsRoute
+  RatesRoute: typeof RatesRoute
+  RequestsRoute: typeof RequestsRoute
+  SettingsRoute: typeof SettingsRoute
   TrackRoute: typeof TrackRoute
   VisaRoute: typeof VisaRoute
   InvoiceCodeRoute: typeof InvoiceCodeRoute
@@ -170,6 +248,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CargoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/flights': {
       id: '/flights'
       path: '/flights'
@@ -182,6 +267,41 @@ declare module '@tanstack/react-router' {
       path: '/jobs'
       fullPath: '/jobs'
       preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moments': {
+      id: '/moments'
+      path: '/moments'
+      fullPath: '/moments'
+      preLoaderRoute: typeof MomentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rates': {
+      id: '/rates'
+      path: '/rates'
+      fullPath: '/rates'
+      preLoaderRoute: typeof RatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/requests': {
+      id: '/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof RequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -219,8 +339,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   CargoRoute: CargoRoute,
+  DocumentsRoute: DocumentsRoute,
   FlightsRoute: FlightsRoute,
   JobsRoute: JobsRoute,
+  MomentsRoute: MomentsRoute,
+  NewsRoute: NewsRoute,
+  RatesRoute: RatesRoute,
+  RequestsRoute: RequestsRoute,
+  SettingsRoute: SettingsRoute,
   TrackRoute: TrackRoute,
   VisaRoute: VisaRoute,
   InvoiceCodeRoute: InvoiceCodeRoute,
