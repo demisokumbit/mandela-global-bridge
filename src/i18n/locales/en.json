@@ -674,5 +674,22 @@
     "phone": "Phone",
     "convertNote": "Ask the exchange to pay out in AED. Your SAR/KWD converts to AED; the AED total must arrive in full.",
     "writeCode": "Always write your MGB code as the reference."
+  },
+  "ads": {
+    "a1": {
+      "partner": "Mandela Cargo",
+      "title": "Ship to Ethiopia from AED 16/kg",
+      "subtitle": "Express in 1–3 days or economy in 1–3 weeks"
+    },
+    "a2": {
+      "partner": "Partner Travel",
+      "title": "Dubai → Addis, 4 airlines compared",
+      "subtitle": "Every fee shown up front"
+    },
+    "a3": {
+      "partner": "Visa Desk",
+      "title": "UAE Tourist Visa, tracked step by step",
+      "subtitle": "Honest prices, no middlemen"
+    }
   }
 }

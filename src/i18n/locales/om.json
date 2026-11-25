@@ -239,5 +239,22 @@
     "phone": "Bilbila",
     "convertNote": "AED'n akka kaffalamu gaafadhaa. SAR/KWD keessan gara AED jijjiirama.",
     "writeCode": "Koodii MGB keessan akka ragaatti barreessaa."
+  },
+  "ads": {
+    "a1": {
+      "partner": "Mandela Kaargoo",
+      "title": "Gara Itoophiyaatti AED 16/kg irraa ergi",
+      "subtitle": "Ariifataa guyyaa 1–3 ykn idilee torban 1–3"
+    },
+    "a2": {
+      "partner": "Imala Michuu",
+      "title": "Dubai → Finfinnee, daandii qilleensaa 4 wal bira qabaman",
+      "subtitle": "Kaffaltiin hundi dursee mul'ata"
+    },
+    "a3": {
+      "partner": "Deeskii Viizaa",
+      "title": "Viizaa Turistii UAE, tarkaanfii tarkaanfiin hordofame",
+      "subtitle": "Gatii amanamaa, giddu-galeessa malee"
+    }
   }
 }

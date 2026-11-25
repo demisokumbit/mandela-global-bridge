@@ -3,7 +3,10 @@ import { useRouter } from "@tanstack/react-router";
 import { ArrowUpRight, Megaphone } from "lucide-react";
 
 import { useI18n } from "@/i18n";
+import { makeDefaultData } from "@/lib/mandela";
 import { useAppData } from "@/lib/store";
+
+const DEFAULT_ADS = makeDefaultData().ads;
 import { cn } from "@/lib/utils";
 import { toneClasses } from "./tones";
 
@@ -19,6 +22,12 @@ export function AdCarousel() {
     const id = window.setInterval(() => setIndex((i) => (i + 1) % ads.length), 4500);
     return () => window.clearInterval(id);
   }, [ads.length]);
+
+  /** Built-in ads follow the language; owner-edited text is shown as written. */
+  const loc = (ad: (typeof ads)[number], field: "partner" | "title" | "subtitle") => {
+    const def = DEFAULT_ADS.find((d) => d.id === ad.id);
+    return def && def[field] === ad[field] ? t(`ads.${ad.id}.${field}`) : ad[field];
+  };
 
   if (!ads.length) return null;
   const active = Math.min(index, ads.length - 1);
@@ -67,15 +76,15 @@ export function AdCarousel() {
               )}
             >
               <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                <span>{ad.partner}</span>
+                <span>{loc(ad, "partner")}</span>
                 <span className={cn("rounded-full px-2 py-0.5", toneClasses[ad.tone].chip)}>
                   {t("app.sponsored")}
                 </span>
               </div>
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div>
-                  <p className="font-display text-lg font-bold leading-snug text-foreground">{ad.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{ad.subtitle}</p>
+                  <p className="font-display text-lg font-bold leading-snug text-foreground">{loc(ad, "title")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{loc(ad, "subtitle")}</p>
                 </div>
                 {ad.link && <ArrowUpRight className={cn("size-6 shrink-0", toneClasses[ad.tone].text)} />}
               </div>
