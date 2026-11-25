@@ -53,3 +53,10 @@ describe("Mandela Apps rules", () => {
     expect(whatsappUrl("hi")).toContain("wa.me/971558759646");
   });
 });
+
+import { convertAED as _conv } from "@/lib/mandela";
+describe("GCC conversion", () => {
+  it("converts AED 100 to SAR and KWD at the configured rates", () => {
+    expect(_conv(100, { sarPerAed: 1.02, kwdPerAed: 0.084 })).toEqual({ sar: 102, kwd: 8.4 });
+  });
+});

@@ -90,6 +90,13 @@ export interface Settings {
   accountNumber: string;
   iban: string;
   mobileMoney: string;
+  /** Approximate FX: 1 AED in SAR / KWD (display only). */
+  sarPerAed: number;
+  kwdPerAed: number;
+  remitName: string;
+  remitCountry: string;
+  remitCity: string;
+  remitPhone: string;
   flightServiceFee: number;
   visaServiceFee: number;
   cargoServiceFee: number;
@@ -313,6 +320,16 @@ export function formatAED(value: number): string {
   return `AED ${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 }
 
+/** Approximate GCC conversions of an AED amount (display only; payment is settled in AED). */
+export function convertAED(value: number, rates: { sarPerAed: number; kwdPerAed: number }) {
+  return { sar: Math.round(value * rates.sarPerAed * 100) / 100, kwd: Math.round(value * rates.kwdPerAed * 1000) / 1000 };
+}
+
+export function formatGCC(value: number, rates: { sarPerAed: number; kwdPerAed: number }): string {
+  const c = convertAED(value, rates);
+  return `≈ SAR ${c.sar.toLocaleString("en-US", { maximumFractionDigits: 2 })} · KWD ${c.kwd.toLocaleString("en-US", { maximumFractionDigits: 3 })}`;
+}
+
 /** Text encoded into invoice / manifest QR codes: readable offline by any scanner. */
 export function verificationPayload(b: Booking): string {
   const lines = [
@@ -348,6 +365,12 @@ export function makeDefaultSettings(): Settings {
     accountNumber: "1015 0000 0000",
     iban: "AE00 0260 0010 1500 0000 000",
     mobileMoney: "Telebirr: +251 900 000 000",
+    sarPerAed: 1.02,
+    kwdPerAed: 0.084,
+    remitName: "Mandela Global Bridge",
+    remitCountry: "UAE",
+    remitCity: "Dubai",
+    remitPhone: "+971558759646",
     flightServiceFee: 75,
     visaServiceFee: 100,
     cargoServiceFee: 25,

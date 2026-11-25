@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Copy, FileText, Landmark, Radar, ReceiptText } from "lucide-react";
+import { Copy, FileText, Globe, Landmark, Radar, ReceiptText } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/i18n";
-import { formatAED, isDuplicateTxn, whatsappUrl } from "@/lib/mandela";
+import { formatAED, formatGCC, isDuplicateTxn, whatsappUrl } from "@/lib/mandela";
 import { useAppData } from "@/lib/store";
 
 export const Route = createFileRoute("/pay/$code")({
@@ -143,6 +143,32 @@ function PayPage() {
             ))}
         </dl>
         <p className="mt-3 text-xs font-semibold text-flag-red">{t("pay.onlyOfficial")}</p>
+      </Section>
+
+      <Section title={t("gcc.gccTitle")} icon={<Globe className="text-gold" />}>
+        <div className="space-y-3 text-sm">
+          <div className="rounded-2xl border p-3">
+            <p className="font-bold">{t("gcc.optBank")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t("gcc.optBankHint")}</p>
+            <dl className="mt-2 divide-y">
+              {([[t("pay.bank"), s.bankName], [t("pay.accountName"), s.accountName], [t("pay.iban"), s.iban], [t("gcc.country"), "UAE"]] as const).map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 py-1.5"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-mono font-semibold">{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div className="rounded-2xl border p-3">
+            <p className="font-bold">{t("gcc.optRemit")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t("gcc.optRemitHint")}</p>
+            <dl className="mt-2 divide-y">
+              {([[t("gcc.fullName"), s.remitName], [t("gcc.country"), s.remitCountry], [t("gcc.city"), s.remitCity], [t("gcc.phone"), s.remitPhone]] as const).map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 py-1.5"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-mono font-semibold">{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <p className="rounded-xl border border-gold p-3 text-xs font-semibold">
+            {t("gcc.convertNote")} {formatAED(booking.quote.total)} ({formatGCC(booking.quote.total, s)}). {t("gcc.writeCode")}
+          </p>
+        </div>
       </Section>
 
       {canUpload && (

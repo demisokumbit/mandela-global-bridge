@@ -17,10 +17,22 @@
     "tapHint": "Jalqabuuf kaardii tuqi"
   },
   "cards": {
-    "cargo": { "title": "Geejjiba Meeshaa", "desc": "Gatii kg fi unka ergaa" },
-    "flights": { "title": "Tikeetii Xiyyaaraa", "desc": "Daandii xiyyaaraa 4 wal bira qabi" },
-    "visa": { "title": "Hojii Viizaa", "desc": "Tartiiba, sanadoota fi gatii" },
-    "jobs": { "title": "Hojii fi Ejensiiwwan", "desc": "Qajeelfama, marsariitii fi galmee" }
+    "cargo": {
+      "title": "Geejjiba Meeshaa",
+      "desc": "Gatii kg fi unka ergaa"
+    },
+    "flights": {
+      "title": "Tikeetii Xiyyaaraa",
+      "desc": "Daandii xiyyaaraa 4 wal bira qabi"
+    },
+    "visa": {
+      "title": "Hojii Viizaa",
+      "desc": "Tartiiba, sanadoota fi gatii"
+    },
+    "jobs": {
+      "title": "Hojii fi Ejensiiwwan",
+      "desc": "Qajeelfama, marsariitii fi galmee"
+    }
   },
   "common": {
     "sendWhatsApp": "WhatsApp'n ergi",
@@ -114,11 +126,26 @@
     "subtitle": "UAE keessatti nageenyaan hojjedhu",
     "guideTitle": "Qajeelfama hojii tartiibaan",
     "guide": [
-      { "title": "CV kee qopheessi", "desc": "Fuula tokko, suuraa ifaa, bilbilaa fi WhatsApp." },
-      { "title": "Sanadoota kee qopheessi", "desc": "Paaspoortii, ragaa barnootaa fi fuula viizaa iskaanii godhi." },
-      { "title": "Marsariitii amanamoo irratti iyyadhu", "desc": "Marsariitii fi ejensii mirkanaa'an qofa fayyadami." },
-      { "title": "Af-gaaffii fi xalayaa waadaa", "desc": "Af-gaaffiif gonkumaa hin kaffaliin. Waadaa sirriitti dubbisi." },
-      { "title": "Waliigaltee kee MOHRE irratti mirkaneessi", "desc": "Hayyamni hojii fi waliigalteen kee galmaa'uu isaa mirkaneessi." }
+      {
+        "title": "CV kee qopheessi",
+        "desc": "Fuula tokko, suuraa ifaa, bilbilaa fi WhatsApp."
+      },
+      {
+        "title": "Sanadoota kee qopheessi",
+        "desc": "Paaspoortii, ragaa barnootaa fi fuula viizaa iskaanii godhi."
+      },
+      {
+        "title": "Marsariitii amanamoo irratti iyyadhu",
+        "desc": "Marsariitii fi ejensii mirkanaa'an qofa fayyadami."
+      },
+      {
+        "title": "Af-gaaffii fi xalayaa waadaa",
+        "desc": "Af-gaaffiif gonkumaa hin kaffaliin. Waadaa sirriitti dubbisi."
+      },
+      {
+        "title": "Waliigaltee kee MOHRE irratti mirkaneessi",
+        "desc": "Hayyamni hojii fi waliigalteen kee galmaa'uu isaa mirkaneessi."
+      }
     ],
     "docsTitle": "Sanadoota barbaachisan",
     "docs": [
@@ -198,5 +225,19 @@
     "visaSteps": "Tartiiba viizaa",
     "visaPrices": "Gatii viizaa",
     "cargoSettings": "Gatii geejjibaa"
+  },
+  "gcc": {
+    "approx": "Tilmaama, Saawudii fi Kuweetiif. AED'n kaffaltu.",
+    "gccTitle": "Saawudii ykn Kuweetii irraa kaffaluu (GCC)",
+    "optBank": "Filannoo 1 — Baankii UAE (IBAN)",
+    "optBankHint": "Herrega UAE kanatti ergaa. Maallaqa fudhatu AED filadhaa.",
+    "optRemit": "Filannoo 2 — Maallaqa jijjiirraa / ergaa",
+    "optRemitHint": "Mana jijjiirraa kamirraayyuu kanatti ergaa:",
+    "fullName": "Maqaa guutuu",
+    "country": "Biyya",
+    "city": "Magaalaa",
+    "phone": "Bilbila",
+    "convertNote": "AED'n akka kaffalamu gaafadhaa. SAR/KWD keessan gara AED jijjiirama.",
+    "writeCode": "Koodii MGB keessan akka ragaatti barreessaa."
   }
 }

@@ -660,5 +660,19 @@
     "clearData": "Clear my data on this device",
     "clearConfirm": "Delete all your drafts, requests and checklists on this device?",
     "cleared": "Your data was cleared."
+  },
+  "gcc": {
+    "approx": "Approximate, for Saudi Arabia & Kuwait. You pay in AED.",
+    "gccTitle": "Paying from Saudi Arabia or Kuwait (GCC)",
+    "optBank": "Option 1 — UAE bank transfer (IBAN)",
+    "optBankHint": "Send an international transfer to this UAE account. Choose AED as the receiving currency.",
+    "optRemit": "Option 2 — Exchange / remittance transfer",
+    "optRemitHint": "At any exchange house (Al Rajhi, Enjaz, Tahweel Al Rajhi, Al Mulla, BEC…), send to:",
+    "fullName": "Full name",
+    "country": "Country",
+    "city": "City",
+    "phone": "Phone",
+    "convertNote": "Ask the exchange to pay out in AED. Your SAR/KWD converts to AED; the AED total must arrive in full.",
+    "writeCode": "Always write your MGB code as the reference."
   }
 }

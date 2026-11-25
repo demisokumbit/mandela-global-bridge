@@ -1,10 +1,12 @@
 import { ShieldCheck } from "lucide-react";
 
 import { useI18n } from "@/i18n";
-import { formatAED, type Quote } from "@/lib/mandela";
+import { useAppData } from "@/lib/store";
+import { formatAED, formatGCC, type Quote } from "@/lib/mandela";
 
 export function QuoteBreakdown({ quote, compact = false }: { quote: Quote; compact?: boolean }) {
   const { t } = useI18n();
+  const { data } = useAppData();
   const rows: [string, number][] = [
     [t("quote.base"), quote.base],
     [t("quote.taxes"), quote.taxes],
@@ -29,6 +31,10 @@ export function QuoteBreakdown({ quote, compact = false }: { quote: Quote; compa
           <dd aria-live="polite" className="font-display text-lg font-extrabold tabular-nums">
             {formatAED(quote.total)}
           </dd>
+        </div>
+        <div className="bg-slate px-4 pb-3 text-right text-slate-foreground">
+          <p className="text-sm font-semibold tabular-nums">{formatGCC(quote.total, data.settings)}</p>
+          <p className="text-[11px] text-slate-muted">{t("gcc.approx")}</p>
         </div>
       </dl>
       {!compact && (
