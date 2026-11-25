@@ -9,12 +9,26 @@
     "language": "ቋንቋ",
     "admin": "አስተዳዳሪ",
     "footer": "አብረን እንነሳለን። በUAE ያለውን ማህበረሰባችንን እናገለግላለን።",
-    "whatsappHelp": "ጥያቄ አለዎት? በWhatsApp ያናግሩን"
+    "whatsappHelp": "ጥያቄ አለዎት? በWhatsApp ያናግሩን",
+    "brand": "Mandela Global Bridge",
+    "partnership": "Institutional & Government Partnership Ready",
+    "support": "ቀጥታ ድጋፍ",
+    "supportMessage": "Hello Mandela Global Bridge, I need support.",
+    "supportId": "My Booking/Payment ID: {code}",
+    "localNote": "Saved on this device."
   },
   "home": {
     "greeting": "ሰላም! እንኳን ደህና መጡ",
     "servicesTitle": "አገልግሎቶቻችን",
-    "tapHint": "ለመጀመር ካርድ ይንኩ"
+    "tapHint": "ለመጀመር ካርድ ይንኩ",
+    "conciergeTitle": "እገዛ ይፈልጋሉ?",
+    "conciergeText": "Let our team fill it for you — just your name, phone and ID photo.",
+    "conciergeCta": "ለእኔ ይሙሉልኝ",
+    "miniApps": "አነስተኛ መተግበሪያዎች",
+    "trustTitle": "Trust & tools",
+    "resumeTitle": "Resume unfinished draft",
+    "resume": "ይቀጥሉ",
+    "discard": "ይሰርዙ"
   },
   "cards": {
     "cargo": {
@@ -32,6 +46,30 @@
     "jobs": {
       "title": "ስራ እና ኤጀንሲዎች",
       "desc": "መመሪያ፣ ድረገጾች እና ምዝገባ"
+    },
+    "moments": {
+      "title": "ቅጽበቶች",
+      "desc": "ታሪኮች እና ማድረሶች"
+    },
+    "rates": {
+      "title": "Rates Gallery",
+      "desc": "ሁሉም ዋጋዎች በዝርዝር"
+    },
+    "transparency": {
+      "title": "Transparency Hub",
+      "desc": "Report bribery & verify"
+    },
+    "news": {
+      "title": "Laws & News",
+      "desc": "መብቶችዎን ይወቁ"
+    },
+    "documents": {
+      "title": "ሰነዶች",
+      "desc": "የመስፈርቶች ዝርዝር"
+    },
+    "track": {
+      "title": "ክትትል",
+      "desc": "Visa, cargo & bookings"
     }
   },
   "common": {
@@ -42,7 +80,23 @@
     "select": "ይምረጡ…",
     "indicative": "ዋጋዎቹ ግምታዊ ናቸው። የመጨረሻው ዋጋ በWhatsApp ይረጋገጣል።",
     "requestHeader": "ከMandela Apps አዲስ ጥያቄ",
-    "open": "ክፈት"
+    "open": "ክፈት",
+    "submit": "ያስገቡ",
+    "close": "ዝጋ",
+    "copy": "ቅዳ",
+    "copied": "ተቀድቷል",
+    "draftRestored": "Unfinished draft restored.",
+    "discardDraft": "Discard draft",
+    "autosaved": "Auto-saved as you type",
+    "uploadPhoto": "Upload photo",
+    "changePhoto": "Change photo",
+    "photoRequired": "Please upload a photo.",
+    "optional": "አማራጭ",
+    "quickSettings": "Quick settings",
+    "notFound": "Not found on this device.",
+    "status": "ሁኔታ",
+    "date": "ቀን",
+    "all": "ሁሉም"
   },
   "cargo": {
     "title": "ጭነት እና መላኪያ",
@@ -79,7 +133,22 @@
     "toCity": "መድረሻ ከተማ (ኢትዮጵያ)",
     "receiver": "የተቀባይ ስም እና ስልክ",
     "items": "የእቃዎች መግለጫ",
-    "estimateLine": "ግምታዊ ዋጋ"
+    "estimateLine": "ግምታዊ ዋጋ",
+    "tier": "Shipping tier",
+    "express": "Express Air Cargo",
+    "standard": "Standard Economy",
+    "trackTitle": "Live tracking lookup",
+    "prohibitedTitle": "Prohibited & contraband items",
+    "prohibitedConfirm": "Tick every item to confirm your shipment contains none of them.",
+    "prohibitedError": "Please confirm every prohibited item.",
+    "manifestTitle": "Legal trade manifest",
+    "senderId": "Sender passport / Emirates ID no.",
+    "receiverName": "Receiver full name",
+    "receiverId": "Receiver ID / Kebele ID no.",
+    "receiverPhone": "Receiver phone",
+    "categories": "Item categories",
+    "declaredValue": "Declared value (AED)",
+    "billable": "Billable weight"
   },
   "flights": {
     "title": "የበረራ ትኬቶች",
@@ -98,7 +167,19 @@
     "to": "ወደ",
     "date": "የጉዞ ቀን",
     "passengers": "ተሳፋሪዎች",
-    "empty": "እስካሁን አየር መንገድ አልተመዘገበም።"
+    "empty": "እስካሁን አየር መንገድ አልተመዘገበም።",
+    "scope": "Trip",
+    "international": "ዓለም አቀፍ",
+    "domestic": "የአገር ውስጥ",
+    "cabin": "Cabin",
+    "economy": "ኢኮኖሚ",
+    "business": "ቢዝነስ",
+    "speed": "Booking speed",
+    "urgent": "Urgent (1–3 days)",
+    "advance": "Advance (1–2 weeks)",
+    "route": "Route",
+    "selectAirline": "Select this airline",
+    "selected": "ተመርጧል"
   },
   "visa": {
     "title": "የቪዛ ሂደት",
@@ -119,7 +200,14 @@
     "visaType": "የቪዛ አይነት",
     "nationality": "ዜግነት",
     "passportNo": "የፓስፖርት ቁጥር",
-    "date": "የታቀደ የጉዞ ቀን"
+    "date": "የታቀደ የጉዞ ቀን",
+    "speed": "Processing tier",
+    "standard": "መደበኛ",
+    "express": "ፈጣን",
+    "expressNote": "Express is subject to official immigration rules.",
+    "scamTitle": "Anti-scam warning",
+    "scamText": "No one can guarantee a visa. Never pay cash to middlemen or personal accounts. Pay only to our official account with your MGB code and get a digital invoice.",
+    "trackerTitle": "Visa tracker"
   },
   "jobs": {
     "title": "ስራ እና ኤጀንሲዎች",
@@ -169,7 +257,8 @@
     "desiredJob": "የሚፈልጉት ስራ",
     "experience": "የልምድ ዓመታት",
     "visaStatus": "የአሁኑ የቪዛ ሁኔታ",
-    "location": "የአሁኑ ከተማ"
+    "location": "የአሁኑ ከተማ",
+    "verifyTitle": "Verify on official portals"
   },
   "admin": {
     "title": "የአስተዳዳሪ ፓነል",
@@ -195,7 +284,15 @@
       "cargo": "ጭነት",
       "visa": "ቪዛ",
       "jobs": "ስራ",
-      "ads": "ማስታወቂያ"
+      "ads": "ማስታወቂያ",
+      "dashboard": "Dashboard",
+      "bookings": "ቦታ ማስያዣዎች",
+      "assisted": "Assisted",
+      "prices": "ዋጋዎች",
+      "moments": "ቅጽበቶች",
+      "news": "ዜናዎች",
+      "reports": "ሪፖርቶች",
+      "settings": "ቅንብሮች"
     },
     "fields": {
       "name": "ስም",
@@ -220,11 +317,90 @@
       "partner": "የአጋር ስም",
       "subtitle": "ንዑስ ርዕስ",
       "link": "ሊንክ (URL ወይም ገጽ)",
-      "tone": "ቀለም"
+      "tone": "ቀለም",
+      "businessPrice": "Business price (AED)",
+      "taxes": "Official taxes (AED)",
+      "officialFee": "Official fee (AED)",
+      "from": "ከ",
+      "to": "ወደ",
+      "scope": "Scope (international/domestic)",
+      "adjust": "Price adjustment (AED)",
+      "expressRatePerKg": "Express rate per kg (AED)",
+      "standardRatePerKg": "Standard rate per kg (AED)",
+      "expressDays": "Express delivery time",
+      "standardDays": "Standard delivery time",
+      "kind": "Type (law/news)",
+      "body": "ጽሑፍ",
+      "source": "ምንጭ",
+      "date": "ቀን",
+      "whatsappNumber": "WhatsApp number",
+      "bankName": "Bank name",
+      "accountName": "Account name",
+      "accountNumber": "Account number",
+      "iban": "IBAN",
+      "mobileMoney": "Mobile money",
+      "flightServiceFee": "Flight service fee (AED)",
+      "visaServiceFee": "Visa service fee (AED)",
+      "cargoServiceFee": "Cargo service fee (AED)",
+      "urgentFlightFee": "Urgent flight surcharge (AED)",
+      "expressVisaFee": "Express visa surcharge (AED)",
+      "cargoTaxPercent": "Cargo tax / VAT (%)"
     },
     "visaSteps": "የቪዛ ደረጃዎች",
     "visaPrices": "የቪዛ ዋጋዎች",
-    "cargoSettings": "የጭነት ዋጋ"
+    "cargoSettings": "የጭነት ዋጋ",
+    "next": "ቀጣይ",
+    "secondCode": "Enter your second security code",
+    "wrongSecond": "Wrong security code.",
+    "analytics": "Operator analytics",
+    "analyticsNote": "Counts data on this device. Ready to connect to a cloud database.",
+    "totalUsers": "ደንበኞች",
+    "totalRequests": "ጥያቄዎች",
+    "pendingReview": "Receipts to verify",
+    "revenue": "Verified revenue",
+    "revenueBy": "Revenue by category",
+    "priceChecker": "Live flight price checker",
+    "priceCheckerNote": "Visible to admin only.",
+    "from": "ከ",
+    "to": "ወደ",
+    "date": "ቀን",
+    "routes": "መስመሮች",
+    "airlines": "አየር መንገዶች",
+    "verifyChecklist": "Verify receipt",
+    "checks": [
+      "Amount matches the quote total",
+      "Name matches traveler or payer",
+      "Transaction ID is unique and valid",
+      "Receipt looks original (not edited)"
+    ],
+    "approve": "Approve & generate digital invoice",
+    "reject": "Reject fake receipt",
+    "rejectReason": "Reason for rejection",
+    "sendInvoice": "Send invoice to WhatsApp",
+    "stage": "Tracking stage",
+    "duplicate": "Duplicate transaction ID!",
+    "noReceipt": "No receipt yet.",
+    "assistedTitle": "Assisted requests",
+    "complete": "Complete form & create code",
+    "completed": "ተጠናቋል",
+    "viewId": "ID photo",
+    "reportsTitle": "Whistleblower reports",
+    "momentsTitle": "Moments moderation",
+    "approvePost": "Approve",
+    "rejectPost": "Reject",
+    "newsTitle": "Laws & News",
+    "supportSettings": "WhatsApp support",
+    "floating": "Show floating WhatsApp button",
+    "bankSettings": "Official bank & mobile money",
+    "feeSettings": "Service fees & surcharges",
+    "security": "Security",
+    "twoFactor": "Two-step admin login (2FA)",
+    "secondCodeLabel": "Second security code",
+    "saveSettings": "Save settings",
+    "detailsLabel": "ዝርዝሮች",
+    "baseLabel": "Base cost (AED)",
+    "taxesLabel": "Official taxes (AED)",
+    "feeLabel": "Service fee (AED)"
   },
   "gcc": {
     "approx": "ግምታዊ፣ ለሳዑዲ እና ኩዌት። ክፍያው በAED ነው።",
@@ -256,5 +432,261 @@
       "title": "የUAE የቱሪስት ቪዛ፣ ደረጃ በደረጃ ክትትል",
       "subtitle": "ታማኝ ዋጋ፣ ያለ ደላላ"
     }
+  },
+  "nav": {
+    "home": "መነሻ",
+    "track": "ክትትል",
+    "moments": "ቅጽበቶች",
+    "requests": "My requests",
+    "settings": "ቅንብሮች"
+  },
+  "quote": {
+    "title": "Transparent price breakdown",
+    "base": "Base carrier / official cost",
+    "taxes": "Official taxes",
+    "fee": "Transparent service fee",
+    "total": "ጠቅላላ",
+    "noHidden": "No hidden charges. What you see is what you pay."
+  },
+  "booking": {
+    "traveler": "Traveler details",
+    "thirdParty": "I am paying for another person / family member",
+    "payerName": "Payer full name",
+    "payerPhone": "Payer WhatsApp / phone",
+    "createCode": "Get payment code & send via WhatsApp",
+    "created": "Request created: {code}",
+    "statuses": {
+      "pending_payment": "Awaiting payment",
+      "receipt_submitted": "Receipt under review",
+      "approved": "Paid & verified",
+      "rejected": "Receipt rejected"
+    },
+    "categories": {
+      "flight": "Flight ticket",
+      "visa": "ቪዛ",
+      "cargo": "ጭነት",
+      "job": "Job registration"
+    }
+  },
+  "pay": {
+    "title": "ክፍያ",
+    "code": "Your payment code",
+    "useAsRef": "Write this code in the bank transfer 'Reason / Reference' field.",
+    "bankTitle": "Official payment accounts",
+    "bank": "ባንክ",
+    "accountName": "Account name",
+    "accountNumber": "Account number",
+    "iban": "IBAN",
+    "mobileMoney": "Mobile money",
+    "onlyOfficial": "Pay only to these official accounts. Never pay an individual's personal account.",
+    "receiptTitle": "Upload payment receipt",
+    "receiptPhoto": "Receipt screenshot",
+    "txnId": "Bank Transaction ID / FT number",
+    "txnDuplicate": "This transaction ID was already used. Each receipt can be used only once.",
+    "submitReceipt": "Submit receipt for verification",
+    "submitted": "Receipt submitted. We will verify it and send your digital invoice.",
+    "underReview": "Your receipt is under review.",
+    "approved": "Payment verified. Your digital invoice is ready.",
+    "rejected": "Your receipt was rejected. Please upload the correct receipt.",
+    "viewInvoice": "View invoice",
+    "viewManifest": "View legal trade manifest",
+    "payer": "ከፋይ"
+  },
+  "invoice": {
+    "title": "Digital Invoice & Booking Voucher",
+    "eticket": "E-Ticket",
+    "number": "Invoice / payment code",
+    "issued": "Issued",
+    "traveler": "ተጓዥ",
+    "payer": "ከፋይ",
+    "service": "አገልግሎት",
+    "details": "ዝርዝሮች",
+    "paid": "PAID & VERIFIED",
+    "pending": "PENDING VERIFICATION",
+    "print": "Download PDF / Print",
+    "scan": "Scan to verify",
+    "manifestTitle": "Verified Legal Trade Manifest",
+    "sender": "ላኪ",
+    "receiver": "ተቀባይ",
+    "idNo": "ID no.",
+    "categories": "Item categories",
+    "declared": "Declared value",
+    "weight": "ክብደት",
+    "noProhibited": "Sender declared: no prohibited or contraband items.",
+    "txn": "Transaction ID"
+  },
+  "track": {
+    "title": "ክትትል",
+    "subtitle": "Visa, cargo, flights and jobs",
+    "placeholder": "MGB-VIS-XXXX",
+    "search": "ክትትል",
+    "lookup": "Enter your MGB code",
+    "stages": {
+      "requested": "Requested",
+      "paymentVerified": "Payment verified",
+      "ticketIssued": "Ticket issued",
+      "submitted": "ገብቷል",
+      "biometrics": "Biometrics",
+      "embassyReview": "Embassy review",
+      "approved": "ጸድቋል",
+      "received": "ደርሷል",
+      "inTransit": "In transit",
+      "customs": "Customs",
+      "outForDelivery": "Out for delivery",
+      "delivered": "Delivered",
+      "registered": "Registered",
+      "matched": "Matched",
+      "interview": "Interview",
+      "placed": "Placed"
+    }
+  },
+  "requests": {
+    "title": "My requests",
+    "subtitle": "Drafts, payments and bookings on this device",
+    "empty": "No requests yet.",
+    "drafts": "Unfinished drafts",
+    "bookings": "ቦታ ማስያዣዎች",
+    "edit": "Edit details",
+    "pay": "ይክፈሉ",
+    "editTitle": "Edit details",
+    "lockedNote": "Approved bookings can no longer be edited."
+  },
+  "concierge": {
+    "title": "ለእኔ ይሙሉልኝ",
+    "subtitle": "Our team completes the form for you",
+    "intro": "Send only 3 things. We fill everything else, create your MGB payment code and send your invoice on WhatsApp.",
+    "service": "Service type",
+    "idPhoto": "Passport / ID photo",
+    "send": "Send to our team",
+    "done": "Received! Our team will contact you on WhatsApp shortly.",
+    "whatsappNote": "ID photo uploaded in the app."
+  },
+  "transparency": {
+    "title": "Transparency Hub",
+    "subtitle": "Fair trade & anti-corruption",
+    "pricingTitle": "100% transparent pricing",
+    "pricingText": "Every quote shows the base carrier or official cost, official taxes and our service fee — separately.",
+    "reportTitle": "Report bribery / overcharging",
+    "reportText": "Anonymous. We never ask for your name. Add a receipt or photo if you have one.",
+    "category": "What happened?",
+    "categories": [
+      "Bribery request",
+      "Overcharging / price gouging",
+      "Illegal middleman",
+      "Extortion",
+      "Fake receipt or document",
+      "ሌላ"
+    ],
+    "description": "Describe what happened",
+    "location": "አካባቢ",
+    "useLocation": "Use my location",
+    "amount": "Amount demanded (optional)",
+    "incidentDate": "Date of incident",
+    "evidence": "Receipt / photo evidence",
+    "contact": "Contact (optional, only if you want a reply)",
+    "submit": "Submit anonymous report",
+    "submitted": "Report received. Your reference: {ref}",
+    "verifyTitle": "Official verification portals",
+    "pnrTitle": "Airline PNR / booking check",
+    "checkPnr": "Check PNR",
+    "portals": {
+      "lmis": "Ethiopia LMIS — overseas employment registration",
+      "mols": "Ethiopia Ministry of Labour and Skills",
+      "icp": "UAE ICP — visa & residency status",
+      "gdrfa": "GDRFA Dubai — visa & entry permits",
+      "mohre": "UAE MOHRE — work permits & contracts"
+    }
+  },
+  "rates": {
+    "title": "Rates Gallery",
+    "subtitle": "Live public prices, itemized",
+    "flights": "Flights",
+    "cargo": "ጭነት",
+    "visa": "ቪዛ",
+    "perKg": "per kg",
+    "from": "from"
+  },
+  "news": {
+    "title": "Laws & News",
+    "subtitle": "Know your rights before you travel",
+    "law": "ሕግ",
+    "news": "ዜናዎች",
+    "source": "ምንጭ",
+    "readMore": "Read more",
+    "readLess": "Show less"
+  },
+  "documents": {
+    "title": "Documents & Requirements",
+    "subtitle": "Tick off what you already have",
+    "progress": "{done} of {total} ready",
+    "lists": {
+      "flight": [
+        "Valid passport (6+ months)",
+        "Valid UAE visa or residency",
+        "Emirates ID (residents)",
+        "Ethiopian ID / Kebele ID (domestic)",
+        "Payment receipt with MGB code"
+      ],
+      "visa": [
+        "Passport copy (valid 6+ months)",
+        "Passport-size photo, white background",
+        "Flight ticket or travel plan",
+        "Hotel booking or host address",
+        "Sponsor Emirates ID (family visit)",
+        "Payment receipt with MGB code"
+      ],
+      "cargo": [
+        "Sender passport or Emirates ID",
+        "Receiver name, phone and ID",
+        "List of items with values",
+        "Items packed and sealed",
+        "No prohibited items",
+        "Payment receipt with MGB code"
+      ],
+      "job": [
+        "Updated CV",
+        "Passport copy",
+        "Current visa page",
+        "Certificates",
+        "LMIS registration (from Ethiopia)",
+        "Signed contract registered with MOHRE"
+      ]
+    }
+  },
+  "moments": {
+    "title": "ቅጽበቶች",
+    "subtitle": "Travel stories & verified deliveries",
+    "share": "Share a moment",
+    "author": "Your name",
+    "kind": "ዓይነት",
+    "story": "Travel story",
+    "delivery": "Verified delivery",
+    "text": "Your story",
+    "photo": "ፎቶ",
+    "post": "Post for review",
+    "pending": "Awaiting moderation",
+    "pendingToast": "Thank you! Your post will appear after review.",
+    "comment": "Write a comment…",
+    "send": "ላክ",
+    "comments": "Comments",
+    "empty": "No moments yet."
+  },
+  "settings": {
+    "title": "ቅንብሮች",
+    "subtitle": "Language, privacy & policies",
+    "privacyTitle": "Zero-knowledge data privacy",
+    "privacyText": "Your forms, drafts and photos are stored only on this device. We only see what you choose to send us on WhatsApp.",
+    "policiesTitle": "Privacy & refund policy",
+    "readIn": "Read in",
+    "privacyPolicy": "Privacy policy",
+    "privacyPolicyText": "We collect only the details needed to complete your booking: name, phone, travel or shipment details, and documents you choose to upload. We never sell your data. ID photos are used only to complete your request and can be deleted on request.",
+    "refundPolicy": "Refund policy",
+    "refundPolicyText": "Service fees are refundable in full if we cannot complete your request. Airline, visa and cargo charges follow the official provider's rules shown on your quote. Refunds are paid back to the original payer within 7–14 working days.",
+    "gatewaysTitle": "Online payments",
+    "gatewaysText": "Card and mobile-money payments are coming soon. Today, pay by bank transfer with your MGB code.",
+    "comingSoon": "Coming soon",
+    "clearData": "Clear my data on this device",
+    "clearConfirm": "Delete all your drafts, requests and checklists on this device?",
+    "cleared": "Your data was cleared."
   }
 }
