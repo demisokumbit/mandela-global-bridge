@@ -9,12 +9,26 @@
     "language": "Afaan",
     "admin": "Bulchaa",
     "footer": "Waliin ol kaana. Hawaasa keenya UAE keessatti tajaajilla.",
-    "whatsappHelp": "Gaaffii qabdaa? WhatsApp irratti nu dubbisaa"
+    "whatsappHelp": "Gaaffii qabdaa? WhatsApp irratti nu dubbisaa",
+    "brand": "Mandela Global Bridge",
+    "partnership": "Michummaa dhaabbilee fi mootummaa waliin hojjechuuf qophaa’e",
+    "support": "Deeggarsa yeroo ammaa",
+    "supportMessage": "Akkam Mandela Global Bridge, deeggarsa nan barbaada.",
+    "supportId": "ID Tajaajila/ Kaffaltii koo: {code}",
+    "localNote": "Meeshaa kana irratti olkaa’ame."
   },
   "home": {
     "greeting": "Akkam! Baga nagaan dhuftan",
     "servicesTitle": "Tajaajila keenya",
-    "tapHint": "Jalqabuuf kaardii tuqi"
+    "tapHint": "Jalqabuuf kaardii tuqi",
+    "conciergeTitle": "Gargaarsa barbaaddaa?",
+    "conciergeText": "Gareen keenya siif haa guutu — maqaa, bilbila fi suuraa ID qofa.",
+    "conciergeCta": "Naaf guuti",
+    "miniApps": "App xixiqqoo",
+    "trustTitle": "Amanamummaa fi meeshaalee",
+    "resumeTitle": "Wanta jalqabde itti fufi",
+    "resume": "Itti fufi",
+    "discard": "Haqi"
   },
   "cards": {
     "cargo": {
@@ -32,6 +46,30 @@
     "jobs": {
       "title": "Hojii fi Ejensiiwwan",
       "desc": "Qajeelfama, marsariitii fi galmee"
+    },
+    "moments": {
+      "title": "Muuxannoo",
+      "desc": "Seenaa fi geejjibawwan"
+    },
+    "rates": {
+      "title": "Tarree gatiiwwanii",
+      "desc": "Gatiiwwan hunda adda baafamanii"
+    },
+    "transparency": {
+      "title": "Giddugala iftoominaa",
+      "desc": "Matta’aa gabaasi; mirkaneessi"
+    },
+    "news": {
+      "title": "Seeraa fi Oduu",
+      "desc": "Mirga kee beeki"
+    },
+    "documents": {
+      "title": "Galmeewwan",
+      "desc": "Tarree ulaagaalee"
+    },
+    "track": {
+      "title": "Hordofi",
+      "desc": "Viizaa, fe’umsa fi qabsiisa"
     }
   },
   "common": {
@@ -42,7 +80,23 @@
     "select": "Filadhu…",
     "indicative": "Gatiin tilmaama qofa. Gatiin dhumaa WhatsApp irratti mirkanaa'a.",
     "requestHeader": "Gaaffii haaraa Mandela Apps irraa",
-    "open": "Bani"
+    "open": "Bani",
+    "submit": "Ergi",
+    "close": "Cufi",
+    "copy": "Garagalchi",
+    "copied": "Garagalfame",
+    "draftRestored": "Wanti hin xumuramne deebifame.",
+    "discardDraft": "Wanta jalqabame haqi",
+    "autosaved": "Yeroo barreessitu ofumaan olkaa’ama",
+    "uploadPhoto": "Suuraa olkaa’i",
+    "changePhoto": "Suuraa jijjiiri",
+    "photoRequired": "Maaloo suuraa olkaa’i.",
+    "optional": "dirqama miti",
+    "quickSettings": "Qindaa’ina saffisaa",
+    "notFound": "Meeshaa kana irratti hin argamne.",
+    "status": "Haala",
+    "date": "Guyyaa",
+    "all": "Hunda"
   },
   "cargo": {
     "title": "Geejjiba Meeshaa",
@@ -79,7 +133,22 @@
     "toCity": "Magaalaa ga'aa (Itoophiyaa)",
     "receiver": "Maqaa fi bilbila fudhataa",
     "items": "Ibsa meeshaalee",
-    "estimateLine": "Gatii tilmaamaa"
+    "estimateLine": "Gatii tilmaamaa",
+    "tier": "Sadarkaa geejjibaa",
+    "express": "Fe’umsa xiyyaaraa saffisaa",
+    "standard": "Dinagdee idilee",
+    "trackTitle": " hordoffii yeroo ammaa barbaadi",
+    "prohibitedTitle": "Meeshaalee dhorkamoo fi seeraan alaa",
+    "prohibitedConfirm": "Fe’umsi kee isaan keessaa tokko illee akka hin qabne mirkaneessuuf hundumaa mallatteessi.",
+    "prohibitedError": "Maaloo meeshaalee dhorkamoo hunda mirkaneessi.",
+    "manifestTitle": "Tarree daldala seera qabeessaa",
+    "senderId": "Lakkoofsa paaspoortii / Emirates ID ergaa",
+    "receiverName": "Maqaa guutuu fudhataa",
+    "receiverId": "Lakkoofsa ID / Kebele ID fudhataa",
+    "receiverPhone": "Bilbila fudhataa",
+    "categories": "Gosa meeshaalee",
+    "declaredValue": "Gatii ibsame (AED)",
+    "billable": "Ulfaatina kaffaltii irratti hundaa’u"
   },
   "flights": {
     "title": "Tikeetii Xiyyaaraa",
@@ -98,7 +167,19 @@
     "to": "Gara",
     "date": "Guyyaa imalaa",
     "passengers": "Imaltoota",
-    "empty": "Ammaaf daandiin xiyyaaraa hin galmoofne."
+    "empty": "Ammaaf daandiin xiyyaaraa hin galmoofne.",
+    "scope": "Imala",
+    "international": "Idil-addunyaa",
+    "domestic": "Biyya keessaa",
+    "cabin": "Kutaa xiyyaaraa",
+    "economy": "Dinagdee",
+    "business": "Daldala",
+    "speed": "Saffisa qabsiisaa",
+    "urgent": "Ariifachiisaa (1–3 days)",
+    "advance": "Dursanii (1–2 weeks)",
+    "route": "Daandii",
+    "selectAirline": "Dhaabbata xiyyaaraa kana filadhu",
+    "selected": "Filatame"
   },
   "visa": {
     "title": "Hojii Viizaa",
@@ -119,7 +200,14 @@
     "visaType": "Gosa viizaa",
     "nationality": "Lammummaa",
     "passportNo": "Lakkoofsa paaspoortii",
-    "date": "Guyyaa imalaa karoorfame"
+    "date": "Guyyaa imalaa karoorfame",
+    "speed": "Sadarkaa adeemsa",
+    "standard": "Idilee",
+    "express": "Saffisaa",
+    "expressNote": "Tajaajilli saffisaa seera immigireeshinii mootummaa irratti hundaa’a.",
+    "scamTitle": "Akeekkachiisa gowwoomsaa irraa",
+    "scamText": "Namni kamiyyuu viizaa mirkaneessuu hin danda’u. Maallaqa giddugaleessitootaaf ykn herrega dhuunfaatti hin kaffalin. Koodii MGB kee fayyadamuun herrega keenya mootummaa qofaatti kaffali; nagahee dijitaalaa fudhadhu.",
+    "trackerTitle": "Hordoffii viizaa"
   },
   "jobs": {
     "title": "Hojii fi Ejensiiwwan",
@@ -169,7 +257,8 @@
     "desiredJob": "Hojii barbaaddu",
     "experience": "Waggaa muuxannoo",
     "visaStatus": "Haala viizaa ammaa",
-    "location": "Magaalaa ammaa"
+    "location": "Magaalaa ammaa",
+    "verifyTitle": "Marsariitiiwwan mootummaa irratti mirkaneessi"
   },
   "admin": {
     "title": "Gabatee bulchaa",
@@ -195,7 +284,15 @@
       "cargo": "Geejjiba",
       "visa": "Viizaa",
       "jobs": "Hojii",
-      "ads": "Beeksisa"
+      "ads": "Beeksisa",
+      "dashboard": "Daashboordii",
+      "bookings": "Qabsiisawwan",
+      "assisted": "Gargaarsa qabu",
+      "prices": "Gatiiwwan",
+      "moments": "Muuxannoo",
+      "news": "Oduu",
+      "reports": "Gabaasawwan",
+      "settings": "Qindaa'ina"
     },
     "fields": {
       "name": "Maqaa",
@@ -220,11 +317,90 @@
       "partner": "Maqaa michuu",
       "subtitle": "Mata-duree xiqqaa",
       "link": "Liinkii (URL yookaan fuula)",
-      "tone": "Halluu"
+      "tone": "Halluu",
+      "businessPrice": "Business gatii (AED)",
+      "taxes": "Gibira mootummaa (AED)",
+      "officialFee": "Mootummaa fee (AED)",
+      "from": "Irraa",
+      "to": "Gara",
+      "scope": "Scope (international/domestic)",
+      "adjust": "gatii adjustment (AED)",
+      "expressRatePerKg": "Express rate per kg (AED)",
+      "standardRatePerKg": "Standard rate per kg (AED)",
+      "expressDays": "Express delivery time",
+      "standardDays": "Standard delivery time",
+      "kind": "Type (law/news)",
+      "body": "Barreeffama",
+      "source": "Madda",
+      "date": "Guyyaa",
+      "whatsappNumber": "WhatsApp lakkoofsa",
+      "bankName": "Bank maqaa",
+      "accountName": "Maqaa herregaa",
+      "accountNumber": "Lakkoofsa herregaa",
+      "iban": "IBAN",
+      "mobileMoney": "Maallaqa moobaayilaa",
+      "flightServiceFee": "balalii tajaajila fee (AED)",
+      "visaServiceFee": "viizaa tajaajila fee (AED)",
+      "cargoServiceFee": "fe’umsa tajaajila fee (AED)",
+      "urgentFlightFee": "Urgent balalii surcharge (AED)",
+      "expressVisaFee": "Express viizaa surcharge (AED)",
+      "cargoTaxPercent": "fe’umsa tax / VAT (%)"
     },
     "visaSteps": "Tartiiba viizaa",
     "visaPrices": "Gatii viizaa",
-    "cargoSettings": "Gatii geejjibaa"
+    "cargoSettings": "Gatii geejjibaa",
+    "next": "Itti aanu",
+    "secondCode": "Koodii nageenyaa lammaffaa galchi",
+    "wrongSecond": "Koodiin nageenyaa dogoggora.",
+    "analytics": "Xiinxala hojii gaggeessaa",
+    "analyticsNote": "Daataa meeshaa kana irratti lakkaa’a. Kuusaa daataa duumessaa waliin walqabachuuf qophaa’e.",
+    "totalUsers": "Maamiltoota",
+    "totalRequests": "Gaaffiiwwan",
+    "pendingReview": "Nagaheewwan mirkaneeffamuu qaban",
+    "revenue": " galii mirkanaa’e",
+    "revenueBy": "Galii gosaan",
+    "priceChecker": "Gatii xiyyaaraa yeroo ammaa ilaali",
+    "priceCheckerNote": "Admin qofaaf mul’ata.",
+    "from": "Irraa",
+    "to": "Gara",
+    "date": "Guyyaa",
+    "routes": "Daandiiwwan",
+    "airlines": "Dhaabbilee xiyyaaraa",
+    "verifyChecklist": "Nagahee mirkaneessi",
+    "checks": [
+      "Amount matches  quote total",
+      "maqaa matches traveler ykn payer",
+      "Transaction ID dha unique fi valid",
+      "nagahee looks original (miti edited)"
+    ],
+    "approve": "Approve & generate digital invoice",
+    "reject": "Nagahee sobaa didi",
+    "rejectReason": "Sababa diduu",
+    "sendInvoice": "Nagahee WhatsApp irratti ergi",
+    "stage": "Sadarkaa hordoffii",
+    "duplicate": "ID daldalaa irra deebi’ame!",
+    "noReceipt": "Ammaaf nagaheen hin jiru.",
+    "assistedTitle": "Gaaffiiwwan gargaarsa qaban",
+    "complete": "Unka guuti; koodii uumi",
+    "completed": "Xumurame",
+    "viewId": "Suuraa ID",
+    "reportsTitle": "Gabaasa iccitii eeganii kennan",
+    "momentsTitle": "To’annoo Muuxannoo",
+    "approvePost": "Mirkaneessi",
+    "rejectPost": "Didi",
+    "newsTitle": "Seeraa fi Oduu",
+    "supportSettings": "Deeggarsa WhatsApp",
+    "floating": "Qabduu WhatsApp socho’aa agarsiisi",
+    "bankSettings": "Baankii mootummaa fi maallaqa moobaayilaa",
+    "feeSettings": "Kaffaltii tajaajilaa fi dabalataa",
+    "security": "Nageenya",
+    "twoFactor": "Seensa admin tarkaanfii lamaa (2FA)",
+    "secondCodeLabel": "Koodii nageenyaa lammaffaa",
+    "saveSettings": "Qindaa’ina olkaa’i",
+    "detailsLabel": "Bal’ina",
+    "baseLabel": "Baasi bu’uuraa (AED)",
+    "taxesLabel": "Gibira mootummaa (AED)",
+    "feeLabel": "Kaffaltii tajaajilaa (AED)"
   },
   "gcc": {
     "approx": "Tilmaama, Saawudii fi Kuweetiif. AED'n kaffaltu.",
@@ -256,5 +432,261 @@
       "title": "Viizaa Turistii UAE, tarkaanfii tarkaanfiin hordofame",
       "subtitle": "Gatii amanamaa, giddu-galeessa malee"
     }
+  },
+  "nav": {
+    "home": "Mana",
+    "track": "Hordofi",
+    "moments": "Muuxannoo",
+    "requests": "Gaaffii koo",
+    "settings": "Qindaa'ina"
+  },
+  "quote": {
+    "title": "Ibsa gatii iftoomaa",
+    "base": "Baasi geejjibaa / mootummaa bu’uuraa",
+    "taxes": "Gibira mootummaa",
+    "fee": "Kaffaltii tajaajilaa iftoomaa",
+    "total": "Waliigala",
+    "noHidden": "Kaffaltiin dhokataan hin jiru. Wanta argitu kaffalta."
+  },
+  "booking": {
+    "traveler": "Odeeffannoo imalaa",
+    "thirdParty": "Nama biraa / maatii koo bakka bu’ee kaffalaa jira",
+    "payerName": "Maqaa guutuu kaffalaa",
+    "payerPhone": "WhatsApp / bilbila kaffalaa",
+    "createCode": "Koodii kaffaltii fudhadhu; WhatsAppiin ergi",
+    "created": "Gaaffiin uumame: {code}",
+    "statuses": {
+      "pending_payment": "Kaffaltii eeggachaa jira",
+      "receipt_submitted": "Nagaheen ilaalamaa jira",
+      "approved": "Kaffalame; mirkanaa’e",
+      "rejected": "Nagaheen didame"
+    },
+    "categories": {
+      "flight": "Tikeetii xiyyaaraa",
+      "visa": "Viizaa",
+      "cargo": "Fe’umsa",
+      "job": "Galmee hojii"
+    }
+  },
+  "pay": {
+    "title": "Kaffaltii",
+    "code": "Koodii kaffaltii kee",
+    "useAsRef": "Write this code keessa  bank transfer 'Reason / Reference' field.",
+    "bankTitle": "Herrega kaffaltii mootummaa",
+    "bank": "Baankii",
+    "accountName": "Maqaa herregaa",
+    "accountNumber": "Lakkoofsa herregaa",
+    "iban": "IBAN",
+    "mobileMoney": "Maallaqa moobaayilaa",
+    "onlyOfficial": "Herrega mootummaa kanneen qofaatti kaffali. Herrega dhuunfaa nama tokkootti gonkumaa hin kaffalin.",
+    "receiptTitle": "Nagahee kaffaltii olkaa’i",
+    "receiptPhoto": "Suuraa nagahee",
+    "txnId": "ID Daldala Baankii / lakkoofsa FT",
+    "txnDuplicate": "This transaction ID was already used. Each nagahee can be used qofa once.",
+    "submitReceipt": "Nagahee mirkaneessuuf ergi",
+    "submitted": "nagahee submitted. We will mirkaneessi it fi send kee digital invoice.",
+    "underReview": "Kee nagahee dha under review.",
+    "approved": "kaffaltii verified. Kee digital invoice dha qophaa’e.",
+    "rejected": "Kee nagahee was rejected. Maaloo upload  correct nagahee.",
+    "viewInvoice": "Nagahee ilaali",
+    "viewManifest": "View legal trade manifest",
+    "payer": "Kaffalaa"
+  },
+  "invoice": {
+    "title": "Digital Invoice & Booking Voucher",
+    "eticket": "E-Ticket",
+    "number": "Invoice / kaffaltii code",
+    "issued": "Ba’e",
+    "traveler": "Imalaa",
+    "payer": "Kaffalaa",
+    "service": "Tajaajila",
+    "details": "Bal’ina",
+    "paid": "KAFFALAME; MIRKANAA’E",
+    "pending": "MIRKANEESSA EEGGACHAA JIRA",
+    "print": "PDF buusi / maxxansi",
+    "scan": "Mirkaneessuuf iskaanii godhi",
+    "manifestTitle": "Verified Legal Trade Manifest",
+    "sender": "Ergaa",
+    "receiver": "Fudhataa",
+    "idNo": "Lakkoofsa ID",
+    "categories": "Gosa meeshaalee",
+    "declared": "Declared value",
+    "weight": "Ulfaatina",
+    "noProhibited": "Sender declared: hin prohibited ykn contraband items.",
+    "txn": "ID daldalaa"
+  },
+  "track": {
+    "title": "Hordofi",
+    "subtitle": "Viizaa, fe’umsa, balalii fi hojii",
+    "placeholder": "MGB-VIS-XXXX",
+    "search": "Hordofi",
+    "lookup": "Koodii MGB kee galchi",
+    "stages": {
+      "requested": "Gaafatame",
+      "paymentVerified": "Kaffaltiin mirkanaa’e",
+      "ticketIssued": "Tikeetiin ba’e",
+      "submitted": "Ergame",
+      "biometrics": "Daataa qaamaa",
+      "embassyReview": "Qorannoo imbaasii",
+      "approved": "Mirkanaa’e",
+      "received": "Fudhatame",
+      "inTransit": "Daandii irra jira",
+      "customs": "Waajjira gumurukaa",
+      "outForDelivery": "Geejjibamuuf ba’e",
+      "delivered": "Geessifame",
+      "registered": "Galmaa’e",
+      "matched": "Walitti firoomfame",
+      "interview": "Gaaffii fi deebii",
+      "placed": "Hojii irratti ramadame"
+    }
+  },
+  "requests": {
+    "title": "Gaaffii koo",
+    "subtitle": "Wanta jalqabame, kaffaltii fi qabsiisawwan meeshaa kana irra jiran",
+    "empty": "Ammaaf gaaffiin hin jiru.",
+    "drafts": "Wanta hin xumuramne",
+    "bookings": "Qabsiisawwan",
+    "edit": "Odeeffannoo gulaali",
+    "pay": "Kaffali",
+    "editTitle": "Odeeffannoo gulaali",
+    "lockedNote": "Qabsiisawwan mirkanaa’an kana booda gulaalamuu hin danda’an."
+  },
+  "concierge": {
+    "title": "Naaf guuti",
+    "subtitle": "Gareen keenya unka siif guuta",
+    "intro": "Wantoota 3 qofa ergi. Wanta hafe hunda ni guunna, koodii kaffaltii MGB kee ni uumna, nagahee kees WhatsAppiin ni ergina.",
+    "service": "Gosa tajaajilaa",
+    "idPhoto": "Suuraa paaspoortii / ID",
+    "send": "Garee keenyaaf ergi",
+    "done": "Fudhatame! Gareen keenya yeroo dhihoo keessatti WhatsAppiin si qunnama.",
+    "whatsappNote": "Suuraan ID app keessatti olkaa’ame."
+  },
+  "transparency": {
+    "title": "Giddugala iftoominaa",
+    "subtitle": "Daldala haqaa fi farra malaammaltummaa",
+    "pricingTitle": "Gatii 100% iftoomaa",
+    "pricingText": "Tilmaamni hundi baasi bu’uuraa, gibira mootummaa fi kaffaltii tajaajilaa keenya addaan agarsiisa.",
+    "reportTitle": "Report bribery / overcharging",
+    "reportText": "Anonymous. We never ask f kee maqaa. Add  nagahee ykn suuraa if you have one.",
+    "category": "What happened?",
+    "categories": [
+      "Bribery request",
+      "Overcharging / gatii gouging",
+      "Illegal middleman",
+      "Extortion",
+      "Fake nagahee ykn document",
+      "Other"
+    ],
+    "description": "Wanta ta’e ibsi",
+    "location": "Bakka",
+    "useLocation": "Bakka koo fayyadami",
+    "amount": "Amount demanded (optional)",
+    "incidentDate": "Guyyaa taatee",
+    "evidence": "nagahee / suuraa evidence",
+    "contact": "Quunnamtii (dirqama miti; deebii yoo barbaadde qofa)",
+    "submit": "Gabaasa maqaa malee ergi",
+    "submitted": "Report received. Kee reference: {ref}",
+    "verifyTitle": "Marsariitiiwwan mootummaa mirkaneessaa",
+    "pnrTitle": "PNR xiyyaaraa / qabsiisa mirkaneessi",
+    "checkPnr": "PNR ilaali",
+    "portals": {
+      "lmis": "Ethiopia LMIS — overseas employment registration",
+      "mols": "Ethiopia Ministry of Labour fi Skills",
+      "icp": "UAE ICP — viizaa & residency haala",
+      "gdrfa": "GDRFA Dubai — viizaa & entry permits",
+      "mohre": "UAE MOHRE — work permits & contracts"
+    }
+  },
+  "rates": {
+    "title": "Tarree gatiiwwanii",
+    "subtitle": "Live public prices, itemized",
+    "flights": "Balaliiwwan",
+    "cargo": "Fe’umsa",
+    "visa": "Viizaa",
+    "perKg": "kg tokkoof",
+    "from": "jalqabee"
+  },
+  "news": {
+    "title": "Seeraa fi Oduu",
+    "subtitle": "Imala dura mirga kee beeki",
+    "law": "Seera",
+    "news": "Oduu",
+    "source": "Madda",
+    "readMore": "Dabalataan dubbisi",
+    "readLess": "Xiqqeessi"
+  },
+  "documents": {
+    "title": "Galmeewwan fi Ulaagaalee",
+    "subtitle": "Wanta qabdu mallatteessi",
+    "progress": "{done} of {total} qophaa’e",
+    "lists": {
+      "flight": [
+        "Valid passport (6+ months)",
+        "Valid UAE viizaa ykn residency",
+        "Emirates ID (residents)",
+        "Ethiopian ID / Kebele ID (domestic)",
+        "kaffaltii nagahee waliin MGB code"
+      ],
+      "visa": [
+        "Passport copy (valid 6+ months)",
+        "Passport-size suuraa, white background",
+        "balalii ticket ykn travel plan",
+        "Hotel booking ykn host address",
+        "Sponsor Emirates ID (family visit)",
+        "kaffaltii nagahee waliin MGB code"
+      ],
+      "cargo": [
+        "Sender passport ykn Emirates ID",
+        "Receiver maqaa, bilbila fi ID",
+        "List of items waliin values",
+        "Items packed fi sealed",
+        "hin prohibited items",
+        "kaffaltii nagahee waliin MGB code"
+      ],
+      "job": [
+        "Updated CV",
+        "Passport copy",
+        "Current viizaa page",
+        "Certificates",
+        "LMIS registration (from Ethiopia)",
+        "Signed contract registered waliin MOHRE"
+      ]
+    }
+  },
+  "moments": {
+    "title": "Muuxannoo",
+    "subtitle": "Seenaa imalaa fi geejjiba mirkanaa’e",
+    "share": "Muuxannoo qoodi",
+    "author": "Maqaa kee",
+    "kind": "Gosa",
+    "story": "Seenaa imalaa",
+    "delivery": "Geejjiba mirkanaa’e",
+    "text": "Seenaa kee",
+    "photo": "Suuraa",
+    "post": "Qorannoo irratti maxxansi",
+    "pending": "To’annoo eeggachaa jira",
+    "pendingToast": "Galatoomi! Ergaan kee erga ilaalamee booda ni mul’ata.",
+    "comment": "Yaada barreessi…",
+    "send": "Ergi",
+    "comments": "Yaadawwan",
+    "empty": "Ammaaf muuxannoon hin jiru."
+  },
+  "settings": {
+    "title": "Qindaa'ina",
+    "subtitle": "Afaan, iccitii fi imaammata",
+    "privacyTitle": "Zero-knowledge daataa privacy",
+    "privacyText": "Kee forms, drafts fi photos ta’u stored qofa irratti this device. We qofa see what you choose to send us irratti WhatsApp.",
+    "policiesTitle": "Imaammata iccitii fi deebii maallaqaa",
+    "readIn": "Afaan kanaan dubbisi",
+    "privacyPolicy": "Imaammata iccitii",
+    "privacyPolicyText": "We collect qofa  odeeffannoo needed to complete kee booking: maqaa, bilbila, travel ykn shipment odeeffannoo, fi documents you choose to upload. We never sell kee daataa. ID photos ta’u used qofa to complete kee request fi can be deleted irratti request.",
+    "refundPolicy": "Imaammata deebii maallaqaa",
+    "refundPolicyText": "tajaajila fees ta’u refundable keessa full if we cannot complete kee request. Airline, viizaa fi fe’umsa charges follow  mootummaa provider's rules shown irratti kee quote. Refunds ta’u paid back to  original payer within 7–14 working days.",
+    "gatewaysTitle": "Kaffaltii interneetii",
+    "gatewaysText": "Card fi mobile-money payments ta’u coming soon. Today, pay by bank transfer waliin kee MGB code.",
+    "comingSoon": "Yeroo dhihoo keessatti ni dhufa",
+    "clearData": "Daataa koo meeshaa kana irraa haqi",
+    "clearConfirm": "Haqi all kee drafts, requests fi checklists irratti this device?",
+    "cleared": "Daataan kee haqame."
   }
 }
