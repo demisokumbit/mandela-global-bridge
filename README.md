@@ -17,7 +17,7 @@
       --bg: #f3f5f8;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: #1a1a1a; padding-bottom: 92px; }
+    body { margin: 0; background: var(--bg); color: #1a1a1a; padding-bottom: 92px; 
 
     header {
       background: linear-gradient(135deg, var(--emerald-dark) 0%, #0d131a 52%, #7a0916 100%);
