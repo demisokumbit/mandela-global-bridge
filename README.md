@@ -1,160 +1,149 @@
+
 <!DOCTYPE html>
-<html lang="om">
+<html lang="om" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#073B27">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Mandela Global Bridge • Official App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANDELA GLOBAL BRIDGE • Ethiopia & UAE</title>
   <style>
     :root {
-      --emerald: #006B3F;
-      --emerald-dark: #043923;
-      --gold: #FCD116;
-      --gold-soft: #fff9db;
-      --crimson: #CE1126;
-      --dark: #0f1419;
-      --bg: #f3f5f8;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --gold: #d97706;
+      --blue: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --danger: #dc2626;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: #1a1a1a; padding-bottom: 92px; 
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
 
+    /* Header */
     header {
-      background: linear-gradient(135deg, var(--emerald-dark) 0%, #0d131a 52%, #7a0916 100%);
-      color: white;
-      padding: 16px 18px 20px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-      border-bottom: 2px solid rgba(252, 209, 22, 0.45);
+      background: linear-gradient(135deg, #064e3b, var(--emerald));
+      color: white; padding: 16px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
     .top-bar { display: flex; justify-content: space-between; align-items: center; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-badge {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), #e5b800);
-      color: #111; font-weight: 900; font-size: 18px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 3px 10px rgba(252,209,22,0.4);
+      width: 42px; height: 42px; background: var(--gold); color: white; font-weight: 900;
+      font-size: 22px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    .brand-title { font-size: 17px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
-    .brand-sub { font-size: 11px; color: #d1d5db; margin-top: 1px; }
-
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
     .menu-btn {
-      font-size: 22px; cursor: pointer;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(6px);
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      padding: 5px 12px;
-      border-radius: 10px;
-      transition: 0.2s;
+      background: rgba(255,255,255,0.2); border: none; color: white; font-size: 20px;
+      padding: 6px 12px; border-radius: 10px; cursor: pointer;
     }
-    .menu-btn:active { transform: scale(0.94); }
 
+    /* Flag Bridge */
     .flag-bridge {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 14px;
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(8px);
-      padding: 8px 18px;
-      border-radius: 30px;
-      border: 1px solid rgba(252,209,22,0.35);
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.12); margin-top: 12px; padding: 8px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 700;
     }
-    .flag-box { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
-    .flight-track { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--gold); font-size: 12px; }
-    .plane-icon { font-size: 20px; animation: flyPlane 2.4s infinite alternate ease-in-out; }
-    @keyframes flyPlane { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+    .plane-icon { display: inline-block; animation: fly 2s infinite alternate ease-in-out; }
+    @keyframes fly { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
 
-    .settings-drawer {
-      display: none; position: fixed; top: 0; right: 0; width: 310px; height: 100%;
-      background: #11161d; color: white; z-index: 1000; padding: 20px;
-      box-shadow: -8px 0 30px rgba(0,0,0,0.6); overflow-y: auto;
+    /* Portal Switcher */
+    .portal-tabs {
+      display: flex; gap: 8px; margin: 14px 15px 10px; background: #e2e8f0; padding: 5px; border-radius: 14px;
     }
-    .settings-drawer h3 { color: var(--gold); border-bottom: 1px solid #2a323d; padding-bottom: 10px; margin-top: 0; font-size: 17px; }
-    .close-btn { float: right; font-size: 20px; cursor: pointer; color: #ff4d4f; font-weight: bold; }
-    .setting-item { margin-bottom: 14px; background: #1a212b; padding: 12px; border-radius: 12px; border: 1px solid #2a3441; }
-    .setting-item label { display: block; font-size: 12px; color: var(--gold); margin-bottom: 6px; font-weight: 700; }
-    .setting-item select, .setting-item input {
-      width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #3a4554; background: #0f1419; color: white; font-size: 13px;
+    .portal-tab {
+      flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 12px;
+      font-weight: 800; cursor: pointer; color: #475569; transition: 0.2s;
     }
-    .setting-btn {
-      width: 100%; padding: 10px; background: var(--emerald); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 8px;
-    }
+    .portal-tab.active-tourist { background: var(--emerald); color: white; box-shadow: 0 2px 6px rgba(5,150,105,0.3); }
+    .portal-tab.active-work { background: var(--blue); color: white; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
 
-    .container { max-width: 490px; margin: 16px auto; padding: 0 14px; }
+    /* Container & Card */
+    .container { padding: 0 15px; }
     .card {
-      background: white; padding: 18px; border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-      border-top: 4px solid var(--emerald);
-      margin-bottom: 16px;
-      transition: 0.25s;
+      background: var(--card); padding: 18px; border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px;
     }
-    .card h4 { margin: 0 0 12px 0; color: var(--emerald-dark); font-size: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f0f2f5; padding-bottom: 9px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p.desc { font-size: 12px; color: #64748b; margin-bottom: 14px; }
 
-    .tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-    .tile-card {
-      background: white; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 15px 10px; text-align: center;
-      cursor: pointer; transition: all 0.25s ease; box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    /* Info Box */
+    .info-box {
+      background: #eff6ff; border-inline-start: 4px solid var(--blue); color: #1e40af;
+      padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; line-height: 1.4;
     }
-    .tile-card:hover { transform: translateY(-2px); }
-    .tile-card.active {
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
-      color: white; border-color: var(--gold);
-      box-shadow: 0 6px 16px rgba(0, 107, 63, 0.3);
+
+    /* Form Elements */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    select, input[type="password"], input[type="text"], input[type="tel"], input[type="file"], textarea {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff;
     }
-    .tile-icon { font-size: 26px; display: block; margin-bottom: 6px; }
-    .tile-title { font-size: 13px; font-weight: 800; display: block; }
-    .tile-desc { font-size: 11px; opacity: 0.85; display: block; margin-top: 3px; }
-
-    .sub-tabs { display: flex; gap: 5px; margin-bottom: 14px; background: #eef2f6; padding: 5px; border-radius: 12px; }
-    .sub-btn {
-      flex: 1; padding: 9px 6px; border: none; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer; background: transparent; color: #475569; transition: 0.2s;
+    .doc-upload-grid {
+      background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px dashed #94a3b8; margin-bottom: 12px;
     }
-    .sub-btn.active { background: var(--dark); color: var(--gold); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+    .doc-upload-grid h4 { font-size: 13px; color: var(--blue); margin-bottom: 8px; }
 
-    label { font-size: 12.5px; font-weight: 700; display: block; margin-top: 10px; color: #1e293b; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; margin-top: 5px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; background: #f8fafc; transition: 0.2s;
+    /* Buttons */
+    .btn {
+      padding: 11px 14px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;
+      font-size: 13px; transition: 0.2s; width: 100%; margin-top: 6px;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--emerald); outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(0,107,63,0.12); }
+    .btn-blue { background: var(--blue); color: white; }
+    .btn-emerald { background: var(--emerald); color: white; }
+    .btn-gold { background: var(--gold); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-whatsapp { background: #16a34a; color: white; padding: 6px 10px; font-size: 11px; width: auto; display: inline-block; margin-top: 6px; }
+    .btn-del { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 11px; width: auto; display: inline-block; margin-top: 6px; }
 
-    .action-btn {
-      width: 100%; padding: 13px; margin-top: 15px;
-      background: linear-gradient(135deg, var(--emerald) 0%, #008c52 100%);
-      color: white; border: none; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 107, 63, 0.28); transition: 0.2s;
+    /* Access Lock Box */
+    .access-box {
+      text-align: center; padding: 25px 15px; background: #f8fafc; border-radius: 14px;
+      border: 2px dashed #cbd5e1;
     }
-    .action-btn:active { transform: scale(0.98); }
+    .access-box .icon { font-size: 36px; margin-bottom: 8px; }
 
-    .info-box { background: #eef9f3; padding: 11px; border-radius: 10px; border-left: 4px solid var(--emerald); font-size: 12px; margin-top: 8px; line-height: 1.5; }
-    .warn-box { background: #fffbeb; padding: 11px; border-radius: 10px; border-left: 4px solid var(--crimson); font-size: 12px; margin-top: 8px; line-height: 1.5; }
-    .result-box { display: none; margin-top: 14px; padding: 14px; background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 12px; font-size: 13px; line-height: 1.5; }
-    .copy-btn { padding: 3px 9px; background: var(--emerald); color: white; border: none; border-radius: 6px; font-size: 11px; cursor: pointer; margin-left: 6px; font-weight: bold; }
-    .vault-item { background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 8px; font-size: 12px; }
-
-    .post-card {
-      background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0;
-      border-left: 4px solid var(--emerald); margin-bottom: 10px;
+    /* Settings Drawer */
+    .settings-drawer {
+      position: fixed; top: 0; right: -100%; width: 88%; max-width: 360px; height: 100%;
+      background: white; z-index: 1000; padding: 20px; box-shadow: -5px 0 20px rgba(0,0,0,0.25);
+      transition: 0.3s ease; overflow-y: auto;
     }
-    .post-badge { background: var(--emerald); color: white; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
+    .settings-drawer.open { right: 0; }
+    .close-btn { float: right; font-size: 20px; cursor: pointer; color: #64748b; }
+    .setting-item { margin-top: 16px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; }
+    .setting-item label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
 
+    .company-tag {
+      display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; color: #1e3a8a;
+      padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin: 3px;
+    }
+    .company-tag span { cursor: pointer; color: var(--danger); font-weight: 900; }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; width: 100%;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
-      display: flex; justify-content: space-around; padding: 8px 4px 10px 4px;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.09); z-index: 950;
-      border-top: 2px solid var(--emerald);
+      position: fixed; bottom: 0; left: 0; width: 100%; background: white;
+      display: flex; justify-content: space-around; padding: 8px 0;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06); z-index: 900;
     }
     .b-nav-item {
       display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700;
-      color: #64748b; cursor: pointer; padding: 5px 10px; border-radius: 12px; transition: 0.2s;
+      color: #64748b; cursor: pointer; padding: 5px 12px; border-radius: 12px;
     }
     .b-nav-item.active { color: var(--emerald); background: #eef9f3; }
     .b-nav-icon { font-size: 20px; margin-bottom: 2px; }
+
+    /* Records Styling */
+    .record-item {
+      padding: 12px; background: #f8fafc; margin-bottom: 10px; border-radius: 10px; font-size: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .rec-work { border-inline-start: 5px solid var(--blue); }
+    .rec-tourist { border-inline-start: 5px solid var(--emerald); }
+    .badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; color: white; }
+    .badge-work { background: var(--blue); }
+    .badge-tourist { background: var(--emerald); }
   </style>
 </head>
 <body>
@@ -165,10 +154,10 @@
         <div class="logo-badge">M</div>
         <div>
           <div class="brand-title">MANDELA GLOBAL BRIDGE</div>
-          <div class="brand-sub" id="lblSubtitle">Official Mobile App • Ethiopia & UAE</div>
+          <div class="brand-sub" id="lblSubtitle">Official Portal • Ethiopia & UAE</div>
         </div>
       </div>
-      <button class="menu-btn" onclick="toggleSettings()" title="Settings">☰</button>
+      <button class="menu-btn" onclick="toggleSettings()" title="Admin Settings">☰</button>
     </div>
 
     <div class="flag-bridge">
@@ -178,10 +167,12 @@
     </div>
   </header>
 
+  <!-- Settings & Admin Control Drawer -->
   <div id="settingsDrawer" class="settings-drawer">
     <span class="close-btn" onclick="toggleSettings()">✖</span>
-    <h3 id="lblSettingsTitle">⚙️ Settings & To'annoo</h3>
+    <h3 id="lblSettingsTitle">⚙️ To'annoo Admin</h3>
 
+    <!-- Language Selector -->
     <div class="setting-item">
       <label id="lblSelectLang">🌐 Afaan Filadhu (Language):</label>
       <select id="langSelector" onchange="changeLanguage()">
@@ -194,38 +185,35 @@
       </select>
     </div>
 
+    <!-- Admin WhatsApp Number Setup -->
     <div class="setting-item">
-      <label>🎛️ Appii Cufuu / Banuu (Admin Lock):</label>
-      <div style="display:flex; gap:6px; margin-top:5px;">
-# Mandela Global Bridge
+      <label>📱 Lakkoofsa WhatsApp Admin (Ergamni itti dhufu):</label>
+      <input type="tel" id="adminWhatsappInput" placeholder="Fkn: 971501234567" onchange="saveAdminConfig()">
+    </div>
 
-"Build the complete 'Mandela Apps' mobile web app immediately without asking follow-up questions. Use Pan-African flag colors (emerald green, vibrant gold, bold red, charcoal black) with a golden rising-sun freedom emblem. Include a scalable i18n JSON language switcher at the top right for English (EN), Afaan Oromoo (ORO), and Amharic (አማ), structured so future languages can be added easily.
+    <!-- Admin PIN -->
+    <div class="setting-item">
+      <label>🔑 Admin PIN Galchi (Default: 1234):</label>
+      <input type="password" id="adminPinInput" placeholder="Admin PIN (1234)">
+    </div>
 
-Home Screen: Show 'Mandela Apps' header, 'Verified Partners' badge, a Partner Ads banner, and 4 modern tappable cards in exact order:
-1. Cargo & Shipping (Box icon, Green) -> Opens live kg price calculator, allowed/restricted items list, and Cargo Form linked to WhatsApp +971558759646.
-2. Flight Tickets (Airplane icon, Red) -> Opens Airline Comparison cards (Ethiopian Airlines, Emirates, Flydubai, Air Arabia) showing Ticket Price (AED), Flight Speed/Duration, Cancellation/Refund Policy, and In-Flight Feeding/Meals, plus a 'Book via WhatsApp' button (+971558759646).
-3. Visa Processing (Passport icon, Gold) -> Opens step-by-step visa process timeline, required documents checklist, prices, and Visa Form linked to WhatsApp +971558759646.
-4. Jobs & Agencies (Briefcase icon, Black/Gold) -> Opens step-by-step job guide, required documents, trusted portal links (Indeed UAE, Ogram, MOHRE), and Job Registration Form linked to WhatsApp +971558759646.
+    <!-- Control 1: Work Visa & CV Portal (Dirqama Karaa Kee / Ejensii) -->
+    <div class="setting-item">
+      <label>💼 1. To'annoo Viizaa Hojii & CV (Dirqama Ejensii):</label>
+      <button class="btn btn-blue" onclick="setWorkMode('SPECIFIC')">🔑 Ejensii Filatame Qofaaf</button>
+      <button class="btn btn-emerald" onclick="setWorkMode('ALL')">🌍 Hundaaf Bani (CV & Work)</button>
+      <button class="btn btn-danger" onclick="setWorkMode('LOCKED')">🔒 Kutaa Viizaa Hojii Cufi</button>
 
-Footer Admin Panel: Add a discreet 'Admin' lock button (PIN: 1234) where the owner can Add, Edit, and Delete (CRUD) airlines (prices, speed, cancellation, meals), cargo rate per kg, visa steps/prices, job listings, and ad banners saved in local storage."
+      <div style="margin-top:10px;">
+        <label>➕ Ejensii Hayyamame & Koodii Uumi:</label>
+        <input type="text" id="newCompName" placeholder="Maqaa Ejensii (Fkn: Selam Agency)" style="margin-bottom:5px;">
+        <input type="text" id="newCompCode" placeholder="Koodii Iccitii (Fkn: SELAM26)">
+        <button class="btn btn-gold" onclick="addCompany()">Dabali</button>
+        <div id="allowedCompaniesList" style="margin-top:8px;"></div>
+      </div>
+    </div>
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/42aa9d18-7310-4ab3-901f-802e3a6376f8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+    <!-- Control 2: Tourist Visa Portal -->
+    <div class="setting-item">
+      <label>✈️ 2. To'annoo Viizaa Turistii (Tourist Visa):</label>
+      <button class="btn btn-emerald" onclick="setTouristMode(true)">🔓 Viizaa Turistii Bani</button>
