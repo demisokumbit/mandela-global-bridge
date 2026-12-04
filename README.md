@@ -183,7 +183,54 @@ index.html
         <option value="ti">ትግርኛ (Tigrinya)</option>
         <option value="so">Af-Soomaali (Somali)</option>
       </select>
+    </div>.b-nav-item {
+      display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 700;
+      color: #64748b; cursor: pointer; padding: 5px 10px; border-radius: 12px; transition: 0.2s;
+    }
+    .b-nav-item.active { color: var(--emerald); background: #eef9f3; }
+    .b-nav-icon { font-size: 20px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="brand-wrap">
+        <div class="logo-badge">M</div>
+        <div>
+          <div class="brand-title">MANDELA GLOBAL BRIDGE</div>
+          <div class="brand-sub" id="lblSubtitle">Official Mobile App • Ethiopia & UAE</div>
+        </div>
+      </div>
+      <button class="menu-btn" onclick="toggleSettings()" title="Settings">☰</button>
     </div>
+
+    <div class="flag-bridge">
+      <div class="flag-box">🇪🇹 <span id="lblEth">Itoophiyaa</span></div>
+      <div class="flight-track">••• <span class="plane-icon">✈️</span> •••</div>
+      <div class="flag-box">🇦🇪 <span id="lblDxb">Dubai (UAE)</span></div>
+    </div>
+  </header>
+
+  <div id="settingsDrawer" class="settings-drawer">
+    <span class="close-btn" onclick="toggleSettings()">✖</span>
+    <h3 id="lblSettingsTitle">⚙️ Settings & To'annoo</h3>
+
+    <div class="setting-item">
+      <label id="lblSelectLang">🌐 Afaan Filadhu (Language):</label>
+      <select id="langSelector" onchange="changeLanguage()">
+        <option value="om">Afaan Oromoo</option>
+        <option value="am">አማርኛ (Amharic)</option>
+        <option value="en">English</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="ti">ትግርኛ (Tigrinya)</option>
+        <option value="so">Af-Soomaali (Somali)</option>
+      </select>
+    </div>
+
+    <div class="setting-item">
+      <label>🎛️ Appii Cufuu / Banuu (Admin Lock):</label>
+      <div style="display:flex; gap:6px; margin-top:5px;">
 
     <!-- Admin WhatsApp Number Setup -->
     <div class="setting-item">
