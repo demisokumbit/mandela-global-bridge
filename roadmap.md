@@ -1,5 +1,13 @@
 # Mandela Apps (Mandela Global Bridge) — roadmap
 
+## Current pass
+
+- [ ] Restore the working home screen after the pasted HTML replaced it
+- [ ] Apply the confirmed split-flag premium styling throughout the app
+- [ ] Finish Oromo visa/job labels and remaining Amharic interface translations
+- [ ] Keep WhatsApp support clear of Moments comments and Visa prices
+- [ ] Verify the key screens in Oromo and Amharic
+
 - [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
 - [ ] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
 - [ ] Auto-save form drafts + "Resume unfinished draft" banner + "Edit details" on pending requests

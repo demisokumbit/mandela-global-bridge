@@ -32,7 +32,7 @@ export const Route = createFileRoute("/cargo")({
 });
 
 function CargoPage() {
-  const { t, tl } = useI18n();
+  const { t, td, tl } = useI18n();
   const { data } = useAppData();
   const { cargo, settings } = data;
   const [kg, setKg] = useState(10);
@@ -55,8 +55,8 @@ function CargoPage() {
               value={tier}
               onChange={setTier}
               options={[
-                { value: "express", label: t("cargo.express"), hint: cargo.expressDays },
-                { value: "standard", label: t("cargo.standard"), hint: cargo.standardDays },
+                { value: "express", label: t("cargo.express"), hint: td(cargo.expressDays) },
+                { value: "standard", label: t("cargo.standard"), hint: td(cargo.standardDays) },
               ]}
             />
             <div>
@@ -100,7 +100,7 @@ function CargoPage() {
                   <Truck className="size-3.5" />
                   {t("cargo.delivery")}
                 </p>
-                <p className="mt-0.5 font-bold">{days}</p>
+                <p className="mt-0.5 font-bold">{td(days)}</p>
                 {cargo.minKg > 0 && <p className="text-muted-foreground">{t("cargo.minimum", { kg: cargo.minKg })}</p>}
               </div>
             </div>
@@ -153,7 +153,7 @@ function CargoPage() {
             return null;
           }}
           details={(v) => [
-            { label: t("cargo.tier"), value: `${tier === "express" ? t("cargo.express") : t("cargo.standard")} (${days})` },
+            { label: t("cargo.tier"), value: `${tier === "express" ? t("cargo.express") : t("cargo.standard")} (${td(days)})` },
             { label: t("cargo.weight"), value: `${weight} kg` },
             { label: t("cargo.fromCity"), value: v["from"] ?? "" },
             { label: t("cargo.toCity"), value: v["to"] ?? "" },

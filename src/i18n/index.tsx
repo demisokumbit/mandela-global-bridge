@@ -29,6 +29,7 @@ interface I18nValue {
   lang: string;
   setLang: (code: string) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
+  td: (value: string) => string;
   tl: <T = string>(key: string) => T[];
 }
 
@@ -64,6 +65,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [current],
   );
 
+  const td = useCallback(
+    (value: string): string => {
+      const translated = lookup(current.messages, `data.${value}`);
+      return typeof translated === "string" ? translated : value;
+    },
+    [current],
+  );
+
   const tl = useCallback(
     <T,>(key: string): T[] => {
       const value = lookup(current.messages, key);
@@ -74,7 +83,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [current],
   );
 
-  return <I18nContext.Provider value={{ lang, setLang, t, tl }}>{children}</I18nContext.Provider>;
+  return <I18nContext.Provider value={{ lang, setLang, t, td, tl }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

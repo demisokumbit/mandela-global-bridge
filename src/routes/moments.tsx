@@ -49,7 +49,7 @@ function MomentCard({ m }: { m: Moment }) {
               </p>
             ))}
             <form
-              className="flex gap-2"
+              className="flex gap-2 pr-11"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!text.trim()) return;

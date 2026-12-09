@@ -29,7 +29,7 @@ export function BottomNav() {
           target="_blank"
           rel="noreferrer"
           aria-label={t("app.support")}
-          className="no-print fixed bottom-[4.75rem] right-1.5 z-40 grid size-12 place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-card sm:right-[calc(50%-14.5rem)]"
+          className="no-print fixed bottom-[4.5rem] right-0 z-40 grid size-10 place-items-center rounded-l-full bg-whatsapp text-whatsapp-foreground shadow-card sm:right-[calc(50%-14rem)]"
         >
           <WhatsAppIcon className="size-7" />
         </a>

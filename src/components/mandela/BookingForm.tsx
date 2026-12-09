@@ -31,11 +31,15 @@ export interface BookingField {
   label: string;
   type?: "text" | "tel" | "number" | "date" | "textarea" | "select" | "chips" | "checklist";
   required?: boolean;
-  options?: string[];
+  options?: (string | { value: string; label: string })[];
   placeholder?: string;
 }
 
 const SEP = "|";
+const optionValue = (option: string | { value: string; label: string }) =>
+  typeof option === "string" ? option : option.value;
+const optionLabel = (option: string | { value: string; label: string }) =>
+  typeof option === "string" ? option : option.label;
 export const splitMulti = (v: string | undefined) => (v ? v.split(SEP).filter(Boolean) : []);
 
 const selectClass =
@@ -158,34 +162,38 @@ export function BookingForm({
           {f.type === "chips" ? (
             <div className="flex flex-wrap gap-2">
               {f.options?.map((o) => {
-                const on = selected.includes(o);
+                const value = optionValue(o);
+                const on = selected.includes(value);
                 return (
                   <button
-                    key={o}
+                    key={value}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => toggle(o)}
+                    onClick={() => toggle(value)}
                     className={cn(
                       "inline-flex items-center gap-1 rounded-full border-2 px-3 py-1.5 text-xs font-semibold transition",
                       on ? "border-emerald bg-emerald text-emerald-foreground" : "border-border bg-card text-foreground",
                     )}
                   >
                     {on && <Check className="size-3.5" />}
-                    {o}
+                    {optionLabel(o)}
                   </button>
                 );
               })}
             </div>
           ) : (
             <ul className="space-y-1.5">
-              {f.options?.map((o) => (
-                <li key={o}>
-                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-2.5 text-sm">
-                    <Checkbox checked={selected.includes(o)} onCheckedChange={() => toggle(o)} className="mt-0.5" />
-                    <span className={selected.includes(o) ? "font-semibold" : ""}>{o}</span>
-                  </label>
-                </li>
-              ))}
+              {f.options?.map((o) => {
+                const value = optionValue(o);
+                return (
+                  <li key={value}>
+                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-2.5 text-sm">
+                      <Checkbox checked={selected.includes(value)} onCheckedChange={() => toggle(value)} className="mt-0.5" />
+                      <span className={selected.includes(value) ? "font-semibold" : ""}>{optionLabel(o)}</span>
+                    </label>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </fieldset>
@@ -212,8 +220,8 @@ export function BookingForm({
               {t("common.select")}
             </option>
             {f.options?.map((o) => (
-              <option key={o} value={o}>
-                {o}
+              <option key={optionValue(o)} value={optionValue(o)}>
+                {optionLabel(o)}
               </option>
             ))}
           </select>
