@@ -16,7 +16,7 @@ export function AppHeader() {
               <SunEmblem className="size-full" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-display text-[13px] font-extrabold uppercase tracking-wide text-gold">
+              <span className="block truncate font-display text-[11px] font-extrabold uppercase tracking-wide text-gold">
                 {t("app.brand")}
               </span>
               <span className="mt-0.5 block truncate text-[10px] text-slate-muted">{t("app.official")}</span>

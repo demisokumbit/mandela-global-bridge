@@ -65,13 +65,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [current],
   );
 
-  const td = useCallback(
-    (value: string): string => {
-      const translated = lookup(current.messages, `data.${value}`);
-      return typeof translated === "string" ? translated : value;
-    },
-    [current],
-  );
+  const td = useCallback((value: string): string => translateData(current.messages, value), [current]);
 
   const tl = useCallback(
     <T,>(key: string): T[] => {

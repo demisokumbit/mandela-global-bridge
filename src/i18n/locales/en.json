@@ -15,7 +15,10 @@
     "support": "Live support",
     "supportMessage": "Hello Mandela Global Bridge, I need support.",
     "supportId": "My Booking/Payment ID: {code}",
-    "localNote": "Saved on this device."
+    "localNote": "Saved on this device.",
+    "official": "Official App • Ethiopia & UAE",
+    "ethiopia": "Ethiopia",
+    "uae": "Dubai (UAE)"
   },
   "home": {
     "greeting": "Selam! Welcome",
@@ -641,7 +644,8 @@
     "comment": "Write a comment…",
     "send": "Send",
     "comments": "Comments",
-    "empty": "No moments yet."
+    "empty": "No moments yet.",
+    "guest": "Guest"
   },
   "settings": {
     "title": "Settings",
@@ -691,5 +695,6 @@
       "title": "UAE Tourist Visa, tracked step by step",
       "subtitle": "Honest prices, no middlemen"
     }
-  }
+  },
+  "data": {}
 }

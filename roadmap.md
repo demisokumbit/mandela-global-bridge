@@ -2,10 +2,10 @@
 
 ## Current pass
 
-- [ ] Restore the working home screen after the pasted HTML replaced it
-- [ ] Apply the confirmed split-flag premium styling throughout the app
-- [ ] Finish Oromo visa/job labels and remaining Amharic interface translations
-- [ ] Keep WhatsApp support clear of Moments comments and Visa prices
+- [x] Restore the working home screen after the pasted HTML replaced it
+- [x] Apply the confirmed split-flag premium styling throughout the app
+- [x] Finish Oromo visa/job labels and remaining Amharic interface translations
+- [x] Keep WhatsApp support clear of Moments comments and Visa prices
 - [ ] Verify the key screens in Oromo and Amharic
 
 - [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
