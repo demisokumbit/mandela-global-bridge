@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { PinForm } from "@/components/mandela/PinForm";
+import { AdminBookings, AdminMoments } from "@/components/mandela/AdminReviews";
 import { Section } from "@/components/mandela/PageHeader";
 import { TONES } from "@/components/mandela/tones";
 import { Button } from "@/components/ui/button";
@@ -202,14 +203,17 @@ function AdminPage() {
         </Button>
       </div>
 
-      <Tabs defaultValue="airlines">
+      <Tabs defaultValue="bookings">
         <TabsList className="flex h-auto w-full overflow-x-auto">
-          {(["airlines", "cargo", "visa", "jobs", "ads"] as const).map((k) => (
-            <TabsTrigger key={k} value={k} className="flex-1 text-xs">
+          {(["bookings", "airlines", "cargo", "visa", "jobs", "ads", "moments"] as const).map((k) => (
+            <TabsTrigger key={k} value={k} className="shrink-0 text-xs">
               {t(`admin.tabs.${k}`)}
             </TabsTrigger>
           ))}
         </TabsList>
+
+        <TabsContent value="bookings" className="mt-4"><AdminBookings /></TabsContent>
+        <TabsContent value="moments" className="mt-4"><AdminMoments /></TabsContent>
 
         <TabsContent value="airlines" className="mt-4">
           <CrudList
@@ -221,6 +225,8 @@ function AdminPage() {
               { key: "name" },
               { key: "code" },
               { key: "price", type: "number" },
+              { key: "businessPrice", type: "number" },
+              { key: "taxes", type: "number" },
               { key: "durationMinutes", type: "number" },
               { key: "stops" },
               { key: "cancellation", type: "textarea" },
@@ -239,6 +245,16 @@ function AdminPage() {
                 toast.success(t("admin.saved"));
               }}
             >
+              <div className="space-y-1">
+                <Label htmlFor="express-rate">{t("admin.fields.expressRatePerKg")}</Label>
+                <Input id="express-rate" type="number" min="0" step="0.5" value={cargo.expressRatePerKg}
+                  onChange={(e) => setCargo({ ...cargo, expressRatePerKg: Number(e.target.value) || 0 })} />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="express-days">{t("admin.fields.expressDays")}</Label>
+                <Input id="express-days" value={cargo.expressDays}
+                  onChange={(e) => setCargo({ ...cargo, expressDays: e.target.value })} />
+              </div>
               <div className="space-y-1">
                 <Label htmlFor="rate">{t("admin.fields.standardRatePerKg")}</Label>
                 <Input

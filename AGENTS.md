@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep receipt decision validation in a browser-safe pure module shared by the owner review screen and rule tests, so incomplete checks and duplicate transactions cannot be approved through that screen.
+- Owner review screens use the existing data provider; do not imply cross-device sharing or bank verification while records remain device-local.
