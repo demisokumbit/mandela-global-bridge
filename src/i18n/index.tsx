@@ -25,6 +25,13 @@ function lookup(messages: unknown, key: string): unknown {
   }, messages);
 }
 
+export function translateData(messages: unknown, value: string): string {
+  const data = lookup(messages, "data");
+  if (!data || typeof data !== "object") return value;
+  const translated = (data as Record<string, unknown>)[value];
+  return typeof translated === "string" ? translated : value;
+}
+
 interface I18nValue {
   lang: string;
   setLang: (code: string) => void;
