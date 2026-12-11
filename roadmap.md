@@ -6,7 +6,7 @@
 - [x] Apply the confirmed split-flag premium styling throughout the app
 - [x] Finish Oromo visa/job labels and remaining Amharic interface translations
 - [x] Keep WhatsApp support clear of Moments comments and Visa prices
-- [ ] Verify the key screens in Oromo and Amharic
+- [x] Verify the key screens in Oromo and Amharic
 
 - [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
 - [ ] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
