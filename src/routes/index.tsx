@@ -43,7 +43,7 @@ function Index() {
 
   return (
     <div className="space-y-6 pb-4">
-      <section className="relative overflow-hidden bg-slate px-5 pb-14 pt-7 text-slate-foreground">
+      <section className="premium-surface relative overflow-hidden px-5 pb-14 pt-7 text-slate-foreground">
         <div className="relative flex items-start justify-between gap-4">
           <div className="animate-rise-in">
             <p className="text-sm font-semibold text-gold">{t("home.greeting")}</p>
@@ -58,7 +58,7 @@ function Index() {
         </div>
       </section>
 
-      <div className="-mt-10 relative px-4">
+      <div className="relative -mt-10 px-4">
         <AdCarousel />
       </div>
 

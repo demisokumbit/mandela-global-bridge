@@ -1,5 +1,18 @@
 # Mandela Apps (Mandela Global Bridge) — roadmap
 
+## Current pass
+
+- [x] Add owner receipt review with duplicate protection, rejection reasons, and invoice access
+- [x] Add owner Moments moderation
+- [x] Verify receipt submission, owner approval, and customer invoice end to end
+- [x] Preserve business fares and taxes when editing airlines; expose express cargo rates and delivery times
+
+- [x] Restore the working home screen after the pasted HTML replaced it
+- [x] Apply the confirmed split-flag premium styling throughout the app
+- [x] Finish Oromo visa/job labels and remaining Amharic interface translations
+- [x] Keep WhatsApp support clear of Moments comments and Visa prices
+- [x] Verify the key screens in Oromo and Amharic
+
 - [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
 - [ ] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
 - [ ] Auto-save form drafts + "Resume unfinished draft" banner + "Edit details" on pending requests
@@ -12,7 +25,7 @@
 - [ ] Transparency hub: anonymous whistleblower portal, official verification links, partnership badge
 - [ ] Concierge "Fill it for me" + admin Assisted Requests workspace
 - [ ] Rates gallery, Laws & News hub, Documents & Requirements checklists
-- [ ] Moments feed with comments + admin moderation
+- [x] Moments feed with comments + admin moderation
 - [ ] Settings: language, privacy, 2FA toggle, privacy & refund policy, payment gateway readiness
 - [ ] Admin: bookings & receipt verification, price & route registry, live flight price checker, settings, analytics
 - [ ] om / am translations for all new text
