@@ -160,3 +160,72 @@
       <div class="ticket-box" id="ticketResult"><div style="font-size:12px; font-weight:800; color:#043923;">✅ GALMEEN KEESSAN MIRKANAA'EERA</div><div class="ticket-num" id="refCode">MGB-94821</div><div style="font-size:13px; font-weight:800;" id="ticketName">Fayyadamaa Kabajamaa</div></div>
     </div>
   </div>
+  <div id="sec-track" class="section">
+    <div class="card">
+      <h3>🔍 Viizaa fi Kaargoo Hordofi</h3>
+      <p>Koodii galmee galchuun adeemsa hojii keessanii kallattiin hordofaa (Profile hin gaafatu).</p>
+      <div class="field"><label>Koodii Hordoffii (Fkn: MGB-94821)</label><input type="text" id="trackInput" placeholder="MGB-XXXXX" /></div>
+      <button class="action-btn" onclick="checkTracking()">Sadarkaa Hojii Ilaali</button>
+      <div id="trackOutput" style="margin-top:12px; font-size:12.5px; font-weight:700; color:#043923;"></div>
+    </div>
+  </div>
+
+  <div id="sec-account" class="section">
+    <div class="card" id="auth-forms-container">
+      <div class="auth-tabs"><div class="auth-tab active" id="tab-reg" onclick="switchAuthTab('register')">Akkaawuntii Haaraa</div><div class="auth-tab" id="tab-log" onclick="switchAuthTab('login')">Seeni (Login)</div></div>
+      <div id="form-register">
+        <h3>👤 Piroofaayilii Mataa Keetii Banadhu</h3>
+        <p>Odeeffannoo kee olkaa'achuuf akkaawuntii uumi. Namni biraas bilbila kanarratti kan mataa isaa banachuu danda'a.</p>
+        <div class="field"><label>Maqaa Guutuu</label><input type="text" id="regName" placeholder="Fkn: Demiso Kumsa" /></div>
+        <div class="field"><label>Lakk. Bilbilaa (Username)</label><input type="tel" id="regPhone" placeholder="+9715XXXXXXXX" /></div>
+        <div class="field"><label>Lakk. Paaspoortii (Fedhiidhaan)</label><input type="text" id="regPassport" placeholder="EP1234567" /></div>
+        <div class="field"><label>Jecha Darbii (PIN)</label><input type="password" id="regPin" placeholder="****" /></div>
+        <button class="action-btn" onclick="registerUser()">Akkaawuntii Uumi & Seeni</button>
+      </div>
+      <div id="form-login" style="display:none;">
+        <h3>🔐 Akkaawuntii Keetti Seeni</h3>
+        <div class="field"><label>Lakk. Bilbilaa</label><input type="tel" id="loginPhone" placeholder="+9715XXXXXXXX" /></div>
+        <div class="field"><label>Jecha Darbii (PIN)</label><input type="password" id="loginPin" placeholder="****" /></div>
+        <button class="action-btn" onclick="loginUser()">Seeni (Login)</button>
+      </div>
+    </div>
+    <div class="card" id="logged-in-profile" style="display:none;">
+      <div class="profile-header-box">
+        <div class="profile-left"><div class="profile-avatar" id="profAvatar">M</div><div><div style="font-size:14.5px; font-weight:900; color:#043923;" id="profName">Maqaa Fayyadamaa</div><div style="font-size:11.5px; color:#065f46;" id="profPhone">Bilbila • Verified</div></div></div>
+        <button class="logout-btn" onclick="logoutUser()">🚪 Ba'i (Logout)</button>
+      </div>
+      <div class="doc-vault-grid"><div class="doc-item-card">🛂 Paaspoortii<br><span style="color:#10b981;" id="profPassport">● Galmaa'eera</span></div><div class="doc-item-card">🪪 Bakka Jireenyaa<br><span style="color:#0284c7;">● Ethiopia ⇄ UAE</span></div></div>
+    </div>
+  </div>
+
+  <div id="sec-admin" class="section">
+    <div class="card">
+      <h3>🛡️ Admin Analytics & Commission</h3>
+      <div class="row-2">
+        <div class="party-card" style="text-align:center;"><div style="font-size:22px; font-weight:900; color:var(--emerald);" id="statUsers">0</div><div style="font-size:11px; font-weight:700;">Fayyadamtoota</div></div>
+        <div class="party-card" style="text-align:center;"><div style="font-size:22px; font-weight:900; color:#d97706;" id="statTotal">14</div><div style="font-size:11px; font-weight:700;">Galmee Tajaajilaa</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchNav('info', this)">ℹ️<span>Odeeffannoo</span></div>
+  <div class="nav-item" id="nav-services" onclick="switchNav('services', this)">🏠<span>Tajaajila</span></div>
+  <div class="nav-item" onclick="switchNav('track', this)">🔍<span>Hordoffii</span></div>
+  <div class="nav-item" id="nav-account" onclick="switchNav('account', this)">👤<span>Akkaawuntii</span></div>
+  <div class="nav-item" onclick="switchNav('admin', this)">🛡️<span>Admin</span></div>
+</div>
+
+<script>
+  let bookingCount = 14;
+  let usersDB = JSON.parse(localStorage.getItem('mgb_users') || '[]');
+  let currentUser = JSON.parse(localStorage.getItem('mgb_current_user') || 'null');
+  function goToService(type) { switchNav('services', document.getElementById('nav-services')); const tabEl = document.getElementById('tab-' + type); if (tabEl) selectService(type, tabEl); }
+  function switchAuthTab(mode) { document.getElementById('tab-reg').classList.toggle('active', mode === 'register'); document.getElementById('tab-log').classList.toggle('active', mode === 'login'); document.getElementById('form-register').style.display = mode === 'register' ? 'block' : 'none'; document.getElementById('form-login').style.display = mode === 'login' ? 'block' : 'none'; }
+  function registerUser() { const name = document.getElementById('regName').value.trim(); const phone = document.getElementById('regPhone').value.trim(); const passport = document.getElementById('regPassport').value.trim(); const pin = document.getElementById('regPin').value.trim(); if (!name || !phone || !pin) { alert('Maaloo Maqaa, Lakk. Bilbilaa, fi PIN guutaa!'); return; } if (usersDB.find(u => u.phone === phone)) { alert('Lakk. bilbilaa kun dursee galmaa\'eera!'); switchAuthTab('login'); return; } const newUser = { name, phone, passport, pin }; usersDB.push(newUser); localStorage.setItem('mgb_users', JSON.stringify(usersDB)); localStorage.setItem('mgb_current_user', JSON.stringify(newUser)); currentUser = newUser; updateUserUI(); alert('✅ Baga nagaan dhuftan, ' + name + '!'); }
+  function loginUser() { const phone = document.getElementById('loginPhone').value.trim(); const pin = document.getElementById('loginPin').value.trim(); const found = usersDB.find(u => u.phone === phone && u.pin === pin); if (!found) { alert('❌ Lakk. Bilbilaa ykn PIN dogoggora!'); return; } localStorage.setItem('mgb_current_user', JSON.stringify(found)); currentUser = found; updateUserUI(); }
+  function logoutUser() { localStorage.removeItem('mgb_current_user'); currentUser = null; document.getElementById('custName').value = ''; document.getElementById('custPhone').value = ''; document.getElementById('passNum').value = ''; updateUserUI(); alert('🚪 Akkaawuntii keessaa baataniittu.'); }
+  function updateUserUI() { const authBox = document.getElementById('auth-forms-container'); const profBox = document.getElementById('logged-in-profile'); const banner = document.getElementById('sessionBanner'); document.getElementById('statUsers').innerText = usersDB.length; if (currentUser) { authBox.style.display = 'none'; profBox.style.display = 'block'; document.getElementById('profName').innerText = currentUser.name; document.getElementById('profPhone').innerText = currentUser.phone + ' • Verified'; document.getElementById('profAvatar').innerText = currentUser.name.charAt(0).toUpperCase(); document.getElementById('profPassport').innerText = '● ' + (currentUser.passport || 'Galmaa\'eera'); banner.innerText = '🟢 ' + currentUser.name + ' (Online)'; document.getElementById('custName').value = currentUser.name; document.getElementById('custPhone').value = currentUser.phone; document.getElementById('passNum').value = currentUser.passport || ''; } else { authBox.style.display = 'block'; profBox.style.display = 'none'; banner.innerText = '🌐 Daawwannaa Bilisaa (Profile hin gaafatu)'; } }
+  function switchNav(secId, el) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById('sec-' + secId).classList.add('active'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); if (el) el.classList.add('active'); }
+  function selectService(type, el) { document.querySelectorAll('.srv-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); const title = document.getElementById('srv-title'); const dyn = document.getElementById('dynamic-fields'); if (type === 'flight') { title.innerText = '✈️ Tikkeettii Xiyyaaraa (ADD ⇄ DXB)'; dyn.innerHTML = `<span class="dynamic-title">2. Bal'ina Tajaajilaa</span><div class="row-2"><div class="field"><label>Kallattii</label><select><option>Addis Ababa → Dubai</option><option>Dubai → Addis Ababa</option></select></div><div class="field"><label>Guyyaa</label><input type="date" /></div></div>`; } else if (type === 'work') { title.innerText = '💼 Hordoffii Viizaa Hojii (UAE Work Visa)'; dyn.innerHTML = `<span class="dynamic-title">2. Gosa Viizaa Hojii</span><div class="field"><label>Damee Hojii</label><select><option>Hospitality & Service</option><option>Logistics & Driving</option><option>Technical</option></select></div>`; } else if (type === 'visit') { title.innerText = '🌴 Viizaa Daawwannaa (Tourism Visa)'; dyn.innerHTML = `<span class="dynamic-title">2. Turmaata</span><div class="field"><label>Yeroo</label><select><option>30 Days Tourist Visa</option><option>60 Days Tourist Visa</option></select></div>`; } else if (type === 'cargo') { title.innerText = '📦 Ergaa Kaargoo (Dubai ⇄ Addis Ababa)'; dyn.innerHTML = `<span class="dynamic-title">2. Meeshaa</span><div class="row-2"><div class="field"><label>KG</label><input type="number" placeholder="20" /></div><div class="field"><label>Gosa</label><input type="text" placeholder="Uffata" /></div></div>`; } else if (type === 'legal') { title.innerText = '⚖️ Waliigaltee Seeraa & Mallattoo'; dyn.innerHTML = `<span class="dynamic-title">2. Waliigaltee</span><div class="party-card"><div class="field"><label>Mallattoo</label><input type="text" class="sig-input" placeholder="Mallattoo..." /></div></div>`; } }
