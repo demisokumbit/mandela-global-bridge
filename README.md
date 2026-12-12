@@ -73,3 +73,90 @@
     .nav-item.active { color: var(--gold); }
   </style>
 </head>
+<body>
+<header>
+  <div class="top-bar">
+    <div class="brand-wrap">
+      <div class="logo-badge">M</div>
+      <div>
+        <div class="brand-title">MANDELA GLOBAL BRIDGE</div>
+        <div class="brand-sub">Official Enterprise Portal • ETH ⇄ UAE</div>
+      </div>
+    </div>
+    <select class="lang-pill" id="langSelect" onchange="changeLang(this.value)">
+      <option value="om">OM</option>
+      <option value="am">አማ</option>
+      <option value="en">EN</option>
+    </select>
+  </div>
+  <div class="flag-orbit-card">
+    <div class="country-tag">ETHIOPIA<br>ADD</div>
+    <div class="circles-wrap">
+      <div class="flying-plane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+      <div class="flag-circle-eth"></div>
+      <div class="flag-circle-uae"></div>
+    </div>
+    <div class="country-tag">UAE<br>DXB</div>
+  </div>
+</header>
+
+<div class="admin-active-bar">
+  <span id="sessionBanner">🌐 Daawwannaa Bilisaa (Profile hin gaafatu)</span>
+  <span style="text-decoration:underline; cursor:pointer;" onclick="switchNav('account', document.getElementById('nav-account'))">Akkaawuntii</span>
+</div>
+
+<div class="container">
+  <div id="sec-info" class="section active">
+    <div class="card">
+      <h3>🌍 Baga Gara Mandela Global Bridge Dhuftan</h3>
+      <p>Appiin kun walitti hidhamiinsa daldalaa, imalaa, hojii, fi kaargoo seera-qabeessa <strong>Itoophiyaa fi UAE (Dubai)</strong> gidduutti gaggeeffamu salphisuu fi hattummaa ittisuuf kan qophaa'eedha. Dursa tajaajilawwan jiran bilisaan ilaalaa!</p>
+      <div class="info-grid">
+        <div class="info-box" onclick="goToService('flight')"><div class="info-box-icon">✈️</div><div class="info-box-title">Tikkeettii Xiyyaaraa</div><div class="info-box-sub">Addis Ababa ⇄ Dubai gatii madaalawaan</div></div>
+        <div class="info-box" onclick="goToService('work')"><div class="info-box-icon">💼</div><div class="info-box-title">Viizaa Hojii (UAE)</div><div class="info-box-sub">Eejensiiwwan mirkanaa'an waliin</div></div>
+        <div class="info-box" onclick="goToService('visit')"><div class="info-box-icon">🌴</div><div class="info-box-title">Viizaa Daawwannaa</div><div class="info-box-sub">Turmaata guyyaa 30 fi 60</div></div>
+        <div class="info-box" onclick="goToService('cargo')"><div class="info-box-icon">📦</div><div class="info-box-title">Ergaa Kaargoo</div><div class="info-box-sub">Meeshaa amanamummaan erguu</div></div>
+      </div>
+      <div class="trust-banner">
+        <strong>🛡️ Maaliif Mandela Global Bridge Filattu?</strong><br>
+        • Daldala seeraan alaa fi gowwoomsaa viizaa ni ittisa.<br>
+        • Kaffaltiin karaa baankii mirkanaa'aa (CBE / UAE Bank) qofa.<br>
+        • Otoo galmaa'uu hin dirqamin tajaajila hunda sakatta'uu dandeessu.
+      </div>
+      <button class="secondary-btn" onclick="goToService('flight')">Tajaajilawwan Sakatta'i →</button>
+    </div>
+  </div>
+
+  <div id="sec-services" class="section">
+    <div class="service-grid">
+      <div class="srv-tab active" id="tab-flight" onclick="selectService('flight', this)">✈️<span>Xiyyaara</span></div>
+      <div class="srv-tab" id="tab-work" onclick="selectService('work', this)">💼<span>Hojii</span></div>
+      <div class="srv-tab" id="tab-visit" onclick="selectService('visit', this)">🌴<span>Daawwii</span></div>
+      <div class="srv-tab" id="tab-cargo" onclick="selectService('cargo', this)">📦<span>Kaargoo</span></div>
+      <div class="srv-tab" id="tab-legal" onclick="selectService('legal', this)">⚖️<span>Seera</span></div>
+    </div>
+    <div class="card">
+      <h3 id="srv-title">✈️ Tikkeettii Xiyyaaraa (ADD ⇄ DXB)</h3>
+      <p id="srv-desc">Ulaagaalee barbaachisan ilaalaa; yeroo ajajachuu barbaaddan odeeffannoo keessan guutaa.</p>
+      <div class="uae-law-warning">⚠️ <strong>Hubachiisa Seeraa:</strong> Odeeffannoon Paaspoortii fi Eenyummaa keessan seera UAE fi Itoophiyaa waliin walsimuu qaba.</div>
+      
+        <span class="dynamic-title">1. Odeeffannoo Eenyummaa Fayyadamaa</span>
+        <div class="field"><label>Maqaa Guutuu (Akka Paaspoortiitti)</label><input type="text" id="custName" placeholder="Fkn: Demiso Kumsa Eba" /></div>
+        <div class="row-2">
+          <div class="field"><label>Lakk. Paaspoortii</label><input type="text" id="passNum" placeholder="EP1234567" /></div>
+          <div class="field"><label>Lakk. Bilbilaa (UAE / ETH)</label><input type="tel" id="custPhone" placeholder="+971 / +251..." /></div>
+        </div>
+      </div>
+      <div class="dynamic-box" id="dynamic-fields">
+        <span class="dynamic-title">2. Bal'ina Tajaajilaa</span>
+        <div class="row-2">
+          <div class="field"><label>Kallattii Imalaa</label><select><option>Addis Ababa (ADD) → Dubai (DXB)</option><option>Dubai (DXB) → Addis Ababa (ADD)</option></select></div>
+          <div class="field"><label>Guyyaa Imalaa</label><input type="date" /></div>
+        </div>
+      </div>
+      <div class="req-checklist"><strong>📋 Waraqaaalee Barbaachisan (Checklist):</strong><ul><li>Paaspoortii yeroon isaa hin darbine (ji'a 6 ol kan hafe)</li><li>Suuraa Paaspoortii qulqulluu (Scan / Photo)</li></ul></div>
+      <div class="upload-box">📎 <strong>Sanada Olkaa'i (Upload Passport / ID)</strong><br><input type="file" style="margin-top:6px; font-size:11px;" /></div>
+      <div class="payment-channel-box"><span class="dynamic-title">💳 Karaa Kaffaltii (Commission Model)</span><div class="field" style="margin-bottom:0;"><select><option>Commercial Bank of Ethiopia (CBE)</option><option>UAE Bank Transfer / Al Ansari Exchange</option><option>Telebirr / Chapa Verified</option></select></div></div>
+      <button class="action-btn" onclick="submitBooking()">Galmee Mirkaneeffadhu & Koodii Argadhu</button>
+      <div class="ticket-box" id="ticketResult"><div style="font-size:12px; font-weight:800; color:#043923;">✅ GALMEEN KEESSAN MIRKANAA'EERA</div><div class="ticket-num" id="refCode">MGB-94821</div><div style="font-size:13px; font-weight:800;" id="ticketName">Fayyadamaa Kabajamaa</div></div>
+    </div>
+  </div>
