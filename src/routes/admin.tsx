@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { PinForm } from "@/components/mandela/PinForm";
 import { AdminBookings, AdminMoments } from "@/components/mandela/AdminReviews";
+import { CloudRecovery } from "@/components/mandela/CloudRecovery";
 import { Section } from "@/components/mandela/PageHeader";
 import { TONES } from "@/components/mandela/tones";
 import { Button } from "@/components/ui/button";
@@ -210,10 +211,12 @@ function AdminPage() {
               {t(`admin.tabs.${k}`)}
             </TabsTrigger>
           ))}
+          <TabsTrigger value="recovery" className="shrink-0 text-xs">{t("recovery.tab")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="bookings" className="mt-4"><AdminBookings /></TabsContent>
         <TabsContent value="moments" className="mt-4"><AdminMoments /></TabsContent>
+        <TabsContent value="recovery" className="mt-4"><CloudRecovery /></TabsContent>
 
         <TabsContent value="airlines" className="mt-4">
           <CrudList

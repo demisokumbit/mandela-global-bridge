@@ -266,6 +266,36 @@
     "location": "Current city",
     "verifyTitle": "Verify on official portals"
   },
+  "recovery": {
+    "tab": "Recovery",
+    "title": "Cloud backup & recovery",
+    "localWarning": "App records and photos are still saved only on this device. They are not included in Cloud backups until they are moved to Cloud.",
+    "exportTitle": "Export the Cloud database",
+    "exportSteps": [
+      "In the Lovable editor, open More → Database → Manage → Settings.",
+      "Under Export project data, choose Export data. In the Database card, choose Export, then Start export.",
+      "Download the export from the emailed link or from More → Storage. Save it securely: it includes user accounts and password hashes."
+    ],
+    "exportNote": "The database must be running. One export is available every 24 hours, up to 500 GiB. It contains database structure, records, and user accounts—not uploaded files, function code, secrets, or sign-in provider settings.",
+    "restoreTitle": "Restore an earlier daily backup",
+    "restoreSteps": [
+      "First export the current database and save uploaded files separately.",
+      "Open More → Database → Manage → Backups. Check each snapshot's UTC timestamp and choose the nearest earlier daily snapshot.",
+      "Choose Restore to this backup and confirm in Lovable. This restores the same project's database in place.",
+      "After the restore finishes, check sign-in, bookings, receipts, and prices. The restored database structure may no longer match the current app."
+    ],
+    "restoreWarning": "Restoration is permanent: records created or changed after the snapshot are lost, and the database structure also reverts. The database will be unavailable for a few minutes.",
+    "dailyNote": "Cloud makes one automatic database backup per day and keeps up to roughly 14 days. You cannot restore an arbitrary time between snapshots. Check available snapshots in Lovable; this screen does not list them.",
+    "filesTitle": "Save and recover uploaded files",
+    "fileSteps": [
+      "Open More → Storage and download uploaded files separately. Keep their original file names and folder paths with your database export.",
+      "Keep a second copy somewhere safe. Daily database backups and database exports do not include these files.",
+      "To recover a missing file, upload your saved copy through More → Storage at its original path. Check the image or document in the app afterward."
+    ],
+    "fileWarning": "A database restore does not recover deleted files. Without a separately saved copy, a missing upload cannot be recovered from a database backup.",
+    "docs": "Read Cloud recovery docs",
+    "editorNote": "Cloud exports, storage downloads, and restore confirmations are managed in the Lovable editor, not by the app's Admin PIN."
+  },
   "admin": {
     "title": "Admin panel",
     "subtitle": "Changes are saved on this device.",

@@ -266,6 +266,36 @@
     "location": "Magaalaa ammaa",
     "verifyTitle": "Marsariitiiwwan mootummaa irratti mirkaneessi"
   },
+  "recovery": {
+    "tab": "Deebisuu",
+    "title": "Kuusaa Cloud fi deebisuu",
+    "localWarning": "Galmeewwanii fi suuraawwan appii ammallee meeshaa kana qofa irratti olkaa'amu. Hanga gara Cloud geeffamanitti kuusaa Cloud keessatti hin hammataman.",
+    "exportTitle": "Kuusaa daataa Cloud buufadhu",
+    "exportSteps": [
+      "Gulaalaa Lovable keessatti More → Database → Manage → Settings bani.",
+      "Export project data jalatti Export data filadhu. Kaardii Database keessatti Export, itti aansii Start export filadhu.",
+      "Liinkii imeeliin ergamu irraa yookaan More → Storage keessaa buufadhu. Nageenyaan olkaa'i: herregoota fayyadamtootaa fi mallattoolee iccitii jechoota darbii hammata."
+    ],
+    "exportNote": "Kuusaan daataa hojjechaa jiraachuu qaba. Sa'aatii 24 keessatti al tokko, hanga 500 GiB buufachuun ni danda'ama. Caasaa kuusaa daataa, galmeewwanii fi herregoota hammata; faayiloota olkaa'aman, koodii hojii, iccitiiwwan yookaan qindaa'ina tajaajila seensaa hin hammatu.",
+    "restoreTitle": "Kuusaa guyyaa duraanii deebisi",
+    "restoreSteps": [
+      "Jalqaba kuusaa daataa ammaa buufadhu; faayiloota olkaa'amanis addaan olkaa'i.",
+      "More → Database → Manage → Backups bani. Yeroo UTC kuusaa tokkoon tokkoo ilaalii, kuusaa guyyaa duraanii isa dhihoo filadhu.",
+      "Restore to this backup filattee Lovable keessatti mirkaneessi. Kuusaa daataa pirojektii kanaa bakka jirutti deebisa.",
+      "Deebisuun erga xumuramee booda seensa, qabsiisawwan, nagaheewwanii fi gatiiwwan ilaali. Caasaan kuusaa daataa deebi'e appii ammaa wajjin wal simuu dhiisuu danda'a."
+    ],
+    "restoreWarning": "Deebisuun dhaabbataa dha: galmeewwan kuusaa sana booda uumaman yookaan jijjiiraman ni badu; caasaan kuusaa daataas gara duriitti deebi'a. Kuusaan daataa daqiiqaawwan muraasaaf hin argamu.",
+    "dailyNote": "Cloud guyyaatti al tokko ofumaan kuusaa daataa eega; kuusaawwan hanga gara guyyoota 14 tursiisa. Yeroo kuusaawwan gidduu jiru kamittuu deebisuun hin danda'amu. Kuusaawwan jiran Lovable keessatti ilaali; fuulli kun isaan hin tarreessu.",
+    "filesTitle": "Faayiloota olkaa'aman eegi fi deebisi",
+    "fileSteps": [
+      "More → Storage bani; faayiloota olkaa'aman addaan buufadhu. Maqaa faayilaa fi karaa galmee isaanii isa jalqabaa kuusaa daataa buufatte waliin eegi.",
+      "Garagalcha lammaffaa bakka nageenya qabu olkaa'i. Kuusaawwan daataa guyyaa fi daataa buufame faayiloota kana hin hammatan.",
+      "Faayila bade deebisuuf, garagalcha olkaa'atte More → Storage keessaa karaa isaa isa jalqabaatti olkaa'i. Sana booda suuraa yookaan sanada appii keessatti ilaali."
+    ],
+    "fileWarning": "Kuusaa daataa deebisuun faayiloota haqaman hin deebisu. Garagalcha addaan olkaa'ame malee faayilli bade kuusaa daataa keessaa hin deebi'u.",
+    "docs": "Qajeelfama deebisuu Cloud dubbisi",
+    "editorNote": "Daataa buufachuun, faayiloota buufachuu fi deebisuu mirkaneessuun gulaalaa Lovable keessatti gaggeeffamu; PIN bulchaa appiin miti."
+  },
   "admin": {
     "title": "Gabatee bulchaa",
     "subtitle": "Jijjiiramni meeshaa kana irratti olkaa'ama.",

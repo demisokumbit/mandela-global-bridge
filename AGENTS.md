@@ -32,3 +32,4 @@ use the editor.
 - Keep receipt decision validation in a browser-safe pure module shared by the owner review screen and rule tests, so incomplete checks and duplicate transactions cannot be approved through that screen.
 - Owner review screens use the existing data provider; do not imply cross-device sharing or bank verification while records remain device-local.
 - Lovable Cloud is connected; use its generated clients and preserve the bearer-token middleware alongside existing CSRF and error middleware so future protected server functions receive user sessions safely.
+- Cloud recovery uses Lovable's native database export, daily backup restore, and Storage controls; the app provides guidance, never database dumps, privileged file-copy jobs, or unverified backup inventories.
