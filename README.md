@@ -2,7 +2,7 @@ index.html
 <!DOCTYPE html>
 <html lang="om" dir="ltr">
 <head>
-  <meta charset="UTF-8">
+  <meta mandela-global-bridge.vercel.app
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MANDELA GLOBAL BRIDGE • Ethiopia & UAE</title>
   <style>
