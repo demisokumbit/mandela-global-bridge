@@ -2,8 +2,8 @@
 
 ## Current pass
 
-- [ ] Add owner Cloud recovery guidance for database exports, daily restores, and separately saved files
-- [ ] Verify recovery guidance on mobile and in all three languages
+- [x] Add owner Cloud recovery guidance for database exports, daily restores, and separately saved files
+- [x] Verify recovery guidance on mobile and in all three languages
 
 - [x] Add owner receipt review with duplicate protection, rejection reasons, and invoice access
 - [x] Add owner Moments moderation
