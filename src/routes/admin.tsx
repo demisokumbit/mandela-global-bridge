@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { PinForm } from "@/components/mandela/PinForm";
 import { AdminBookings, AdminMoments } from "@/components/mandela/AdminReviews";
 import { CloudRecovery } from "@/components/mandela/CloudRecovery";
+import { AdminSettings } from "@/components/mandela/AdminSettings";
 import { Section } from "@/components/mandela/PageHeader";
 import { TONES } from "@/components/mandela/tones";
 import { Button } from "@/components/ui/button";
@@ -206,7 +207,7 @@ function AdminPage() {
 
       <Tabs defaultValue="bookings">
         <TabsList className="flex h-auto w-full overflow-x-auto">
-          {(["bookings", "airlines", "cargo", "visa", "jobs", "ads", "moments"] as const).map((k) => (
+          {(["bookings", "airlines", "cargo", "visa", "jobs", "ads", "moments", "settings"] as const).map((k) => (
             <TabsTrigger key={k} value={k} className="shrink-0 text-xs">
               {t(`admin.tabs.${k}`)}
             </TabsTrigger>
@@ -217,6 +218,7 @@ function AdminPage() {
         <TabsContent value="bookings" className="mt-4"><AdminBookings /></TabsContent>
         <TabsContent value="moments" className="mt-4"><AdminMoments /></TabsContent>
         <TabsContent value="recovery" className="mt-4"><CloudRecovery /></TabsContent>
+        <TabsContent value="settings" className="mt-4"><AdminSettings /></TabsContent>
 
         <TabsContent value="airlines" className="mt-4">
           <CrudList

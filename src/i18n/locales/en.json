@@ -266,6 +266,18 @@
     "location": "Current city",
     "verifyTitle": "Verify on official portals"
   },
+  "ownerSettings": {
+      "title": "Payment & support settings",
+      "remittance": "Exchange / remittance recipient",
+      "rates": "Approximate GCC exchange rates",
+      "sar": "SAR for 1 AED",
+      "kwd": "KWD for 1 AED",
+      "rateNote": "These are manually set estimates, not live exchange rates. Customers pay in AED.",
+      "feeNote": "New fees apply to new quotes only. Existing booking totals stay unchanged.",
+      "invalid": "Check the highlighted fields. Fees must be non-negative, exchange rates positive, and the WhatsApp number valid.",
+      "unsaved": "Unsaved changes",
+      "discard": "Discard changes"
+  },
   "recovery": {
     "tab": "Recovery",
     "title": "Cloud backup & recovery",

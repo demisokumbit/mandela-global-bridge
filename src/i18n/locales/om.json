@@ -266,6 +266,18 @@
     "location": "Magaalaa ammaa",
     "verifyTitle": "Marsariitiiwwan mootummaa irratti mirkaneessi"
   },
+  "ownerSettings": {
+      "title": "Qindaa’ina kaffaltii fi deeggarsaa",
+      "remittance": "Fudhataa jijjiirraa / ergaa maallaqaa",
+      "rates": "Tilmaama gatii jijjiirraa GCC",
+      "sar": "SAR AED 1 tokkoof",
+      "kwd": "KWD AED 1 tokkoof",
+      "rateNote": "Kun tilmaama harkaan qindaa’u; gatii jijjiirraa yeroo ammaa miti. Maamiltoonni AED’n kaffalu.",
+      "feeNote": "Kaffaltiin haaraan tilmaama haaraa qofa irratti hojjeta. Gatiin qabsiisa duraanii hin jijjiiramu.",
+      "invalid": "Dirree mallatteeffame ilaali. Kaffaltiin zeeroo gadi ta’uu hin qabu; gatiin jijjiirraa zeeroo caaluu qaba; lakkoofsi WhatsApp sirrii ta’uu qaba.",
+      "unsaved": "Jijjiirama hin olkaa’amne",
+      "discard": "Jijjiirama dhiisi"
+  },
   "recovery": {
     "tab": "Deebisuu",
     "title": "Kuusaa Cloud fi deebisuu",

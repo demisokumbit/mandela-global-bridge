@@ -2,6 +2,9 @@
 
 ## Current pass
 
+- [x] Add editable owner bank/remittance details, GCC rates, service fees, and WhatsApp support settings
+- [x] Test saved settings through a customer booking and payment screen; keep records device-local
+
 - [x] Add owner Cloud recovery guidance for database exports, daily restores, and separately saved files
 - [x] Verify recovery guidance on mobile and in all three languages
 
@@ -17,7 +20,7 @@
 - [x] Verify the key screens in Oromo and Amharic
 
 - [ ] High-contrast redesign (light #F8FAFC / slate #0F172A surfaces, flag colors only on buttons/badges/icons/borders)
-- [ ] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
+- [x] Super-app shell: bottom nav, floating WhatsApp support (admin-configurable, prefills MGB code)
 - [ ] Auto-save form drafts + "Resume unfinished draft" banner + "Edit details" on pending requests
 - [ ] Itemized quotes (base + official taxes + service fee) on flights, visa, cargo
 - [ ] MGB payment codes, third-party payer, receipt upload + transaction ID (duplicates blocked)
