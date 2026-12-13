@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { canApproveReceipt, reviewReceipt } from "@/lib/receipt-review";
 
 import {
   cargoQuote,
@@ -13,6 +14,40 @@ import {
 } from "@/lib/mandela";
 
 const d = makeDefaultData();
+
+const reviewBooking: Booking = {
+  id: "review-1", code: "MGB-VIS-TEST", category: "visa", status: "receipt_submitted",
+  createdAt: "2026-12-11T16:00:00Z", updatedAt: "2026-12-11T16:00:00Z",
+  traveler: { name: "Test Customer", phone: "+971500000000" }, details: [],
+  quote: { base: 1000, taxes: 200, fee: 75, total: 1275 }, stage: 0, source: "self",
+  receipt: { image: "data:image/png;base64,test", txnId: "FT-123", submittedAt: "2026-12-11T16:00:00Z" },
+};
+
+describe("Owner receipt checks", () => {
+  it("requires all four verification checks before approval", () => {
+    expect(canApproveReceipt(reviewBooking, [reviewBooking], [true, true, true, false])).toBe(false);
+    expect(canApproveReceipt(reviewBooking, [reviewBooking], [true, true, true, true])).toBe(true);
+    expect(canApproveReceipt(reviewBooking, [reviewBooking], [])).toBe(false);
+  });
+  it("blocks approval when another booking uses the same normalized transaction ID", () => {
+    const duplicate: Booking = { ...reviewBooking, id: "review-2", code: "MGB-VIS-OTHER" };
+    expect(canApproveReceipt(reviewBooking, [reviewBooking, duplicate], [true, true, true, true])).toBe(false);
+  });
+  it("keeps the quoted AED total unchanged and clears an old rejection after approval", () => {
+    const reviewed = reviewReceipt({ ...reviewBooking, rejectionReason: "Old reason" }, [reviewBooking], "approved", [true, true, true, true], "", "2026-12-11T17:00:00Z");
+    expect(reviewed.status).toBe("approved");
+    expect(reviewed.quote.total).toBe(1275);
+    expect(reviewed.rejectionReason).toBeUndefined();
+  });
+  it("requires a rejection reason and saves it for the customer", () => {
+    expect(reviewReceipt(reviewBooking, [reviewBooking], "rejected", [], " ", "now").status).toBe("receipt_submitted");
+    expect(reviewReceipt(reviewBooking, [reviewBooking], "rejected", [], " Amount does not match ", "now").rejectionReason).toBe("Amount does not match");
+  });
+  it("does not approve bookings without a receipt or awaiting payment", () => {
+    expect(canApproveReceipt({ ...reviewBooking, receipt: { image: "", txnId: "FT-123", submittedAt: "now" } }, [], [true, true, true, true])).toBe(false);
+    expect(reviewReceipt({ ...reviewBooking, status: "pending_payment" }, [], "approved", [true, true, true, true], "", "now").status).toBe("pending_payment");
+  });
+});
 
 describe("Mandela Apps rules", () => {
   it("admin PIN is 1234", () => {

@@ -14,7 +14,7 @@ export function AppFooter() {
   const [open, setOpen] = useState(false);
 
   return (
-    <footer className="no-print mt-10 bg-slate text-slate-foreground">
+    <footer className="premium-surface no-print mt-10 rounded-t-3xl text-slate-foreground">
       <div className="flag-stripe h-1" />
       <div className="space-y-5 px-5 py-7">
         <a

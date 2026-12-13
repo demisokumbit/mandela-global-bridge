@@ -20,7 +20,7 @@ export function PageHeader({
 }) {
   const { t } = useI18n();
   return (
-    <div className="no-print bg-slate px-5 pb-9 pt-4 text-slate-foreground">
+    <div className="premium-surface no-print px-5 pb-9 pt-4 text-slate-foreground">
       <Link
         to="/"
         className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-slate-foreground/20 px-3 py-1.5 text-xs font-semibold"
@@ -58,7 +58,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-3xl border bg-card p-5 text-card-foreground shadow-card", className)}>
+    <section className={cn("rounded-3xl border border-t-4 border-t-emerald bg-card p-5 text-card-foreground shadow-card", className)}>
       <h2 className="mb-4 flex items-center gap-2 text-base font-bold [&_svg]:size-5">
         {icon}
         {title}

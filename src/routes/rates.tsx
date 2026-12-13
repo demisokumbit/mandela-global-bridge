@@ -29,7 +29,7 @@ function Row({ label, base, taxes, fee, total }: { label: string; base: number; 
 }
 
 function RatesPage() {
-  const { t } = useI18n();
+  const { t, td } = useI18n();
   const { data } = useAppData();
   const { settings, cargo } = data;
   return (
@@ -49,7 +49,7 @@ function RatesPage() {
         </Section>
         <Section title={t("rates.visa")} icon={<PassportIcon className="text-gold" />}>
           <ul className="space-y-2">
-            {data.visaPrices.map((p) => <Row key={p.id} label={p.type} {...visaQuote(p, false, settings)} />)}
+            {data.visaPrices.map((p) => <Row key={p.id} label={td(p.type)} {...visaQuote(p, false, settings)} />)}
           </ul>
         </Section>
         <p className="px-1 text-xs text-muted-foreground">{t("common.indicative")}</p>

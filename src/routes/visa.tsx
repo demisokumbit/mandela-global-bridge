@@ -31,7 +31,7 @@ export const Route = createFileRoute("/visa")({
 });
 
 function VisaPage() {
-  const { t, tl } = useI18n();
+  const { t, td, tl } = useI18n();
   const { data } = useAppData();
   const [express, setExpress] = useState(false);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
@@ -70,12 +70,12 @@ function VisaPage() {
                   <li key={p.id} className="rounded-2xl border p-3">
                     <div className="mb-2 flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-bold">{p.type}</p>
+                        <p className="text-sm font-bold">{td(p.type)}</p>
                         <p className="text-xs text-muted-foreground">
-                          {t("visa.processing")}: {p.processing}
+                          {t("visa.processing")}: {td(p.processing)}
                         </p>
                       </div>
-                      <span className="shrink-0 font-display font-extrabold">{formatAED(q.total)}</span>
+                      <span className="shrink-0 pr-9 text-right font-display text-sm font-extrabold">{formatAED(q.total)}</span>
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       {t("quote.base")} {formatAED(q.base)} · {t("quote.taxes")} {formatAED(q.taxes)} · {t("quote.fee")}{" "}
@@ -99,11 +99,11 @@ function VisaPage() {
                   {i + 1}
                 </span>
                 <div className="pt-1">
-                  <p className="font-bold leading-tight">{s.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{s.description}</p>
+                  <p className="font-bold leading-tight">{td(s.title)}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{td(s.description)}</p>
                   {s.duration && (
                     <span className="mt-1.5 inline-block rounded-full border border-gold px-2 py-0.5 text-[11px] font-bold">
-                      {s.duration}
+                      {td(s.duration)}
                     </span>
                   )}
                 </div>
@@ -151,7 +151,7 @@ function VisaPage() {
               label: t("visa.visaType"),
               type: "select",
               required: true,
-              options: data.visaPrices.map((p) => p.type),
+              options: data.visaPrices.map((p) => ({ value: p.type, label: td(p.type) })),
             },
             { name: "nationality", label: t("visa.nationality"), required: true, placeholder: "Ethiopian" },
             { name: "passport", label: t("visa.passportNo"), required: true },
@@ -163,7 +163,7 @@ function VisaPage() {
             return p ? visaQuote(p, express, data.settings) : makeQuote(0, 0, 0);
           }}
           details={(v) => [
-            { label: t("visa.visaType"), value: v["type"] ?? "" },
+            { label: t("visa.visaType"), value: td(v["type"] ?? "") },
             { label: t("visa.speed"), value: express ? t("visa.express") : t("visa.standard") },
             { label: t("visa.nationality"), value: v["nationality"] ?? "" },
             { label: t("visa.passportNo"), value: v["passport"] ?? "" },

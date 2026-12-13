@@ -43,7 +43,7 @@ const PORTALS = [
 ] as const;
 
 function JobsPage() {
-  const { t, tl } = useI18n();
+  const { t, td, tl } = useI18n();
   const { data } = useAppData();
   const guide = tl<{ title: string; desc: string }>("jobs.guide");
 
@@ -123,13 +123,13 @@ function JobsPage() {
               {data.jobs.map((j) => (
                 <li key={j.id} className="rounded-2xl border p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-bold leading-tight">{j.title}</p>
+                    <p className="font-bold leading-tight">{td(j.title)}</p>
                     <span className="shrink-0 rounded-full bg-gold-soft px-2 py-0.5 text-[11px] font-bold text-gold-foreground">
-                      {j.jobType}
+                      {td(j.jobType)}
                     </span>
                   </div>
                   <div className="mt-2 space-y-1 text-xs text-muted-foreground">
-                    <p className="flex items-center gap-1.5"><Building2 className="size-3.5" />{j.company}</p>
+                    <p className="flex items-center gap-1.5"><Building2 className="size-3.5" />{td(j.company)}</p>
                     <p className="flex items-center gap-1.5"><MapPin className="size-3.5" />{j.location}</p>
                     <p className="flex items-center gap-1.5 font-semibold text-emerald"><Wallet className="size-3.5" />{j.salary}</p>
                   </div>

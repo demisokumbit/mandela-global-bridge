@@ -25,10 +25,18 @@ function lookup(messages: unknown, key: string): unknown {
   }, messages);
 }
 
+export function translateData(messages: unknown, value: string): string {
+  const data = lookup(messages, "data");
+  if (!data || typeof data !== "object") return value;
+  const translated = (data as Record<string, unknown>)[value];
+  return typeof translated === "string" ? translated : value;
+}
+
 interface I18nValue {
   lang: string;
   setLang: (code: string) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
+  td: (value: string) => string;
   tl: <T = string>(key: string) => T[];
 }
 
@@ -64,6 +72,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [current],
   );
 
+  const td = useCallback((value: string): string => translateData(current.messages, value), [current]);
+
   const tl = useCallback(
     <T,>(key: string): T[] => {
       const value = lookup(current.messages, key);
@@ -74,7 +84,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [current],
   );
 
-  return <I18nContext.Provider value={{ lang, setLang, t, tl }}>{children}</I18nContext.Provider>;
+  return <I18nContext.Provider value={{ lang, setLang, t, td, tl }}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {

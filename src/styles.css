@@ -83,6 +83,7 @@
 
   /* Pan-African accents — buttons, badges, icons and borders only. */
   --emerald: oklch(0.464 0.111 156.9); /* #006B3F */
+  --emerald-dark: oklch(0.285 0.065 157); /* #043923 */
   --emerald-foreground: oklch(1 0 0);
   --emerald-soft: oklch(0.95 0.03 156.9);
   --gold: oklch(0.872 0.176 93.5); /* #FCD116 */
@@ -121,11 +122,39 @@
   --input: oklch(0.88 0.018 255);
   --ring: var(--emerald);
 
+  --night: oklch(0.17 0.025 250);
+  --crimson-dark: oklch(0.31 0.11 15);
+  --flag-white: oklch(1 0 0);
+  --flag-black: oklch(0 0 0);
+  --eth-green: oklch(0.51 0.15 145);
+  --eth-yellow: oklch(0.86 0.17 95);
+  --eth-red: oklch(0.51 0.2 25);
+  --uae-green: oklch(0.48 0.14 150);
+  --uae-red: oklch(0.55 0.23 27);
+
+  --premium-surface: linear-gradient(
+    135deg,
+    var(--emerald-dark) 0%,
+    var(--night) 52%,
+    var(--crimson-dark) 100%
+  );
   --stripe-flag: linear-gradient(
     90deg,
     var(--emerald) 0 33.33%,
     var(--gold) 33.33% 66.66%,
     var(--flag-red) 66.66% 100%
+  );
+  --stripe-eth: linear-gradient(
+    180deg,
+    var(--eth-green) 0 33.33%,
+    var(--eth-yellow) 33.33% 66.66%,
+    var(--eth-red) 66.66% 100%
+  );
+  --stripe-uae: linear-gradient(
+    180deg,
+    var(--uae-green) 0 33.33%,
+    var(--flag-white) 33.33% 66.66%,
+    var(--flag-black) 66.66% 100%
   );
   --shadow-card: 0 1px 2px oklch(0.21 0.032 264.7 / 6%), 0 8px 24px -12px oklch(0.21 0.032 264.7 / 18%);
   --shadow-float: 0 10px 30px -8px oklch(0.21 0.032 264.7 / 40%);
@@ -171,6 +200,16 @@
 @utility flag-stripe {
   background-image: var(--stripe-flag);
 }
+@utility premium-surface {
+  background-image: var(--premium-surface);
+}
+@utility flag-half-eth {
+  background-image: var(--stripe-eth);
+}
+@utility flag-half-uae {
+  background-image: var(--stripe-uae);
+  border-left: 8px solid var(--uae-red);
+}
 @utility shadow-card {
   box-shadow: var(--shadow-card);
 }
@@ -178,6 +217,19 @@
   box-shadow: var(--shadow-float);
 }
 
+@keyframes plane-float {
+  0%,
+  100% {
+    margin-left: -2px;
+  }
+  50% {
+    margin-left: 2px;
+    margin-top: -2px;
+  }
+}
+@utility animate-plane-float {
+  animation: plane-float 2.2s ease-in-out infinite;
+}
 @keyframes sun-rise {
   from {
     transform: translateY(18%) scale(0.92);
@@ -203,6 +255,12 @@
 }
 @utility animate-rise-in {
   animation: rise-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-plane-float {
+    animation: none;
+  }
 }
 
 @media print {

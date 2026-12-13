@@ -20,7 +20,7 @@ export const Route = createFileRoute("/moments")({
 });
 
 function MomentCard({ m }: { m: Moment }) {
-  const { t } = useI18n();
+  const { t, td } = useI18n();
   const { update } = useAppData();
   const [text, setText] = useState("");
   return (
@@ -34,7 +34,7 @@ function MomentCard({ m }: { m: Moment }) {
             {t(`moments.${m.kind}`)}
           </span>
         </div>
-        <p className="text-sm">{m.text}</p>
+        <p className="text-sm">{td(m.text)}</p>
         {m.status === "pending" && <p className="text-xs font-semibold text-flag-red">{t("moments.pending")}</p>}
         {m.status === "approved" && (
           <div className="space-y-2 border-t pt-2">
@@ -45,15 +45,15 @@ function MomentCard({ m }: { m: Moment }) {
             {m.comments.map((c) => (
               <p key={c.id} className="text-xs">
                 <span className="font-bold">{c.author}: </span>
-                {c.text}
+                {td(c.text)}
               </p>
             ))}
             <form
-              className="flex gap-2"
+              className="flex gap-2 pr-11"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!text.trim()) return;
-                const comment = { id: crypto.randomUUID(), author: "Guest", text: text.trim(), createdAt: new Date().toISOString() };
+                const comment = { id: crypto.randomUUID(), author: t("moments.guest"), text: text.trim(), createdAt: new Date().toISOString() };
                 update((prev) => ({
                   moments: prev.moments.map((x) => (x.id === m.id ? { ...x, comments: [...x.comments, comment] } : x)),
                 }));
