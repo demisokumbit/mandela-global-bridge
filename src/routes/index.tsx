@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, Box, BriefcaseBusiness, ChevronRight, Plane } from "lucide-react";
+import { BadgeCheck, Box, BriefcaseBusiness, ChevronRight, CircleDollarSign, FileCheck2, HandHelping, Newspaper, Plane, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { AdCarousel } from "@/components/mandela/AdCarousel";
@@ -98,6 +98,44 @@ function Index() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="px-4">
+        <Link to="/concierge" className="flex items-center gap-4 rounded-3xl border border-t-4 border-t-gold bg-card p-5 shadow-card">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold-soft text-gold-foreground"><HandHelping /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold">{t("home.conciergeTitle")}</span>
+            <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{t("home.conciergeText")}</span>
+            <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-emerald">{t("home.conciergeCta")}<ChevronRight className="size-4" /></span>
+          </span>
+        </Link>
+      </section>
+
+      <section className="px-4">
+        <h2 className="mb-3 px-1 text-lg font-bold">{t("home.miniApps")}</h2>
+        <div className="grid grid-cols-3 gap-2">
+          {([
+            { to: "/rates", key: "rates", icon: CircleDollarSign },
+            { to: "/news", key: "news", icon: Newspaper },
+            { to: "/documents", key: "documents", icon: FileCheck2 },
+          ] as const).map(({ to, key, icon: Icon }) => (
+            <Link key={to} to={to} className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border bg-card p-3 text-center text-xs font-bold shadow-card">
+              <Icon className="size-6 text-emerald" />{t(`${key}.title`)}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 pb-2">
+        <h2 className="mb-3 px-1 text-lg font-bold">{t("home.trustTitle")}</h2>
+        <Link to="/transparency" className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-card">
+          <ShieldCheck className="size-7 shrink-0 text-emerald" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold">{t("transparency.title")}</span>
+            <span className="block text-xs text-muted-foreground">{t("transparency.subtitle")}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0" />
+        </Link>
       </section>
     </div>
   );

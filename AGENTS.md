@@ -34,3 +34,4 @@ use the editor.
 - Lovable Cloud is connected; use its generated clients and preserve the bearer-token middleware alongside existing CSRF and error middleware so future protected server functions receive user sessions safely.
 - Cloud recovery uses Lovable's native database export, daily backup restore, and Storage controls; the app provides guidance, never database dumps, privileged file-copy jobs, or unverified backup inventories.
 - Validate owner payment/support settings with a shared browser-safe schema; merge only editable fields into existing settings and never recalculate quotes already attached to bookings.
+- Complete assisted requests through the shared pure helper so repeat actions cannot create duplicate bookings; preserve the owner-entered quote and mark the booking as assisted.

@@ -433,6 +433,11 @@
     "completed": "Xumurame",
     "viewId": "Suuraa ID",
     "reportsTitle": "Gabaasa iccitii eeganii kennan",
+    "reportStatus": {
+      "new": "Haaraa",
+      "reviewing": "Irra deebi’ii ilaalu",
+      "closed": "Cufame"
+    },
     "momentsTitle": "To’annoo Muuxannoo",
     "approvePost": "Mirkaneessi",
     "rejectPost": "Didi",
@@ -607,7 +612,8 @@
     "idPhoto": "Suuraa paaspoortii / ID",
     "send": "Garee keenyaaf ergi",
     "done": "Fudhatame! Gareen keenya yeroo dhihoo keessatti WhatsAppiin si qunnama.",
-    "whatsappNote": "Suuraan ID app keessatti olkaa’ame."
+    "whatsappNote": "Suuraan ID app keessatti olkaa’ame.",
+    "deviceNote": "Gaaffiin kun fi suuraan ID meeshaa kana irratti kan hafu. Garee keenya qunnamuuf ergaa WhatsApp ergi."
   },
   "transparency": {
     "title": "Giddugala iftoominaa",
@@ -616,6 +622,7 @@
     "pricingText": "Tilmaamni hundi baasi bu’uuraa, gibira mootummaa fi kaffaltii tajaajilaa keenya addaan agarsiisa.",
     "reportTitle": "Matta’aa ykn kaffaltii baay’ee gabaasi",
     "reportText": "Maqaa malee. Maqaa kee gonkumaa hin gaafannu. Nagahee ykn suuraa yoo qabaatte dabali.",
+    "deviceNote": "Maqaa malee meeshaa kana irratti kan kuufame, abbaan appii as keessatti ilaala. Maqaan hin dabalamu, gabaasni WhatsApp hin ergamu.",
     "category": "Wanti maal ta’e?",
     "categories": [
       "Matta’aa gaafatame",
@@ -632,11 +639,15 @@
     "incidentDate": "Guyyaa taatee",
     "evidence": "Ragaa nagahee / suuraa",
     "contact": "Quunnamtii (dirqama miti; deebii yoo barbaadde qofa)",
+    "contactNote": "Odeeffannoon quunnamtii si beeksuu danda’a.",
     "submit": "Gabaasa maqaa malee ergi",
     "submitted": "Gabaasni fudhatame. Wabii kee: {ref}",
     "verifyTitle": "Marsariitiiwwan mootummaa mirkaneessaa",
     "pnrTitle": "PNR xiyyaaraa / qabsiisa mirkaneessi",
     "checkPnr": "PNR ilaali",
+    "pnrNote": "Wabii qabsiisaa fi maqaa abbaa warraa marsariitii xiyyaaraa ofii irratti galchi.",
+    "verificationBadge": "Madda ofii ta’an irraa mirkaneessi",
+    "locationError": "Bakki hin argamne. Bakka harka keetiin galchi.",
     "portals": {
       "lmis": "Itoophiyaa LMIS — galmee hojii biyya alaa",
       "mols": "Itoophiyaa Ministeera Hojii fi Dandeettii",

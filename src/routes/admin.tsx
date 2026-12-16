@@ -7,6 +7,7 @@ import { PinForm } from "@/components/mandela/PinForm";
 import { AdminBookings, AdminMoments } from "@/components/mandela/AdminReviews";
 import { CloudRecovery } from "@/components/mandela/CloudRecovery";
 import { AdminSettings } from "@/components/mandela/AdminSettings";
+import { AdminAssisted, AdminReports } from "@/components/mandela/AdminAssistance";
 import { Section } from "@/components/mandela/PageHeader";
 import { TONES } from "@/components/mandela/tones";
 import { Button } from "@/components/ui/button";
@@ -206,8 +207,8 @@ function AdminPage() {
       </div>
 
       <Tabs defaultValue="bookings">
-        <TabsList className="flex h-auto w-full overflow-x-auto">
-          {(["bookings", "airlines", "cargo", "visa", "jobs", "ads", "moments", "settings"] as const).map((k) => (
+        <TabsList className="flex h-auto w-full flex-wrap">
+          {(["bookings", "assisted", "airlines", "cargo", "visa", "jobs", "ads", "moments", "reports", "settings"] as const).map((k) => (
             <TabsTrigger key={k} value={k} className="shrink-0 text-xs">
               {t(`admin.tabs.${k}`)}
             </TabsTrigger>
@@ -216,7 +217,9 @@ function AdminPage() {
         </TabsList>
 
         <TabsContent value="bookings" className="mt-4"><AdminBookings /></TabsContent>
+        <TabsContent value="assisted" className="mt-4"><AdminAssisted /></TabsContent>
         <TabsContent value="moments" className="mt-4"><AdminMoments /></TabsContent>
+        <TabsContent value="reports" className="mt-4"><AdminReports /></TabsContent>
         <TabsContent value="recovery" className="mt-4"><CloudRecovery /></TabsContent>
         <TabsContent value="settings" className="mt-4"><AdminSettings /></TabsContent>
 

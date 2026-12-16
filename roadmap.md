@@ -2,6 +2,10 @@
 
 ## Current pass
 
+- [x] Add Concierge requests with ID upload, WhatsApp handoff, and duplicate-safe owner booking creation
+- [x] Add Transparency reports, official verification links, and owner report status tracking
+- [x] Verify both workflows on mobile and in English, Afaan Oromoo, and Amharic
+
 - [x] Add editable owner bank/remittance details, GCC rates, service fees, and WhatsApp support settings
 - [x] Test saved settings through a customer booking and payment screen; keep records device-local
 
@@ -28,10 +32,10 @@
 - [ ] Flights tiers (domestic/international, economy/business, urgent/advance)
 - [ ] Visa tiers (standard/express), anti-scam banner, 4-step tracker
 - [ ] Cargo tiers (express/standard), calculator, tracking lookup, QR legal trade manifest + prohibited checklist
-- [ ] Transparency hub: anonymous whistleblower portal, official verification links, partnership badge
-- [ ] Concierge "Fill it for me" + admin Assisted Requests workspace
+- [x] Transparency hub: anonymous whistleblower portal, official verification links, partnership badge
+- [x] Concierge "Fill it for me" + admin Assisted Requests workspace
 - [ ] Rates gallery, Laws & News hub, Documents & Requirements checklists
 - [x] Moments feed with comments + admin moderation
 - [ ] Settings: language, privacy, 2FA toggle, privacy & refund policy, payment gateway readiness
 - [ ] Admin: bookings & receipt verification, price & route registry, live flight price checker, settings, analytics
-- [ ] om / am translations for all new text
+- [x] om / am translations for all new text

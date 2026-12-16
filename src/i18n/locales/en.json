@@ -433,6 +433,11 @@
     "completed": "Completed",
     "viewId": "ID photo",
     "reportsTitle": "Whistleblower reports",
+    "reportStatus": {
+      "new": "New",
+      "reviewing": "Reviewing",
+      "closed": "Closed"
+    },
     "momentsTitle": "Moments moderation",
     "approvePost": "Approve",
     "rejectPost": "Reject",
@@ -576,7 +581,8 @@
     "idPhoto": "Passport / ID photo",
     "send": "Send to our team",
     "done": "Received! Our team will contact you on WhatsApp shortly.",
-    "whatsappNote": "ID photo uploaded in the app."
+    "whatsappNote": "ID photo uploaded in the app.",
+    "deviceNote": "This request and ID photo stay on this device. Send the WhatsApp message to contact our team."
   },
   "transparency": {
     "title": "Transparency Hub",
@@ -585,6 +591,7 @@
     "pricingText": "Every quote shows the base carrier or official cost, official taxes and our service fee — separately.",
     "reportTitle": "Report bribery / overcharging",
     "reportText": "Anonymous. We never ask for your name. Add a receipt or photo if you have one.",
+    "deviceNote": "Saved anonymously on this device for owner review here. No name is attached and the report is not sent to WhatsApp.",
     "category": "What happened?",
     "categories": [
       "Bribery request",
@@ -601,11 +608,15 @@
     "incidentDate": "Date of incident",
     "evidence": "Receipt / photo evidence",
     "contact": "Contact (optional, only if you want a reply)",
+    "contactNote": "Adding contact details may identify you.",
     "submit": "Submit anonymous report",
     "submitted": "Report received. Your reference: {ref}",
     "verifyTitle": "Official verification portals",
     "pnrTitle": "Airline PNR / booking check",
     "checkPnr": "Check PNR",
+    "pnrNote": "Enter your booking reference and surname on the airline’s official page.",
+    "verificationBadge": "Verify directly with official sources",
+    "locationError": "Location unavailable. Enter the location manually.",
     "portals": {
       "lmis": "Ethiopia LMIS — overseas employment registration",
       "mols": "Ethiopia Ministry of Labour and Skills",
