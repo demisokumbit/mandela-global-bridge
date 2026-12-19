@@ -17,6 +17,7 @@
     "supportId": "የቦታ ማስያዣ/ክፍያ መለያዬ፦ {code}",
     "localNote": "በዚህ መሣሪያ ላይ ተቀምጧል።",
     "official": "ኦፊሻል መተግበሪያ • ኢትዮጵያ እና UAE",
+    "slogan": "Gabaa Bilisaa fi Haqa Qabeessa",
     "ethiopia": "ኢትዮጵያ",
     "uae": "ዱባይ (UAE)"
   },
@@ -491,7 +492,52 @@
     "track": "ክትትል",
     "moments": "ቅጽበቶች",
     "requests": "ጥያቄዎቼ",
-    "settings": "ቅንብሮች"
+    "settings": "ቅንብሮች",
+    "notifications": "ማሳወቂያዎች"
+  },
+  "tabs": {
+    "home": "መነሻ",
+    "services": "አገልግሎት",
+    "desk": "የእኔ ሥራ",
+    "account": "መለያ"
+  },
+  "verify": {
+    "badge": "የተረጋገጠ ይፋዊ መድረክ ✔",
+    "title": "የኤጀንት መታወቂያ ማረጋገጫ",
+    "placeholder": "የኤጀንት መለያ ያስገቡ፣ ለምሳሌ MGB-AGT-1001",
+    "check": "ያረጋግጡ",
+    "ok": "ተረጋገጠ፦ {role}። የMandela Global Bridge ይፋዊ ኤጀንት ነው።",
+    "notFound": "አልተረጋገጠም፦ {code} በይፋዩ የኤጀንቶች ዝርዝር ላይ የለም።",
+    "warning": "ለግል ሂሳብ በፍጹም አይክፈሉ። በMGB ኮድዎ ወደ ይፋዩ ሂሳብ ብቻ ይክፈሉ።"
+  },
+  "quick": {
+    "visa": "ቪዛ",
+    "passport": "ፓስፖርት",
+    "passportHint": "አዲስ / ታዲስ",
+    "flights": "በረራዎች",
+    "cargo": "ጭነት",
+    "arrival": "የመድረሻ ማረፊያ",
+    "arrivalHint": "AED 800–1,500",
+    "tourism": "የዱባይ ቱሪዝም"
+  },
+  "feed": {
+    "title": "የተረጋገጠ ገጽ",
+    "openMoments": "ማህበረሰብ",
+    "verifiedBadge": "የተረጋገጠ",
+    "onlyVerified": "በዚህ ላይ ማትዎችን የሚለጥፉት ከፍተኛ አስተዳዳሪ፣ ይፋዊ አማካሪ እና የጸደቁ የተረጋገጡ ኤጀንቶች ብቻ ናቸው። ሁሉም ሰው ሊወድ እና አስተያየት መስጠት ይችላል።"
+  },
+  "sos": {
+    "advisor": "ይፋዊ አማካሪ ይጠይቁ",
+    "sos": "አስቸኳይ እርዳታ",
+    "sosTitle": "አስቸኳይ እርዳታ — የUAE ፖሊስ 999 · የኢትዮጵያ ቆንስላ ዱባይ +971 4 269 9111",
+    "numbers": "አስቸኳይ፦ የUAE ፖሊስ 999 · የኢትዮጵያ ቆንስላ ዱባይ +971 4 269 9111"
+  },
+  "services": {
+    "title": "ሁሉም አገልግሎቶች",
+    "subtitle": "ሁሉም የMandela Global Bridge አገልግሎቶች በአንድ ቦታ",
+    "passportDesc": "አዲስ ፓስፖርት እና ታዲስ መመሪያ",
+    "arrivalDesc": "የተረጋገጠ የመድረሻ ማረፊያ AED 800–1,500",
+    "tourismDesc": "የዱባይ ቱሪዝም መመሪያ እና ማንቂያዎች"
   },
   "quote": {
     "title": "ግልጽ የዋጋ ዝርዝር",
