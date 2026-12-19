@@ -17,6 +17,7 @@
     "supportId": "My Booking/Payment ID: {code}",
     "localNote": "Saved on this device.",
     "official": "Official App • Ethiopia & UAE",
+    "slogan": "Gabaa Bilisaa fi Haqa Qabeessa",
     "ethiopia": "Ethiopia",
     "uae": "Dubai (UAE)"
   },
@@ -33,6 +34,19 @@
     "resume": "Resume",
     "discard": "Discard"
   },
+  "cards": {
+    "passport": {
+      "title": "Passport Services",
+      "desc": "New passport & renewal"
+    },
+    "arrival": {
+      "title": "Arrival Stay",
+      "desc": "Verified rooms AED 800–1,500"
+    },
+    "tourism": {
+      "title": "Dubai Tourism",
+      "desc": "Guides & travel alerts"
+    },
   "cards": {
     "cargo": {
       "title": "Cargo & Shipping",
@@ -455,7 +469,53 @@
     "taxesLabel": "Official taxes (AED)",
     "feeLabel": "Service fee (AED)"
   },
+  "tabs": {
+    "home": "Home",
+    "services": "Services",
+    "desk": "My Desk",
+    "account": "Account"
+  },
   "nav": {
+    "notifications": "Notifications"
+  },
+  "verify": {
+    "badge": "Official Verified Platform ✔",
+    "title": "Agent ID Verification",
+    "placeholder": "Enter Agent ID, e.g. MGB-AGT-1001",
+    "check": "Check",
+    "ok": "Verified: {role}. Official Mandela Global Bridge agent.",
+    "notFound": "Not verified: {code} is not on our official agent list.",
+    "warning": "Never send money to a personal account. Pay only to the official account with your MGB code."
+  },
+  "quick": {
+    "visa": "Visa",
+    "passport": "Passport",
+    "passportHint": "New / Renewal",
+    "flights": "Flights",
+    "cargo": "Cargo",
+    "arrival": "Arrival Stay",
+    "arrivalHint": "AED 800–1,500",
+    "tourism": "Dubai Tourism"
+  },
+  "feed": {
+    "title": "Verified-Only Feed",
+    "openMoments": "Community",
+    "verifiedBadge": "Verified",
+    "onlyVerified": "Only the Super Admin, Official Advisor and approved Verified Agents can publish here. Everyone can like and comment."
+  },
+  "sos": {
+    "advisor": "Ask Official Advisor",
+    "sos": "Emergency SOS",
+    "sosTitle": "Emergency SOS — UAE Police 999 · Ethiopian Consulate Dubai +971 4 269 9111",
+    "numbers": "Emergency: UAE Police 999 · Ethiopian Consulate Dubai +971 4 269 9111"
+  },
+  "services": {
+    "title": "All Services",
+    "subtitle": "Everything Mandela Global Bridge offers, in one place",
+    "passportDesc": "New passport & renewal guide",
+    "arrivalDesc": "Verified arrival stay AED 800–1,500",
+    "tourismDesc": "Dubai tourism guide & alerts"
+  },
     "home": "Home",
     "track": "Track",
     "moments": "Moments",

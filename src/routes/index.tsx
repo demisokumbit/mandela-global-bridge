@@ -1,27 +1,43 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, Box, BriefcaseBusiness, ChevronRight, CircleDollarSign, FileCheck2, HandHelping, Newspaper, Plane, ShieldCheck } from "lucide-react";
-import type { ReactNode } from "react";
+import {
+  BadgeCheck,
+  Boxes,
+  Heart,
+  Landmark,
+  MessageCircle,
+  Newspaper,
+  Plane,
+  Search,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 
 import { AdCarousel } from "@/components/mandela/AdCarousel";
-import { PassportIcon, SunEmblem } from "@/components/mandela/icons";
-import { toneClasses } from "@/components/mandela/tones";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useI18n } from "@/i18n";
-import type { Tone } from "@/lib/mandela";
+import { OFFICIAL_AGENTS, type Moment } from "@/lib/mandela";
+import { pageHead } from "@/lib/seo";
+import { useAppData } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mandela Apps — Cargo, Flights, Visa & Jobs" },
+      { title: "Mandela Global Bridge — Ethiopia & UAE" },
       {
         name: "description",
         content:
-          "Ship cargo to Ethiopia, compare flights, process UAE visas and find trusted jobs — all via WhatsApp.",
+          "Official verified platform: visas, passports, flights, cargo and Dubai travel support for the Ethiopian community.",
       },
-      { property: "og:title", content: "Mandela Apps — Cargo, Flights, Visa & Jobs" },
+      { property: "og:title", content: "Mandela Global Bridge — Ethiopia & UAE" },
       {
         property: "og:description",
-        content: "Verified partners for cargo, flight tickets, visas and jobs in the UAE.",
+        content: "Official verified platform for visas, flights, cargo and travel support.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,112 +46,269 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type CardTo = "/cargo" | "/flights" | "/visa" | "/jobs";
+const LIKES_KEY = "mandela.likes.v1";
+
+type QuickCard = {
+  to: string;
+  icon: typeof Plane;
+  titleKey: string;
+  priceKey?: string;
+  accent: string;
+};
+
+const quickCards: QuickCard[] = [
+  { to: "/visa", icon: Landmark, titleKey: "quick.visa", accent: "bg-emerald-soft text-emerald" },
+  { to: "/documents", icon: ShieldCheck, titleKey: "quick.passport", priceKey: "quick.passportHint", accent: "bg-gold-soft text-gold-foreground" },
+  { to: "/flights", icon: Plane, titleKey: "quick.flights", accent: "bg-flag-red-soft text-flag-red" },
+  { to: "/cargo", icon: Boxes, titleKey: "quick.cargo", accent: "bg-emerald-soft text-emerald" },
+  { to: "/concierge", icon: Sparkles, titleKey: "quick.arrival", priceKey: "quick.arrivalHint", accent: "bg-gold-soft text-gold-foreground" },
+  { to: "/news", icon: Newspaper, titleKey: "quick.tourism", accent: "bg-flag-red-soft text-flag-red" },
+];
+
+function AgentChecker() {
+  const { t } = useI18n();
+  const [code, setCode] = useState("");
+  const [result, setResult] = useState<{ ok: boolean; label: string } | null>(null);
+
+  const check = () => {
+    const key = code.trim().toUpperCase();
+    if (!key) return;
+    const role = OFFICIAL_AGENTS[key];
+    setResult(role ? { ok: true, label: role } : { ok: false, label: key });
+  };
+
+  return (
+    <section className="px-4 pt-4">
+      <div className="flex items-center gap-2 rounded-2xl border border-emerald/30 bg-emerald-soft px-3 py-2">
+        <BadgeCheck className="size-4 shrink-0 text-emerald" />
+        <p className="text-[11px] font-extrabold uppercase tracking-wide text-emerald">
+          {t("verify.badge")}
+        </p>
+      </div>
+      <div className="mt-2 rounded-2xl border bg-card p-3 shadow-card">
+        <p className="text-xs font-bold">{t("verify.title")}</p>
+        <div className="mt-2 flex gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value);
+                setResult(null);
+              }}
+              onKeyDown={(e) => e.key === "Enter" && check()}
+              placeholder="MGB-AGT-0000"
+              aria-label={t("verify.placeholder")}
+              className="pl-9 uppercase"
+            />
+          </div>
+          <Button type="button" variant="emerald" onClick={check}>
+            {t("verify.check")}
+          </Button>
+        </div>
+        {result && (
+          <div
+            role="status"
+            className={cn(
+              "mt-2 rounded-xl border px-3 py-2 text-xs font-semibold",
+              result.ok
+                ? "border-emerald/40 bg-emerald-soft text-emerald"
+                : "border-destructive/40 bg-flag-red-soft text-destructive",
+            )}
+          >
+            {result.ok
+              ? t("verify.ok", { role: result.label })
+              : t("verify.notFound", { code: result.label })}
+          </div>
+        )}
+        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{t("verify.warning")}</p>
+      </div>
+    </section>
+  );
+}
+
+function QuickAccess() {
+  const { t } = useI18n();
+  return (
+    <section className="pt-5">
+      <h2 className="px-4 text-lg font-bold">{t("home.servicesTitle")}</h2>
+      <div className="mt-3 flex gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {quickCards.map((c) => (
+          <Link
+            key={c.titleKey}
+            to={c.to}
+            className="flex w-28 shrink-0 flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center shadow-card transition active:scale-[0.97]"
+          >
+            <span className={cn("grid size-11 place-items-center rounded-xl [&_svg]:size-5", c.accent)}>
+              <c.icon />
+            </span>
+            <span className="text-xs font-bold leading-tight">{t(c.titleKey)}</span>
+            {c.priceKey && <span className="text-[10px] font-semibold text-muted-foreground">{t(c.priceKey)}</span>}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FeedCard({ m }: { m: Moment }) {
+  const { t, td } = useI18n();
+  const { update } = useAppData();
+  const [liked, setLiked] = useState(false);
+  const [text, setText] = useState("");
+
+  useEffect(() => {
+    try {
+      const liked = JSON.parse(window.localStorage.getItem(LIKES_KEY) ?? "[]") as string[];
+      setLiked(liked.includes(m.id));
+    } catch {
+      /* ignore corrupted storage */
+    }
+  }, [m.id]);
+
+  const toggleLike = () => {
+    const next = !liked;
+    setLiked(next);
+    try {
+      const raw = (JSON.parse(window.localStorage.getItem(LIKES_KEY) ?? "[]") as string[]).filter(
+        (id) => (next ? id !== m.id : true),
+      );
+      window.localStorage.setItem(LIKES_KEY, JSON.stringify(next ? [...raw, m.id] : raw));
+    } catch {
+      /* ignore corrupted storage */
+    }
+    update((prev) => ({
+      moments: prev.moments.map((x) =>
+        x.id === m.id ? { ...x, likes: Math.max(0, (x.likes ?? 0) + (next ? 1 : -1)) } : x,
+      ),
+    }));
+  };
+
+  const comment = () => {
+    if (!text.trim()) return;
+    const c = {
+      id: crypto.randomUUID(),
+      author: t("moments.guest"),
+      text: text.trim(),
+      createdAt: new Date().toISOString(),
+    };
+    update((prev) => ({
+      moments: prev.moments.map((x) => (x.id === m.id ? { ...x, comments: [...x.comments, c] } : x)),
+    }));
+    setText("");
+  };
+
+  return (
+    <article className="overflow-hidden rounded-3xl border bg-card shadow-card">
+      {m.image && <img src={m.image} alt="" className="aspect-video w-full object-cover" />}
+      <div className="space-y-2 p-4">
+        <div className="flex items-center gap-2">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-soft text-emerald">
+            <BadgeCheck className="size-4" />
+          </span>
+          <p className="min-w-0 flex-1 truncate text-sm font-bold">{m.author}</p>
+          <span className="shrink-0 rounded-full border border-gold px-2 py-0.5 text-[10px] font-extrabold text-gold-foreground">
+            {t("feed.verifiedBadge")}
+          </span>
+        </div>
+        <p className="text-sm leading-relaxed">{td(m.text)}</p>
+        <div className="flex items-center gap-4 border-t pt-2">
+          <button
+            type="button"
+            onClick={toggleLike}
+            aria-pressed={liked}
+            className={cn(
+              "flex items-center gap-1.5 text-xs font-bold transition active:scale-95",
+              liked ? "text-destructive" : "text-muted-foreground",
+            )}
+          >
+            <Heart className={cn("size-4", liked && "fill-destructive")} />
+            {m.likes ?? 0}
+          </button>
+          <span className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground">
+            <MessageCircle className="size-4" />
+            {m.comments.length}
+          </span>
+        </div>
+        {m.comments.length > 0 && (
+          <div className="space-y-1">
+            {m.comments.map((c) => (
+              <p key={c.id} className="text-xs">
+                <span className="font-bold">{c.author}: </span>
+                {td(c.text)}
+              </p>
+            ))}
+          </div>
+        )}
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            comment();
+          }}
+        >
+          <Input value={text} onChange={(e) => setText(e.target.value)} placeholder={t("moments.comment")} className="h-9" />
+          <Button type="submit" size="icon" variant="emerald" aria-label={t("moments.send")} className="size-9">
+            <Send className="size-4" />
+          </Button>
+        </form>
+      </div>
+    </article>
+  );
+}
+
+function VerifiedFeed() {
+  const { t } = useI18n();
+  const { data } = useAppData();
+  const feed = useMemo(
+    () =>
+      data.moments
+        .filter((m) => m.status === "approved")
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [data.moments],
+  );
+
+  return (
+    <section className="space-y-3 px-4 pt-6">
+      <div className="flex items-center justify-between px-1">
+        <h2 className="text-lg font-bold">{t("feed.title")}</h2>
+        <Link to="/moments" className="text-xs font-bold text-emerald">
+          {t("feed.openMoments")}
+        </Link>
+      </div>
+      <p className="rounded-2xl border border-gold/50 bg-gold-soft px-3 py-2 text-[11px] font-semibold leading-relaxed text-gold-foreground">
+        {t("feed.onlyVerified")}
+      </p>
+      {feed.length === 0 && <p className="text-center text-sm text-muted-foreground">{t("moments.empty")}</p>}
+      {feed.map((m) => (
+        <FeedCard key={m.id} m={m} />
+      ))}
+    </section>
+  );
+}
 
 function Index() {
   const { t } = useI18n();
-  const cards: { to: CardTo; key: string; icon: ReactNode; tone: Tone }[] = [
-    { to: "/cargo", key: "cargo", icon: <Box />, tone: "emerald" },
-    { to: "/flights", key: "flights", icon: <Plane />, tone: "red" },
-    { to: "/visa", key: "visa", icon: <PassportIcon />, tone: "gold" },
-    { to: "/jobs", key: "jobs", icon: <BriefcaseBusiness />, tone: "charcoal" },
-  ];
-
   return (
-    <div className="space-y-6 pb-4">
-      <section className="premium-surface relative overflow-hidden px-5 pb-14 pt-7 text-slate-foreground">
-        <div className="relative flex items-start justify-between gap-4">
-          <div className="animate-rise-in">
-            <p className="text-sm font-semibold text-gold">{t("home.greeting")}</p>
-            <h1 className="mt-1 text-3xl font-extrabold leading-tight">{t("app.name")}</h1>
-            <p className="mt-2 max-w-60 text-sm text-slate-muted">{t("app.tagline")}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">
-              <BadgeCheck className="size-4" />
-              {t("app.verified")}
-            </span>
-          </div>
-          <SunEmblem animated className="size-24 shrink-0 drop-shadow-lg" />
-        </div>
-      </section>
-
-      <div className="relative -mt-10 px-4">
+    <div className="space-y-1 pb-4">
+      <AgentChecker />
+      <QuickAccess />
+      <div className="px-4 pt-4">
         <AdCarousel />
       </div>
-
-      <section className="px-4">
-        <div className="mb-3 flex items-baseline justify-between px-1">
-          <h2 className="text-lg font-bold">{t("home.servicesTitle")}</h2>
-          <span className="text-xs text-muted-foreground">{t("home.tapHint")}</span>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          {cards.map((c, i) => (
-            <Link
-              key={c.to}
-              to={c.to}
-              style={{ animationDelay: `${i * 70}ms` }}
-              className={cn(
-                "animate-rise-in group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl border border-t-4 bg-card p-4 text-card-foreground shadow-card transition active:scale-[0.97]",
-                toneClasses[c.tone].border,
-              )}
-            >
-              <div
-                className={cn(
-                  "grid size-12 place-items-center rounded-2xl [&_svg]:size-6",
-                  toneClasses[c.tone].chip,
-                )}
-              >
-                {c.icon}
-              </div>
-              <div>
-                <p className="font-display text-[15px] font-bold leading-tight">
-                  {t(`cards.${c.key}.title`)}
-                </p>
-                <p className="mt-1 flex items-center gap-0.5 text-xs text-muted-foreground">
-                  {t(`cards.${c.key}.desc`)}
-                  <ChevronRight className="size-3.5 shrink-0 transition group-hover:translate-x-0.5" />
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-4">
-        <Link to="/concierge" className="flex items-center gap-4 rounded-3xl border border-t-4 border-t-gold bg-card p-5 shadow-card">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold-soft text-gold-foreground"><HandHelping /></span>
+      <VerifiedFeed />
+      <section className="px-4 pt-6">
+        <Link
+          to="/transparency"
+          className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-card transition active:scale-[0.98]"
+        >
+          <Sun className="size-7 shrink-0 text-emerald" />
           <span className="min-w-0 flex-1">
-            <span className="block font-bold">{t("home.conciergeTitle")}</span>
-            <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{t("home.conciergeText")}</span>
-            <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-emerald">{t("home.conciergeCta")}<ChevronRight className="size-4" /></span>
-          </span>
-        </Link>
-      </section>
-
-      <section className="px-4">
-        <h2 className="mb-3 px-1 text-lg font-bold">{t("home.miniApps")}</h2>
-        <div className="grid grid-cols-3 gap-2">
-          {([
-            { to: "/rates", key: "rates", icon: CircleDollarSign },
-            { to: "/news", key: "news", icon: Newspaper },
-            { to: "/documents", key: "documents", icon: FileCheck2 },
-          ] as const).map(({ to, key, icon: Icon }) => (
-            <Link key={to} to={to} className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl border bg-card p-3 text-center text-xs font-bold shadow-card">
-              <Icon className="size-6 text-emerald" />{t(`${key}.title`)}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-4 pb-2">
-        <h2 className="mb-3 px-1 text-lg font-bold">{t("home.trustTitle")}</h2>
-        <Link to="/transparency" className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-card">
-          <ShieldCheck className="size-7 shrink-0 text-emerald" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold">{t("transparency.title")}</span>
+            <span className="block text-sm font-bold">{t("home.trustTitle")}</span>
             <span className="block text-xs text-muted-foreground">{t("transparency.subtitle")}</span>
           </span>
-          <ChevronRight className="size-4 shrink-0" />
         </Link>
+        <p className="mt-4 text-center text-[11px] text-muted-foreground">{t("sos.numbers")}</p>
       </section>
     </div>
   );

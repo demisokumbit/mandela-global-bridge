@@ -57,6 +57,8 @@
   --color-charcoal: var(--charcoal);
   --color-charcoal-foreground: var(--charcoal-foreground);
   --color-charcoal-soft: var(--charcoal-soft);
+  --color-brand-green: var(--brand-green);
+  --color-brand-gold: var(--brand-gold);
   --color-whatsapp: var(--whatsapp);
   --color-slate: var(--slate);
   --color-slate-foreground: var(--slate-foreground);
@@ -95,6 +97,8 @@
   --charcoal: oklch(0.182 0 0); /* #121212 */
   --charcoal-foreground: oklch(1 0 0);
   --charcoal-soft: oklch(0.279 0.037 260); /* #1E293B */
+  --brand-green: #134e3a;
+  --brand-gold: #d4af37;
   --whatsapp: oklch(0.464 0.111 156.9);
   --whatsapp-foreground: oklch(1 0 0);
 
@@ -256,9 +260,24 @@
 @utility animate-rise-in {
   animation: rise-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+@keyframes emblem-plane {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(2.5px, -3px) rotate(-3deg);
+  }
+}
+@utility animate-emblem-plane {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emblem-plane 2.8s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-plane-float {
+  .animate-plane-float,
+  .animate-emblem-plane {
     animation: none;
   }
 }

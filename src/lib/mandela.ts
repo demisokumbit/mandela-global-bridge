@@ -184,8 +184,17 @@ export interface Moment {
   status: "pending" | "approved" | "rejected";
   createdAt: string;
   ownedHere?: boolean;
+  likes?: number;
   comments: MomentComment[];
 }
+
+/** IDs that the home-screen Agent Checker confirms instantly. */
+export const OFFICIAL_AGENTS: Record<string, string> = {
+  "MGB-SA-0001": "Super Admin",
+  "MGB-ADV-0002": "Official Advisor",
+  "MGB-AGT-1001": "Verified Agent — Addis Desk",
+  "MGB-AGT-1002": "Verified Agent — Dubai Desk",
+};
 export interface NewsItem {
   id: string;
   kind: "law" | "news";

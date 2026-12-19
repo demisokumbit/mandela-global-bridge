@@ -135,7 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <DataProvider>
-          <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-16 shadow-card">
+          <div className="mx-auto flex min-h-screen max-w-md flex-col bg-background pb-32 shadow-card">
             <AppHeader />
             <main className="flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

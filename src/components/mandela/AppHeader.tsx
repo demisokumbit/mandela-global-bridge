@@ -1,44 +1,62 @@
 import { Link } from "@tanstack/react-router";
-import { Plane } from "lucide-react";
+import { Bell } from "lucide-react";
 
 import { useI18n } from "@/i18n";
-import { SunEmblem } from "./icons";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LANGUAGES } from "@/i18n";
+import { DualFlagEmblem } from "./icons";
+
+const LABELS: Record<string, string> = { om: "OM", am: "አማ", en: "EN" };
 
 export function AppHeader() {
-  const { t } = useI18n();
+  const { t, lang, setLang } = useI18n();
   return (
-    <header className="premium-surface no-print sticky top-0 z-40 rounded-b-3xl border-b-2 border-gold/45 text-slate-foreground shadow-float">
+    <header className="no-print sticky top-0 z-40 rounded-b-3xl border-b-2 border-brand-gold/60 bg-brand-green text-white shadow-float">
       <div className="px-4 pb-4 pt-3">
-        <div className="flex items-center justify-between gap-3">
-          <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={t("app.brand")}>
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold p-1 shadow-card">
-              <SunEmblem className="size-full" />
-            </span>
+        <div className="flex items-start justify-between gap-3">
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label={t("app.brand")}>
+            <DualFlagEmblem className="size-20 shrink-0 drop-shadow-lg" />
             <span className="min-w-0">
-              <span className="block truncate font-display text-[11px] font-extrabold uppercase tracking-wide text-gold">
+              <span className="block font-display text-sm font-extrabold leading-tight text-brand-gold">
                 {t("app.brand")}
               </span>
-              <span className="mt-0.5 block truncate text-[10px] text-slate-muted">{t("app.official")}</span>
+              <span className="mt-1 block text-[11px] font-semibold leading-snug text-white/90">
+                {t("app.slogan")}
+              </span>
             </span>
           </Link>
-          <LanguageSwitcher />
-        </div>
-
-        <div className="relative mt-3 flex h-12 items-center justify-between overflow-hidden rounded-2xl border border-gold/40">
-          <div className="flag-half-eth flex h-full flex-1 items-center justify-start pl-3">
-            <span className="rounded-lg bg-charcoal/85 px-2.5 py-1 text-[11px] font-extrabold text-charcoal-foreground">
-              {t("app.ethiopia")}
-            </span>
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            <button
+              type="button"
+              aria-label={t("nav.notifications")}
+              className="grid size-9 place-items-center rounded-full border border-brand-gold/60 bg-white/10 transition active:scale-95"
+            >
+              <Bell className="size-4.5 text-brand-gold" />
+            </button>
+            <div
+              role="radiogroup"
+              aria-label={t("app.language")}
+              className="flex items-center rounded-full border border-brand-gold/60 bg-white/10 p-0.5"
+            >
+              {LANGUAGES.map((l) => {
+                const active = l.code === lang;
+                return (
+                  <button
+                    key={l.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setLang(l.code)}
+                    className={
+                      "rounded-full px-2 py-0.5 text-[11px] font-extrabold transition " +
+                      (active ? "bg-brand-gold text-brand-green" : "text-white/85")
+                    }
+                  >
+                    {LABELS[l.code] ?? l.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="flag-half-uae flex h-full flex-1 items-center justify-end pr-3">
-            <span className="rounded-lg bg-charcoal/85 px-2.5 py-1 text-[11px] font-extrabold text-charcoal-foreground">
-              {t("app.uae")}
-            </span>
-          </div>
-          <span className="animate-plane-float absolute left-1/2 top-1/2 z-10 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card text-card-foreground shadow-float">
-            <Plane className="size-5 -rotate-45" aria-hidden />
-          </span>
         </div>
       </div>
     </header>

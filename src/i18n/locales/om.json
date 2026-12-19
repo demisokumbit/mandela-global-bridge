@@ -34,6 +34,19 @@
     "discard": "Haqi"
   },
   "cards": {
+    "passport": {
+      "title": "Tajaajila Paaspoortii",
+      "desc": "Paaspoortii haaraa fi ofeensaa"
+    },
+    "arrival": {
+      "title": "Jireenya Gara Dhufuuti",
+      "desc": "Koomii amanamuu AED 800–1,500"
+    },
+    "tourism": {
+      "title": "Tourizmii Dubaayi",
+      "desc": "Qajeelfama fi akeekuu imala"
+    },
+  "cards": {
     "cargo": {
       "title": "Geejjiba Meeshaa",
       "desc": "Gatii kg fi unka ergaa"
@@ -486,7 +499,53 @@
       "subtitle": "Gatii amanamaa, giddu-galeessa malee"
     }
   },
+  "tabs": {
+    "home": "Jalqaba",
+    "services": "Tajaajila",
+    "desk": "Hojii Koo",
+    "account": "Eenyummaa"
+  },
   "nav": {
+    "notifications": "Muuxannoo haarawaa"
+  },
+  "verify": {
+    "badge": "Faayamanii Mirkaneffamee Adda Bilisaa ✔",
+    "title": "Mirkaneessa Suuraa Ejensaa",
+    "placeholder": "Suuraa Ejensaa galchi, fakkeenya MGB-AGT-1001",
+    "check": "Mirkaneessi",
+    "ok": "Mirkaneesse: {role}. Ejensii Mandela Global Bridge Aberaagaamii.",
+    "notFound": "Hin mirkaneefamne: {code} tarree ejensoota Aberaagaamii keessaatti hin jiru.",
+    "warning": "Maallaqa hidhataa dhuunfaatti hin ergiina. Kantaala aberaagaamii qofa, koodii MGB kee waliin kaffali."
+  },
+  "quick": {
+    "visa": "Viizaa",
+    "passport": "Paaspoortii",
+    "passportHint": "Haaraa / Ofeensaa",
+    "flights": "Xiyyaaroota",
+    "cargo": "Fe'umsa",
+    "arrival": "Jireenya Dhufuuti",
+    "arrivalHint": "AED 800–1,500",
+    "tourism": "Tourizmii Dubaayi"
+  },
+  "feed": {
+    "title": "Daawwata Mirkaneeffamee Qofa",
+    "openMoments": "Hawaasa",
+    "verifiedBadge": "Mirkaneesse",
+    "onlyVerified": "Super Admin, Gosa Aberaagaamii fi Ejensoota Mirkaneeffaman qofa asitti dhaamsa yeraa koruu ni danda'u. Freenyi hundi ija duuyyuu yeroon dhiyeessuu fi yaada dhiyeessuu danda'u."
+  },
+  "sos": {
+    "advisor": "Gaafadhu Aberaagaamii",
+    "sos": "Ibsa Odeeffannoo",
+    "sosTitle": "Ibsa oduu eeurgaa — Poolisii UAE 999 · Kaansilarii Itoophiyaa Dubaayi +971 4 269 9111",
+    "numbers": "Ibsa oduu eeurgaa: Poolisii UAE 999 · Kaansilarii Itoophiyaa Dubaayi +971 4 269 9111"
+  },
+  "services": {
+    "title": "Tajaajilawwan Hundaa",
+    "subtitle": "Waan Mandela Global Bridge hunda kennu, iddha tokkotti",
+    "passportDesc": "Qajeelfama paaspoortii haaraa fi ofeensaa",
+    "arrivalDesc": "Jireenya gara dhufuuti amanamuu AED 800–1,500",
+    "tourismDesc": "Qajeelfama imala Dubaayi fi akeekuu"
+  },
     "home": "Mana",
     "track": "Hordofi",
     "moments": "Muuxannoo",
