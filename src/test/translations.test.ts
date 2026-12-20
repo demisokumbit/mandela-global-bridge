@@ -12,6 +12,7 @@ describe("Requested Oromo and Amharic translations", () => {
       moments: "Muuxannoo",
       requests: "Gaaffii koo",
       settings: "Qindaa'ina",
+      notifications: "Beekamtuu",
     });
   });
 

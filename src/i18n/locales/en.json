@@ -807,5 +807,90 @@
     "passportDesc": "New passport & renewal guide",
     "arrivalDesc": "Verified arrival stay AED 800–1,500",
     "tourismDesc": "Dubai tourism guide & alerts"
+  },
+  "about": {
+    "title": "About & Full Platform Guide",
+    "subtitle": "How Mandela Global Bridge works — every feature explained",
+    "missionTitle": "Our Mission",
+    "mission": [
+      "Mandela Global Bridge is a transparent, anti-scam bridge between Ethiopia and the UAE. Our mission is to remove the bribery, overcharging and hidden fees that hurt our community when travelling, shipping and working abroad.",
+      "Everything is shown openly: the base carrier or official cost, official taxes and our service fee are listed separately on every quote. There are no hidden charges — what you see is what you pay.",
+      "No one ever stands between you and your money. You pay only to the official Mandela Global Bridge accounts, always with your own MGB payment code as the reference, and every payment is confirmed with a digital invoice."
+    ],
+    "featuresTitle": "Every feature, step by step",
+    "features": {
+      "visa": {
+        "title": "Visa Tracking",
+        "steps": [
+          "Open the Visa page and choose the visa that fits your trip: 30-day tourist, 60-day tourist, visit visa extension or employment visa support.",
+          "The price list shows the official fee, taxes and processing time before you commit — nothing is decided behind your back.",
+          "Submit your documents (passport copy, photo, travel plan) in the form, or use the concierge service and our team fills the form for you.",
+          "You receive an MGB code like MGB-VIS-1234. Enter it on the Track page to follow every stage: submitted, biometrics, embassy review, approved."
+        ]
+      },
+      "passport": {
+        "title": "Passport Booking & Renewal",
+        "steps": [
+          "Open Documents to see the exact checklist for a new Ethiopian passport or a renewal — nothing is left to guesswork.",
+          "Tick off each item you already have; your progress is saved on this device.",
+          "The guide walks you through the official immigration portal to book your appointment, and payment goes only through your MGB code.",
+          "Track the processing status with your code until the new passport is ready for collection."
+        ]
+      },
+      "flights": {
+        "title": "Flight Comparisons",
+        "steps": [
+          "The Flights page compares Ethiopian Airlines, Emirates, Flydubai and Air Arabia side by side: price, taxes, duration, meals and cancellation rules.",
+          "Choose economy or business, your departure airport (Dubai, Sharjah or Abu Dhabi) and add domestic Ethiopian legs if you need them.",
+          "The quote lists the base fare, official taxes and our transparent service fee — urgent processing appears as its own line, never folded into the fare.",
+          "Approve the quote, pay with your MGB code and follow the ticket from requested to payment verified to ticket issued."
+        ]
+      },
+      "cargo": {
+        "title": "Cargo Tracking",
+        "steps": [
+          "Get the live price per kilogram instantly: express (1–3 days) or standard (1–3 weeks), with a clear minimum weight.",
+          "Fill in the legal manifest: sender and receiver names, ID numbers, phone, item categories and declared value.",
+          "Confirm that no prohibited items are packed — this declaration is printed on your trade manifest and QR code.",
+          "Track every leg with your MGB code: received, in transit, customs, out for delivery, delivered."
+        ]
+      },
+      "verify": {
+        "title": "Verified Agent ID Checking",
+        "steps": [
+          "Every official worker carries an ID such as MGB-AGT-1001, MGB-ADV-0002 or MGB-SA-0001.",
+          "Type any ID into the Agent Checker on the home page — no sign-in needed.",
+          "The checker instantly confirms the role: Super Admin, Official Advisor or Verified Agent with their desk.",
+          "If the ID is not on the list, the person does not work for us. Never pay them, and report them in the Transparency Hub."
+        ]
+      },
+      "contracts": {
+        "title": "3-Way Digital Contracts",
+        "steps": [
+          "Every booking becomes a digital contract binding three parties: you (the traveler or sender), the payer (if a family member pays for you) and Mandela Global Bridge.",
+          "The contract records names, phone numbers, service details and the itemized quote — all visible before any money moves.",
+          "When payment is verified, a digital invoice with a QR code is issued. Anyone can scan it to confirm the booking is genuine.",
+          "Cargo bookings add a legal trade manifest: sender, receiver, items, declared value and the no-prohibited-items declaration."
+        ]
+      },
+      "split": {
+        "title": "Split-Payment Anti-Fraud Rules",
+        "steps": [
+          "Families can settle one total in several partial bank transfers instead of one large amount.",
+          "Every partial payment carries a transaction ID, and the app blocks any ID from being used twice — a stolen or reused receipt is rejected automatically.",
+          "The remaining balance is calculated live, and the booking becomes 'Paid & verified' only when an admin confirms the full total.",
+          "Money goes only to the official accounts shown on the payment page. Never transfer to a personal account, even if someone shows you an MGB code."
+        ]
+      }
+    },
+    "advisorTitle": "The Advisor Role, Salary & Payouts",
+    "advisor": [
+      "An Official Advisor is a trained community representative — the person you reach on WhatsApp when you tap 'Ask Official Advisor'. Advisors help you fill forms, explain prices in your language and make sure agents behave honestly.",
+      "Advisors never handle your cash and never ask for money. All payments go directly to the official Mandela Global Bridge accounts.",
+      "Advisors earn a fixed monthly salary plus a small commission on the verified bookings they assisted with. The commission is earned only on bookings whose payment receipts have been verified — never on promises or verbal deals.",
+      "Every payout is approval-gated: the Super Admin reviews the booking list, confirms each receipt is genuine and not duplicated, and approves the payout before any commission is released."
+    ],
+    "ctaTitle": "Questions?",
+    "cta": "Message us on WhatsApp any time — in Amharic, Afaan Oromoo or English."
   }
 }

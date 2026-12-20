@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CreditCard, Languages, Settings, ShieldCheck, Trash2 } from "lucide-react";
+import { BookOpenText, CreditCard, Languages, Settings, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader, Section } from "@/components/mandela/PageHeader";
@@ -22,6 +22,15 @@ function SettingsPage() {
     <div>
       <PageHeader icon={<Settings />} title={t("settings.title")} subtitle={t("settings.subtitle")} tone="charcoal" />
       <div className="-mt-5 space-y-4 px-4">
+        <Section title={t("about.title")} icon={<BookOpenText className="text-emerald" />}>
+          <p className="text-sm">{t("about.subtitle")}</p>
+          <Button variant="outline" className="mt-3 w-full" asChild>
+            <Link to="/about">
+              <BookOpenText />
+              {t("about.title")}
+            </Link>
+          </Button>
+        </Section>
         <Section title={t("app.language")} icon={<Languages className="text-gold" />}>
           <div className="grid grid-cols-3 gap-2">
             {LANGUAGES.map((l) => (

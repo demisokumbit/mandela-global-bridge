@@ -864,5 +864,90 @@
       "title": "Viizaa Touristii UAE, tartiibaan hordofama",
       "subtitle": "Gatii dhugaa, dhaalaa hin qabu"
     }
+  },
+  "about": {
+    "title": "Waa'ee fi Qajeelfama Gabaabduu",
+    "subtitle": "Mandela Global Bridge akkamii adda bahe — hunda ibsuu",
+    "missionTitle": "Kaayyoo Keenya",
+    "mission": [
+      "Mandela Global Bridge tuluen (baatii) ifa ta'e, gabaa-dhugaa-dide yoo ta'ee Itoophiyaa fi UAE gidduu jira. Kaayyoon keenya badiisa, gatii ol'aanetti fi kaffaltii dhokataa ummata keenya imala, geessisuu fi hojii biyya alaatti dariimoo taasisuu dhabuudha.",
+      "Hundi ifaatti agarsiifama: kallattii base ykn kaffaltii ofirraa bu'aa, kaffaltii mootii fi kaffaltii tajaajilaa keenya kutaa adda addaatti waanca gaha cuunfama. Kaffaltii dhokataa hin qabu — waan argattu waa kan kaffaltu.",
+      "Nama tokkummaa ka'aa ka keessaa ba'uu isaa fi maallaqa kee gidduu hin jiraatu. Kaffaltiin qaamni baddaa Mandela Global Bridge qofaatti, yeroo hunda wabii godhuun koodii MGB kee fayyadamuun kaffaltama, fi kaffaltiin hundi dhiyeessii dijitaalaatiin mirkanaa'a."
+    ],
+    "featuresTitle": "Tajaajila hunda, tartiibaan",
+    "features": {
+      "visa": {
+        "title": "Hordoffii Viizaa",
+        "steps": [
+          "Fuula Viizaa bani viizaa imalaa kee walsimu filadhu: turistii guyyaa 30, guyyaa 60, dheeraa viizaa turistii ykn gargaarsa viizaa hojii.",
+          "Tarreessi gatii kaffaltii ofirraa bu'aa, kaffaltii mootii fi yeroo ragaa baasu dursee agarsiisa — waan tokkummaa kee duubatti hin murteeffamu.",
+          "Galmee kee (kopii paaspoortii, asxaa, qoricha imalaa) form keessatti galchi, ykn tajaajila concierge fayyadamuun timmaan keenya galmicha guutu.",
+          "Koodii MGB kan MGB-VIS-1234 fakkaatu argatta. Fuula Track irratti barreessuun tartiiba hunda hordofi: galmaa'e, bayyoometriksii, ilaalcha chaalamaa, hayyamame."
+        ]
+      },
+      "passport": {
+        "title": "Qabiyyee Paaspoortii fi Haaru Uumsuu",
+        "steps": [
+          "Galmee bani tarreessi sirrii ta'e paaspoortii Itoophiyaa haaraa ykn haaru uumsuuf argisiisa — waan tokkummaa dhokatu hin hafu.",
+          "Waan dursiin qabdu tokko tokko mallattessi; adeemsi kee ossoo jiru kanaan chuqurama.",
+          "Qajeelfanni iddoo ofirraa bu'aa immigraashinii bana karaa nagayaatti qajeelcha; kaffaltiin yeroo hunda koodii MGB keetiin kallattiin kaffalama.",
+          "Haala hojii raawwachiisaa koodii keetiin hordofi hanga paaspoortiin haaraa argannoo qabuutti."
+        ]
+      },
+      "flights": {
+        "title": "Wal Qabsiisuu Xiyyaaraa",
+        "steps": [
+          "Fuula Xiyyaaraa Ethiopian Airlines, Emirates, Flydubai fi Air Arabia cinaa cinaa ni agarsiisa: gatii, kaffaltii, yeroo, nyaata fi seera deebii maallaqaa.",
+          "Economy ykn business, kiroota kee imaluu (Dubaayi, Shaarjaa ykn Abuu Daabii) filadhu, yeroo barbaachisu karaa keessoo Itoophiyaa dabalataa.",
+          "Waancni gatii base, kaffaltii ofirraa bu'aa fi kaffaltii tajaajilaa ifatti agarsiisa — kaffaltii daangeessaa ergaan addaatti ni mul'ata, gatii keessa hin dhokatu.",
+          "Waanca hayyami, koodii MGB keetiin kaffali, tiikeetii kee gaaffii irraa kaasee hanga tiikeetiin bahetti hordofi."
+        ]
+      },
+      "cargo": {
+        "title": "Hordoffii Geessisuu",
+        "steps": [
+          "Gatii kilogiraamii tokkootti yerooumaatti argadhu: expriisee (guyyaa 1–3) ykn idilee (torban 1–3), ulakaataa ulakaataa ifatti.",
+          "Manifesii seeraa guuti: maqaa ergaa fi fudhachiisaa, lakkooofsa ID, bilbila, gosa waan eegaa fi gatii beekamaa.",
+          "Waan dhorkamuu hin qabne akka kakaasaa hin jiru mirkaneessi — ibsi kun manifesii geessisuu fi QR code kee irratti maxxanfama.",
+          "Karaa hunda koodii MGB keetiin hordofi: argame, imala irratti, customs, geessisuu irra, kannelii gaherraa."
+        ]
+      },
+      "verify": {
+        "title": "Mirkaneessuu ID Ejensii",
+        "steps": [
+          "Hojjetaan ofirraa bu'aan hundi ID MGB-AGT-1001, MGB-ADV-0002 ykn MGB-SA-0001 fakkaatu baadha.",
+          "ID kamii ilaaluuf Agent Checker fuula duraa irratti barreessi — seensa barbaachisu hin qabu.",
+          "Milkeenni yerooumaatti rolli akka Super Admin, Official Advisor ykn Verified Agent akka desk isaa agarsiisa.",
+          "Yoo ID tarreessi keessa hin jiru, namichi nuti hin hojjetu. Isaan hin kaffali, fi Transparency Hub irratti himi."
+        ]
+      },
+      "contracts": {
+        "title": "Waliigaltee Dijitaalaa 3-Fi",
+        "steps": [
+          "Qabiyyeen hundi waliigaltee dijitaalaa lammiin sadiitti rarra'ama: ati (imalaa ykn ergaa), kaffalaa (yoo maatni kee kaffalu) fi Mandela Global Bridge.",
+          "Waliigalteen maqaa, lakkooofsa bilbilaa, dhiphina tajaajilaa fi waanca gatii kutaa kutaa argamsiisa — kan hunduu ka'aa ka maallaqa dura ni mul'ata.",
+          "Yoo kaffaltiin mirkanaa'e, dhiyeessii dijitaalaa QR code qabu ni bahama. Namni kamuu itti naanna'uun qabiyyeen dhugaa ta'uu isaa mirkaneffachuu danda'a.",
+          "Qabiyyeen geessisuu manifesii seeraa dabalata ni qaba: ergaa, fudhachiisaa, waan eegaa, gatii beekamaa fi ibsi waan dhorkamuu hin qabne."
+        ]
+      },
+      "split": {
+        "title": "Seera Qaqqabii Kaffaltii Anti-Fraud",
+        "steps": [
+          "Maatni keenya waanca tokko gatii adda addaan bankiitti kaffaluu danda'u, waanca guddaa tokkootti.",
+          "Kaffaltii kutaa hundi lakkooofsa lakkooofsa qabdi, fi app'n lakkooofsa tokko al tokko fayyadame dhorka — riqii ykn fayyadama itti aanee ni dideeffama.",
+          "Haffii kaffaltii yeroo keessatti ni shallagama, fi qabiyyeen 'Kaffalaa fi Mirkanaa'e' ta'uufuu admin guutummaatti mirkanaa'u qaba.",
+          "Maallaqni herrega ofirraa bu'aa qofaatti dedemamu. Herrega nama dhaala dhaalaa hin ergiin, yoo namni tokko MGB code agarsiise illee."
+        ]
+      }
+    },
+    "advisorTitle": "Gurmaa'a Gaaffii, Mindaa fi Kaffaltii",
+    "advisor": [
+      "Gurmaa'a Gaaffii uummata bakka bu'u qopheessaadha — namni WhatsApp irratti 'Gurmaa'a Gaaffii Gaafadhu' cuunfamu yeroo cuunfamtu bonyuudha. Gurmaa'a gargaaramu galmee guutu, gatii kee afaan kee keessatti ibsuu fi ejensii hundee dhugaa fayyadamuu akka gargar fagaaduu isiniif hordofu.",
+      "Gurmaa'a maallaqa kee hin qabatanuu fi hin gaafatanuu. Kaffaltiin hunda kallattiin herrega ofirraa bu'aa Mandela Global Bridge dedemama.",
+      "Gurmaa'a mindaa ji'aa sirrii fi kaffaltii xiqqoo qabiyyee mirkanaa'e isaan gargaaraniin argatu. Kaffaltiiin qabiyyee riqii isaa mirkanaa'e qofaatti argama — waadaa ykn haasawa afaaniin hin qabu.",
+      "Kaffaltiin hunda qindaa'a-mirkaneessuu qaba: Super Admin qabiyyee tarreessi, riqii hunda dhugaa yoo ta'eefi al ta'uu mirkaneessa, fi kaffaltii hin bahamuun dura hayyama."
+    ],
+    "ctaTitle": "Gaaffii qabdaa?",
+    "cta": "Yeroo kamuu WhatsApp irratti nu qaabi — Amharaa, Afaan Oromoo ykn English."
   }
 }

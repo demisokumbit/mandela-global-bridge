@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CargoRouteImport } from './routes/cargo'
 import { Route as ConciergeRouteImport } from './routes/concierge'
@@ -20,6 +21,7 @@ import { Route as MomentsRouteImport } from './routes/moments'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RequestsRouteImport } from './routes/requests'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as TransparencyRouteImport } from './routes/transparency'
@@ -30,6 +32,11 @@ import { Route as PayCodeRouteImport } from './routes/pay.$code'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -82,6 +89,11 @@ const RequestsRoute = RequestsRouteImport.update({
   path: '/requests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -115,6 +127,7 @@ const PayCodeRoute = PayCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/concierge': typeof ConciergeRoute
@@ -125,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/news': typeof NewsRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/transparency': typeof TransparencyRoute
@@ -134,6 +148,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/concierge': typeof ConciergeRoute
@@ -144,6 +159,7 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/transparency': typeof TransparencyRoute
@@ -154,6 +170,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/cargo': typeof CargoRoute
   '/concierge': typeof ConciergeRoute
@@ -164,6 +181,7 @@ export interface FileRoutesById {
   '/news': typeof NewsRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
+  '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
   '/track': typeof TrackRoute
   '/transparency': typeof TransparencyRoute
@@ -175,6 +193,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/admin'
     | '/cargo'
     | '/concierge'
@@ -185,6 +204,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/rates'
     | '/requests'
+    | '/services'
     | '/settings'
     | '/track'
     | '/transparency'
@@ -194,6 +214,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/admin'
     | '/cargo'
     | '/concierge'
@@ -204,6 +225,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/rates'
     | '/requests'
+    | '/services'
     | '/settings'
     | '/track'
     | '/transparency'
@@ -213,6 +235,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/admin'
     | '/cargo'
     | '/concierge'
@@ -223,6 +246,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/rates'
     | '/requests'
+    | '/services'
     | '/settings'
     | '/track'
     | '/transparency'
@@ -233,6 +257,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   CargoRoute: typeof CargoRoute
   ConciergeRoute: typeof ConciergeRoute
@@ -243,6 +268,7 @@ export interface RootRouteChildren {
   NewsRoute: typeof NewsRoute
   RatesRoute: typeof RatesRoute
   RequestsRoute: typeof RequestsRoute
+  ServicesRoute: typeof ServicesRoute
   SettingsRoute: typeof SettingsRoute
   TrackRoute: typeof TrackRoute
   TransparencyRoute: typeof TransparencyRoute
@@ -258,6 +284,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -330,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -377,6 +417,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   CargoRoute: CargoRoute,
   ConciergeRoute: ConciergeRoute,
@@ -387,6 +428,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsRoute: NewsRoute,
   RatesRoute: RatesRoute,
   RequestsRoute: RequestsRoute,
+  ServicesRoute: ServicesRoute,
   SettingsRoute: SettingsRoute,
   TrackRoute: TrackRoute,
   TransparencyRoute: TransparencyRoute,
