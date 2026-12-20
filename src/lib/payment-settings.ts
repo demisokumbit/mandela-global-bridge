@@ -10,6 +10,7 @@ export const paymentSettingsSchema = z.object({
   sarPerAed: z.number().finite().positive(), kwdPerAed: z.number().finite().positive(),
   flightServiceFee: fee, visaServiceFee: fee, cargoServiceFee: fee,
   urgentFlightFee: fee, expressVisaFee: fee, cargoTaxPercent: fee.max(100),
+  twoFactor: z.boolean(), secondCode: z.string(), splitPayments: z.boolean(),
 });
 
 export type PaymentSettings = z.infer<typeof paymentSettingsSchema>;

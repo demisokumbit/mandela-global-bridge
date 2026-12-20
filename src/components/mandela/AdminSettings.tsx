@@ -80,6 +80,20 @@ export function AdminSettings() {
         <div className="space-y-4">{(["flightServiceFee", "visaServiceFee", "cargoServiceFee", "urgentFlightFee", "expressVisaFee", "cargoTaxPercent"] as const).map((key) => numberField(key))}</div>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t("ownerSettings.feeNote")}</p>
       </Section>
+      <Section title={t("admin.security")}>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="setting-twoFactor" className="leading-relaxed">{t("admin.twoFactor")}</Label>
+            <Switch id="setting-twoFactor" checked={draft.twoFactor} onCheckedChange={(value) => setDraft((prev) => ({ ...prev, twoFactor: value }))} />
+          </div>
+          {draft.twoFactor && textField("secondCode", t("admin.secondCodeLabel"))}
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="setting-splitPayments" className="leading-relaxed">{t("admin.splitPayments")}</Label>
+            <Switch id="setting-splitPayments" checked={draft.splitPayments} onCheckedChange={(value) => setDraft((prev) => ({ ...prev, splitPayments: value }))} />
+          </div>
+          {draft.splitPayments && <p className="text-xs leading-relaxed text-muted-foreground">{t("admin.splitPaymentsNote")}</p>}
+        </div>
+      </Section>
       {errors.length > 0 && <p role="alert" className="text-sm font-semibold text-destructive">{t("ownerSettings.invalid")}</p>}
       {dirty && <p role="status" className="text-xs font-semibold text-muted-foreground">{t("ownerSettings.unsaved")}</p>}
       <div className="flex flex-wrap gap-2 pb-4 pr-9">

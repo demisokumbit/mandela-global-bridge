@@ -105,6 +105,8 @@ export interface Settings {
   cargoTaxPercent: number;
   twoFactor: boolean;
   secondCode: string;
+  /** Let customers settle the total in several partial bank transfers. */
+  splitPayments: boolean;
 }
 export interface Quote {
   base: number;
@@ -140,10 +142,19 @@ export interface Booking {
   details: DetailRow[];
   quote: Quote;
   receipt?: { image: string; txnId: string; submittedAt: string };
+  /** Partial payments (only used when the owner enables split payments). */
+  payments?: SplitPayment[];
   stage: number;
   manifest?: CargoManifest;
   rejectionReason?: string;
   source: "self" | "assisted";
+}
+export interface SplitPayment {
+  id: string;
+  image: string;
+  txnId: string;
+  amount: number;
+  submittedAt: string;
 }
 export interface AssistedRequest {
   id: string;
@@ -306,8 +317,19 @@ export function isDuplicateTxn(txnId: string, bookings: Booking[], exceptCode?: 
   const n = normalizeTxnId(txnId);
   if (!n) return false;
   return bookings.some(
-    (b) => b.code !== exceptCode && b.receipt && normalizeTxnId(b.receipt.txnId) === n,
+    (b) =>
+      b.code !== exceptCode &&
+      ((b.receipt && normalizeTxnId(b.receipt.txnId) === n) ||
+        (b.payments ?? []).some((p) => normalizeTxnId(p.txnId) === n)),
   );
+}
+
+export function paidSoFar(b: Pick<Booking, "payments">): number {
+  return Math.round((b.payments ?? []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0) * 100) / 100;
+}
+
+export function remainingBalance(b: Booking): number {
+  return Math.max(0, Math.round((b.quote.total - paidSoFar(b)) * 100) / 100);
 }
 
 export function canEditBooking(b: Pick<Booking, "status">) {
@@ -388,6 +410,7 @@ export function makeDefaultSettings(): Settings {
     cargoTaxPercent: 5,
     twoFactor: false,
     secondCode: "",
+    splitPayments: false,
   };
 }
 

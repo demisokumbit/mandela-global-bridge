@@ -74,6 +74,18 @@
     "track": {
       "title": "ክትትል",
       "desc": "ቪዛ፣ ጭነት እና ቦታ ማስያዣዎች"
+    },
+    "passport": {
+      "title": "የፓስፖርት አገልግሎት",
+      "desc": "አዲስ ፓስፖርትና ብድህረ-ማደስ"
+    },
+    "arrival": {
+      "title": "የመድረሻ ማረፊያ",
+      "desc": "የተረጋገጡ ክፍሎች ኤዲ 800–1,500"
+    },
+    "tourism": {
+      "title": "የዱባይ ቱሪዝም",
+      "desc": "መመሪያዎችና የጉዞ ማስጠንቀቂያዎች"
     }
   },
   "common": {
@@ -268,16 +280,16 @@
     "verifyTitle": "በይፋዊ ድረገጾች ያረጋግጡ"
   },
   "ownerSettings": {
-      "title": "የክፍያ እና ድጋፍ ቅንብሮች",
-      "remittance": "የምንዛሪ / ሐዋላ ተቀባይ",
-      "rates": "ግምታዊ የGCC ምንዛሪ ተመኖች",
-      "sar": "ለ1 AED የSAR መጠን",
-      "kwd": "ለ1 AED የKWD መጠን",
-      "rateNote": "እነዚህ በእጅ የሚወሰኑ ግምቶች ናቸው፤ የቀጥታ ምንዛሪ ተመኖች አይደሉም። ደንበኞች በ AED ይከፍላሉ።",
-      "feeNote": "አዲስ ክፍያዎች በአዲስ የዋጋ ግምቶች ላይ ብቻ ይተገበራሉ። የነባር ቦታ ማስያዣዎች ጠቅላላ ዋጋ አይቀየርም።",
-      "invalid": "ምልክት የተደረገባቸውን መስኮች ያረጋግጡ። ክፍያዎች ከዜሮ በታች መሆን የለባቸውም፤ የምንዛሪ ተመኖች ከዜሮ በላይ፣ የWhatsApp ቁጥርም ትክክል መሆን አለበት።",
-      "unsaved": "ያልተቀመጡ ለውጦች",
-      "discard": "ለውጦችን ተው"
+    "title": "የክፍያ እና ድጋፍ ቅንብሮች",
+    "remittance": "የምንዛሪ / ሐዋላ ተቀባይ",
+    "rates": "ግምታዊ የGCC ምንዛሪ ተመኖች",
+    "sar": "ለ1 AED የSAR መጠን",
+    "kwd": "ለ1 AED የKWD መጠን",
+    "rateNote": "እነዚህ በእጅ የሚወሰኑ ግምቶች ናቸው፤ የቀጥታ ምንዛሪ ተመኖች አይደሉም። ደንበኞች በ AED ይከፍላሉ።",
+    "feeNote": "አዲስ ክፍያዎች በአዲስ የዋጋ ግምቶች ላይ ብቻ ይተገበራሉ። የነባር ቦታ ማስያዣዎች ጠቅላላ ዋጋ አይቀየርም።",
+    "invalid": "ምልክት የተደረገባቸውን መስኮች ያረጋግጡ። ክፍያዎች ከዜሮ በታች መሆን የለባቸውም፤ የምንዛሪ ተመኖች ከዜሮ በላይ፣ የWhatsApp ቁጥርም ትክክል መሆን አለበት።",
+    "unsaved": "ያልተቀመጡ ለውጦች",
+    "discard": "ለውጦችን ተው"
   },
   "recovery": {
     "tab": "መልሶ ማግኛ",
@@ -796,6 +808,28 @@
     "cleared": "መረጃዎ ተሰርዟል።"
   },
   "data": {
+    "Work abroad only through registered agencies": "ወደ ውጭ በሚሄዱበት ጊዜ የተመዘገበ ወኪል ብቻ ይጠቀሙ",
+    "Ethiopian workers going abroad should register through the official Labour Market Information System (LMIS) and use licensed agencies. Never hand your passport to an unlicensed middleman.": "ወደ ውጭ የሚሄዱ ኢትዮጵያውያን በኦፊሴላዊው የሥራ ገበያ መረጃ ሥርዓት (LMIS) መመዝገብ እና ፈቃድ ያለው ወኪል ብቻ መጠቀም ይገባል። ፓስፖርትዎን ለፈቃድ በሌለው መካከለኛ አይሰጡ።",
+    "Ministry of Labour and Skills (MoLS)": "የሥራና ክህሎት ሚኒስቴር (MoLS)",
+    "Check your UAE work permit and contract": "የዩኤሺ የሥራ ፈቃድዎንና ውልዎን ያረጋግጡ",
+    "Your employment contract and work permit should be registered with MOHRE. You can verify their status on the official MOHRE website or app.": "የሥራ ውልዎና የሥራ ፈቃድዎ በMOHRE መመዝገብ ይገባል። ሁኔታቸውን በኦፊሴላዊው የMOHRE ድህረ ገጽ ወይም መተግበሪያ ላይ ያረጋግጡ።",
+    "Visa status: use official portals": "የቪዛ ሁኔታ፡ ኦፊሴላዊ ፖርታሎችን ይጠቀሙ",
+    "Visa applications and status can be checked on the official ICP and GDRFA Dubai portals. Mandela Global Bridge never charges extra for status checks.": "የቪዛ ማመልከቻና ሁኔታውን በኦፊሴላዊው ICP እና GDRFA ዱባይ ፖርታል ላይ ማረጋገጥ ይቻላል። Mandela Global Bridge ለሁኔታ መመልከት ተጨማሪ ክፍያ አይወስድም።",
+    "Direct · DXB → ADD": "በቀጥታ · DXB → ADD",
+    "Direct · DXB T2 → ADD": "በቀጥታ · DXB T2 → ADD",
+    "Direct · SHJ → ADD": "በቀጥታ · SHJ → ADD",
+    "Refundable with AED 250 fee; free date change up to 24h before": "በኤዲ 250 ክፍያ ይመለሳል፤ እስከ 24 ሰዓታት በፊት ቀን መቀየር ነጻ ነው",
+    "Hot Ethiopian & international meal, soft drinks, coffee": "የኢትዮጵያና ዓለም አቀፍ ትኩስ ምግብ፣ መጠጦች፣ ቡና",
+    "Flex fares fully refundable; Saver fares AED 300 fee": "Flex ትሮች ሙሉ በሙሉ ይመለሳሉ፤ Saver ትሮች በኤዲ 300 ክፍያ",
+    "Full gourmet meal, snacks, unlimited drinks": "ሙሉ የጎርሜ ምግብ፣ መክሰሶች፣ ያልተወሰኑ መጠጦች",
+    "Lite fares non-refundable; Value fares refundable with fee": "Lite ትሮች አይመለሱም፤ Value ትሮች በክፍያ ይመለሳሉ",
+    "Meals on purchase (included on Value & Flex fares)": "በግዢያ የሚገዙ ምግቦች (በValue እና Flex ትሮች ላይ ይካተታል)",
+    "Non-refundable; date change from AED 150": "አይመለስም፤ ቀን መቀየር ከኤዲ 150 ጀምሮ",
+    "Buy-on-board snacks & hot meals": "በአውሮፕላን ላይ የሚሸጡ መክሰሶችና ትኩስ ምግቦች",
+    "Dubai, Jebel Ali": "ዱባይ፣ ጀበል አሊ",
+    "Abu Dhabi": "አቡዳቢ",
+    "Sharjah": "ሻርጃ",
+    "AED 1,500 + accommodation": "ኤዲ 1,500 + የቤት ኪራይ",
     "UAE Tourist Visa – 30 days": "የUAE የቱሪስት ቪዛ – 30 ቀናት",
     "UAE Tourist Visa – 60 days": "የUAE የቱሪስት ቪዛ – 60 ቀናት",
     "Visit Visa Extension": "የጉብኝት ቪዛ ማራዘሚያ",

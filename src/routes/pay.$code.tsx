@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/i18n";
-import { formatAED, formatGCC, isDuplicateTxn, whatsappUrl } from "@/lib/mandela";
+import { formatAED, formatGCC, isDuplicateTxn, paidSoFar, whatsappUrl, type SplitPayment } from "@/lib/mandela";
 import { useAppData } from "@/lib/store";
 
 export const Route = createFileRoute("/pay/$code")({
@@ -37,6 +37,7 @@ function PayPage() {
   const booking = data.bookings.find((b) => b.code === code);
   const [image, setImage] = useState("");
   const [txn, setTxn] = useState("");
+  const [amountStr, setAmountStr] = useState("");
   const [error, setError] = useState<string | null>(null);
   const s = data.settings;
 
@@ -44,28 +45,55 @@ function PayPage() {
   if (!booking) return <p className="m-4 rounded-3xl border bg-card p-6 text-sm">{t("common.notFound")}</p>;
 
   const canUpload = booking.status === "pending_payment" || booking.status === "rejected";
+  const split = data.settings.splitPayments;
+  const paid = paidSoFar(booking);
+  const remaining = Math.max(0, Math.round((booking.quote.total - paid) * 100) / 100);
+  const settleFull = !split || remaining <= 0;
 
   const submit = () => {
+    const amount = settleFull ? booking.quote.total : Number(amountStr);
     if (!image) return setError(t("common.photoRequired"));
     if (!txn.trim()) return setError(`${t("pay.txnId")} *`);
+    if (!settleFull && (!Number.isFinite(amount) || amount <= 0)) return setError(t("pay.splitAmountInvalid"));
+    if (amount > remaining + 0.001) return setError(t("pay.splitAmountOver"));
     if (isDuplicateTxn(txn, data.bookings, booking.code)) return setError(t("pay.txnDuplicate"));
     const now = new Date().toISOString();
-    update((prev) => ({
-      bookings: prev.bookings.map((b) =>
-        b.code === booking.code
-          ? { ...b, status: "receipt_submitted", updatedAt: now, receipt: { image, txnId: txn.trim(), submittedAt: now } }
-          : b,
-      ),
-    }));
+    if (settleFull) {
+      update((prev) => ({
+        bookings: prev.bookings.map((b) =>
+          b.code === booking.code
+            ? { ...b, status: "receipt_submitted", updatedAt: now, receipt: { image, txnId: txn.trim(), submittedAt: now } }
+            : b,
+        ),
+      }));
+    } else {
+      const payment: SplitPayment = { id: crypto.randomUUID(), image, txnId: txn.trim(), amount, submittedAt: now };
+      update((prev) => ({
+        bookings: prev.bookings.map((b) =>
+          b.code === booking.code
+            ? {
+                ...b,
+                payments: [...(b.payments ?? []), payment],
+                updatedAt: now,
+                status: b.status === "pending_payment" || b.status === "rejected" ? "receipt_submitted" : b.status,
+              }
+            : b,
+        ),
+      }));
+    }
     const msg = [
       `*${t("pay.receiptTitle")} — ${booking.code}*`,
       `• ${t("pay.txnId")}: ${txn.trim()}`,
+      `• ${t("pay.amount")}: ${formatAED(amount)}`,
       `• ${t("quote.total")}: ${formatAED(booking.quote.total)}`,
       `• ${t("common.fullName")}: ${booking.traveler.name}`,
       ...(booking.payer ? [`• ${t("pay.payer")}: ${booking.payer.name}`] : []),
     ].join("\n");
     window.open(whatsappUrl(msg, s.whatsappNumber), "_blank", "noopener");
     toast.success(t("pay.submitted"));
+    setImage("");
+    setTxn("");
+    setAmountStr("");
   };
 
   const statusText =
@@ -115,6 +143,24 @@ function PayPage() {
       )}
 
       <QuoteBreakdown quote={booking.quote} />
+      {(split || (booking.payments ?? []).length > 0) && (
+        <Section title={t("pay.splitTitle")} icon={<Landmark className="text-gold" />}>
+          <dl className="space-y-1 text-sm">
+            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("pay.paidSoFar")}</dt><dd className="font-mono font-semibold">{formatAED(paid)}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("pay.remaining")}</dt><dd className="font-mono font-extrabold">{formatAED(remaining)}</dd></div>
+          </dl>
+          {(booking.payments ?? []).length > 0 && (
+            <ul className="mt-3 space-y-1.5">
+              {(booking.payments ?? []).map((p) => (
+                <li key={p.id} className="flex items-center justify-between gap-2 rounded-xl border p-2 text-xs">
+                  <span className="min-w-0 truncate font-mono">{p.txnId}</span>
+                  <span className="font-bold">{formatAED(p.amount)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
+      )}
 
       {booking.payer && (
         <p className="rounded-2xl border bg-card p-4 text-sm">
@@ -181,6 +227,29 @@ function PayPage() {
             }}
           >
             <ImageUpload id="receipt" label={t("pay.receiptPhoto")} value={image} onChange={setImage} required />
+            {split && !settleFull && (
+              <div className="space-y-1.5">
+                <Label htmlFor="amount" className="text-sm font-semibold">
+                  {t("pay.amount")} <span className="text-flag-red">*</span>
+                </Label>
+                <Input
+                  id="amount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  inputMode="decimal"
+                  value={amountStr}
+                  required
+                  onChange={(e) => {
+                    setAmountStr(e.target.value);
+                    setError(null);
+                  }}
+                  placeholder={String(remaining)}
+                  className="h-11 rounded-xl bg-card"
+                />
+                <p className="text-xs text-muted-foreground">{t("pay.splitHint")} {formatAED(remaining)}</p>
+              </div>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="txn" className="text-sm font-semibold">
                 {t("pay.txnId")} <span className="text-flag-red">*</span>
@@ -204,7 +273,7 @@ function PayPage() {
             )}
             <Button type="submit" variant="whatsapp" size="xl" className="w-full whitespace-normal">
               <WhatsAppIcon />
-              {t("pay.submitReceipt")}
+              {settleFull ? t("pay.submitReceipt") : t("pay.submitPart")}
             </Button>
           </form>
         </Section>
