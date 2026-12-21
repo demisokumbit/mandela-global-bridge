@@ -34,7 +34,7 @@ type Cabin = "economy" | "business";
 type Speed = "urgent" | "advance";
 
 function FlightsPage() {
-  const { t } = useI18n();
+  const { t, td } = useI18n();
   const { data } = useAppData();
   const [scope, setScope] = useState<Scope>("international");
   const [cabin, setCabin] = useState<Cabin>("economy");
@@ -166,9 +166,9 @@ function FlightsPage() {
                     <dd className="font-bold">{formatAED(q.fee)}</dd>
                   </div>
                 </div>
-                <Row icon={<Clock />} label={t("flights.duration")} value={`${formatDuration(a.durationMinutes)} · ${a.stops}`} />
-                <Row icon={<ReceiptText />} label={t("flights.cancellation")} value={a.cancellation} />
-                <Row icon={<Utensils />} label={t("flights.meals")} value={a.meals} />
+                <Row icon={<Clock />} label={t("flights.duration")} value={`${formatDuration(a.durationMinutes)} · ${td(a.stops)}`} />
+                <Row icon={<ReceiptText />} label={t("flights.cancellation")} value={td(a.cancellation)} />
+                <Row icon={<Utensils />} label={t("flights.meals")} value={td(a.meals)} />
               </dl>
               <div className="px-4 pb-4">
                 <Button

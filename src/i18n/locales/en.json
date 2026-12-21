@@ -138,7 +138,15 @@
     "rejected": "Your receipt was rejected. Please upload the correct receipt.",
     "viewInvoice": "View invoice",
     "viewManifest": "View legal trade manifest",
-    "payer": "Payer"
+    "payer": "Payer",
+    "splitTitle": "Split payment progress",
+    "paidSoFar": "Paid so far",
+    "remaining": "Remaining",
+    "amount": "Amount",
+    "splitHint": "Enter the partial amount. Remaining:",
+    "splitAmountInvalid": "Enter a valid partial amount (greater than 0).",
+    "splitAmountOver": "The amount cannot exceed the remaining balance.",
+    "submitPart": "Submit partial payment"
   },
   "invoice": {
     "title": "Digital Invoice & Booking Voucher",
@@ -750,6 +758,8 @@
     "security": "Security",
     "twoFactor": "Two-step admin login (2FA)",
     "secondCodeLabel": "Second security code",
+    "splitPayments": "Allow split (partial) payments",
+    "splitPaymentsNote": "Customers may settle the total in several partial bank transfers. Each transaction ID can be used only once, and a booking is marked paid only after the full total is verified by admin.",
     "saveSettings": "Save settings",
     "detailsLabel": "Details",
     "baseLabel": "Base cost (AED)",

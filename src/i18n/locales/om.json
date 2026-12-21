@@ -138,7 +138,15 @@
     "rejected": "Nagaheen kee didameera. Maaloo nagahee sirrii olkaa’i.",
     "viewInvoice": "Nagahee ilaali",
     "viewManifest": "Tarree daldala seera qabeessaa ilaali",
-    "payer": "Kaffalaa"
+    "payer": "Kaffalaa",
+    "splitTitle": "Kaffaltii qood-qoodaa",
+    "paidSoFar": "Kaffaltii hanga ammaa",
+    "remaining": "Kan hafaa",
+    "amount": "Hamma maallaqaa",
+    "splitHint": "Hamma kaffaltii qoodaa barreessi. Kan hafaa:",
+    "splitAmountInvalid": "Hamma kaffaltii sirrii (0 irra ol) galchi.",
+    "splitAmountOver": "Hammani kan hafaa caaluu hin qabu.",
+    "submitPart": "Kaffaltii qoodaa ergi"
   },
   "invoice": {
     "title": "Nagahee Dijitaalaa fi Ragaa Qabsiisaa",
@@ -776,6 +784,8 @@
     "security": "Nagaa dubbatto",
     "twoFactor": "Seensa lammaffaa bulchaa (2FA)",
     "secondCodeLabel": "Koodii nagaa lammaffaa",
+    "splitPayments": "Kaffaltii qood-qoodaa hayyami",
+    "splitPaymentsNote": "Maatiiwwan gaaffii tokko haala kaffaltii adda addaan baankiitti kaffaluu danda'u. ID daldalaa hundi al tokko qofa fayyadama; qabsiisaan 'kaffalame' jedhuun kaardii guutun abbaan mirkaneesse booda qofa.",
     "saveSettings": "Qindaa'ina olkoo'i",
     "detailsLabel": "Bal'ina",
     "baseLabel": "Gatii bu'uuraa (AED)",
