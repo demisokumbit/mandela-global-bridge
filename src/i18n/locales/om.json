@@ -19,7 +19,7 @@
     "official": "Appii Seeraa • Itoophiyaa & UAE",
     "ethiopia": "Itoophiyaa",
     "uae": "Dubai (UAE)",
-    "slogan": "Gabaan Bilisaa fi Haqa Qabeessa kan Mandela"
+    "slogan": "Gabaa Bilisaa fi Haqa Qabeessa"
   },
   "home": {
     "greeting": "Akkam! Baga nagaan dhuftan",
@@ -843,6 +843,87 @@
     "passportDesc": "Qajeelfama paaspoortii haaraa fi haaramma",
     "arrivalDesc": "Jireenya gara dhufuuti amanamaa AED 800–1,500",
     "tourismDesc": "Qajeelfama tourizmii Dubaayi fi akeekuu"
+  },
+  "passport": {
+    "title": "Tajaajila Paaspoortii Itoophiyaa",
+    "subtitle": "Iyyannoo haaraa fi haaramma — qajeelfama, tarree madhii fi qabsiisuu",
+    "seoTitle": "Paaspoortii Itoophiyaa Haaraa fi Haaramma — Mandela Global Bridge",
+    "seoDesc": "Qajeelfama ofiisaa paaspoortii Itoophiyaa haaraa ykn haarammaaf: qajeelfama, tarree sanadoota barbaachisaa, qabsiisuu gaaffii fi unka iyyannoo online.",
+    "scamTitle": "Akeekkachiisa farra malaammaltummaa",
+    "scamText": "Tajaajili paaspoortii Immigiireeshinii Itoophiyaa (ICS) ti. Nu sanadoota qopheessuu fi gaaffii qabsiisuu isin gargaarra — paaspoortiif kaffaltii hin fudhannu. Kaffaltii ofiisaa qofa koodii MGB kee n qofa kaffali; herrega dhuunfaa nama tokkootti hin kaffalin.",
+    "newTitle": "Paaspoortii Haaraa — Namni Kam Iyyachuu Danda'a",
+    "newSteps": [
+      "Lammiiwwan Itoophiyaa abbaa seeraa paaspoortii haaraa iyyachuu dandu. Iyyannoo ofumaan waajjira Immigiireeshinii (ICS) Addis Abebaa ykn koonsaantii Itoophiyaa biyya alaa kan jiru keessatti ta'u.",
+      "Sirna online ofiisaa ICS'n gaaffii qabsiisi, ergasii sanadoota ijaa waliin ofiiatin daataa qaamaaf dhiyeessi.",
+      "Yeroo jalqabaaf iyyatu sanada abbaa seeraa Itoophiyaa (dhugumatti dhalateef galmee ykn Kebele ID) agarsiisu qaba. Itoophiyaa alaa dhalate koonsaantii keessatti galmeefama.",
+      "Paaspoortiin waggaa 5 haaraa ETB 600 (yoo urgentiif ETB 150), kaffaltii tajaajila baankii dabalataan."
+    ],
+    "renewTitle": "Haarammaa — Maal Jijjiirama",
+    "renewSteps": [
+      "Paaspoortii kee yeroo umurriin isaa ykn jijjiirama osoo hin xumuramin waliin duuli — haaramman sirna fi kaffaltii ICS kan haaraa waliin tokkotti.",
+      "Itoophiyaa keessaa waajjira ICS kamiyyuutti, ykn biyya alaa koonsaantii/embasseetti paaspoortii dureettiin kee waliin haarammuu.",
+      "Paaspoortiin duraan waajjirichiin eegama (viizaawwan qabee ofumaan ilaali — ofchi deebifamuuf barbaade ijaa gabbarraa beeksisi).",
+      "Hojjiin yeroo Addis Abebaa guyyoota 2–3 fudhata; tajaajilli urgentiif guyyaa tokkotti ni kennama."
+    ],
+    "docsTitle": "Tarree Sanadoota Barbaachisaa",
+    "docsNewTitle": "Paaspoortii haaraaf",
+    "docsNew": [
+      "Dhugumatti dhalate Itoophiyaa ykn Kebele ID (ijaa + koppii)",
+      "Paaspoortii Itoophiyaa duraan qabame / paaspoortii tajaajilaa, yoo jiraate",
+      "Suuraa paaspoortii tokkoo, ji'a 6 keessaa waan fudhatame",
+      "Ragaa abbaa seeraa biyya alaa dhalattootaaf (galmee koonsaantii)",
+      "ID abbaa/guddaa fi hayyama da'immantoota umurii 18 gadii'f",
+      "Nagahee kaffaltii koodii MGB qabu (kaffaltii tajaajilaa)"
+    ],
+    "docsRenewTitle": "Haarammaaf",
+    "docsRenew": [
+      "Paaspoortii Itoophiyaa yeroo ammaa (jijjiiramu ykn umurrii dhufe)",
+      "Koppii fuula odeeffannoo paaspoortii fi fuula viizaa qabuu",
+      "Suuraa paaspoortii tokkoo, ji'a 6 keessaa waan fudhatame",
+      "ID Itoophiyaa ykn Kebele ID (Itoophiyaa keessatti yoo iyyatte)",
+      "Nagahee kaffaltii koodii MGB qabu (kaffaltii tajaajilaa)"
+    ],
+    "progressReady": "{done} keessaa {total} qophaa'e",
+    "apptTitle": "Qabsiisuu Gaaffii",
+    "apptText": "Iyyannoon paaspoortii ofumaan waajjira ICS ykn koonsaantii keessatti gaaffii barbaada. Waajjira dhiyoo kee filii guyyaa qabsiisi — sanadoota kee guyyaa ofiiillee kan hin hafne taasifna.",
+    "apptOffice": "Waajjira / bakka",
+    "apptDate": "Guyyaa gaaffii",
+    "apptSlots": "Yeroo filannoo",
+    "apptMorning": "Ganama (8:00–12:00)",
+    "apptAfternoon": "Booda ganama (2:00–5:00)",
+    "apptConfirm": "Gaaffii koo mirkaneessi",
+    "apptDone": "Gaaffiin gaaffii qabame. Gareen keenya yeroo WhatsApp irratti koodii MGB kee waliin ni mirkaneessina.",
+    "officeAddis": "ICS Addis Abebaa (waajjira ijaa)",
+    "officeBranch": "Waajjira kooxii ICS",
+    "officeConsulate": "Koonsaantii / Embasseetti Itoophiyaa biyya alaa",
+    "feesTitle": "Kaffaltii Ofiisaa",
+    "feeNew": "Paaspoortii haaraa (waggaa 5)",
+    "feeNewUrgent": "Paaspoortii haaraa (urgentiin)",
+    "feeNewPrice": "ETB 600",
+    "feeNewUrgentPrice": "ETB 150 (kaffaltii baankii dabalataan)",
+    "feeService": "Tajaajila qopheessuu MGB",
+    "formTitle": "Unka Iyyannoo Online",
+    "formText": "Unka kana guuti; odeeffannoo kee ilaalla, sanadoota kee qopheeffina, koodii kaffaltii kee isini ergina. Sanadooti kee hanga guututti Immigiireeshiniitti hin hiikkamu.",
+    "applyType": "Gosa iyyannoo",
+    "applyNew": "Paaspoortii haaraa",
+    "applyRenew": "Haarammaa",
+    "applyReason": "Sababa iyyannoo",
+    "reasonTravel": "Imala / hojii biyya alaa",
+    "reasonExpired": "Paaspoortiin umuriin isaa",
+    "reasonExpiring": "Paaspoortiin dhiyoo kana umuriin isaa",
+    "reasonLost": "Paaspoortii badame ykn balleeffame",
+    "appointment": "Gaaffii (waajjira fi guyyaa)",
+    "processingNote": "Yeroo hojii Immigiireeshinii Itoophiyaa (ICS) murteessa; Mandela Global Bridge miti. Paaspoortii sirni ofiisaa hin hayyamne jidduu hin diyingu galii nuti hin sodaachinu.",
+    "trackTitle": "Iyyannoo Kee Hordofi",
+    "trackText": "Unka erga guuttee ergasii kaffaltiin kee mirkanaa'e booda, ulaulaalee hunda koodii MGB kee n hordofi.",
+    "stagesTitle": "Ulaulaalee iyyannoo",
+    "stages": [
+      "Sanadoota qopheeffaman",
+      "Kaffaltiin mirkanaa'e",
+      "Gaaffiin qabsiifame",
+      "Daataa qaamaa fi hiikkame",
+      "Fudhachuuf qophaa'e"
+    ]
   },
   "gcc": {
     "approx": "Tilmaama, Saudi Arabiyaa fi Kuwwitiif. Ati AED'n kaffalta.",

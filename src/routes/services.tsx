@@ -29,6 +29,7 @@ type ServiceTo =
   | "/flights"
   | "/visa"
   | "/documents"
+  | "/passport"
   | "/jobs"
   | "/concierge"
   | "/rates"
@@ -38,7 +39,7 @@ type ServiceTo =
 
 const services: { to: ServiceTo; key: string; icon: ReactNode; descKey: string }[] = [
   { to: "/visa", key: "visa", icon: <Landmark />, descKey: "cards.visa.desc" },
-  { to: "/documents", key: "passport", icon: <PassportIcon className="size-6" />, descKey: "services.passportDesc" },
+  { to: "/passport", key: "passport", icon: <PassportIcon className="size-6" />, descKey: "services.passportDesc" },
   { to: "/flights", key: "flights", icon: <Plane />, descKey: "cards.flights.desc" },
   { to: "/cargo", key: "cargo", icon: <Boxes />, descKey: "cards.cargo.desc" },
   { to: "/concierge", key: "arrival", icon: <HandHelping />, descKey: "services.arrivalDesc" },
