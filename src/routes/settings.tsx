@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { BookOpenText, CreditCard, Languages, Settings, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
