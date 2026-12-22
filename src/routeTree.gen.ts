@@ -19,7 +19,6 @@ import { Route as FlightsRouteImport } from './routes/flights'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as MomentsRouteImport } from './routes/moments'
 import { Route as NewsRouteImport } from './routes/news'
-import { Route as PassportRouteImport } from './routes/passport'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RequestsRouteImport } from './routes/requests'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -80,11 +79,6 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PassportRoute = PassportRouteImport.update({
-  id: '/passport',
-  path: '/passport',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RatesRoute = RatesRouteImport.update({
   id: '/rates',
   path: '/rates',
@@ -142,7 +136,6 @@ export interface FileRoutesByFullPath {
   '/jobs': typeof JobsRoute
   '/moments': typeof MomentsRoute
   '/news': typeof NewsRoute
-  '/passport': typeof PassportRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
@@ -164,7 +157,6 @@ export interface FileRoutesByTo {
   '/jobs': typeof JobsRoute
   '/moments': typeof MomentsRoute
   '/news': typeof NewsRoute
-  '/passport': typeof PassportRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
@@ -187,7 +179,6 @@ export interface FileRoutesById {
   '/jobs': typeof JobsRoute
   '/moments': typeof MomentsRoute
   '/news': typeof NewsRoute
-  '/passport': typeof PassportRoute
   '/rates': typeof RatesRoute
   '/requests': typeof RequestsRoute
   '/services': typeof ServicesRoute
@@ -211,7 +202,6 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/moments'
     | '/news'
-    | '/passport'
     | '/rates'
     | '/requests'
     | '/services'
@@ -233,7 +223,6 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/moments'
     | '/news'
-    | '/passport'
     | '/rates'
     | '/requests'
     | '/services'
@@ -255,7 +244,6 @@ export interface FileRouteTypes {
     | '/jobs'
     | '/moments'
     | '/news'
-    | '/passport'
     | '/rates'
     | '/requests'
     | '/services'
@@ -278,7 +266,6 @@ export interface RootRouteChildren {
   JobsRoute: typeof JobsRoute
   MomentsRoute: typeof MomentsRoute
   NewsRoute: typeof NewsRoute
-  PassportRoute: typeof PassportRoute
   RatesRoute: typeof RatesRoute
   RequestsRoute: typeof RequestsRoute
   ServicesRoute: typeof ServicesRoute
@@ -362,13 +349,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/passport': {
-      id: '/passport'
-      path: '/passport'
-      fullPath: '/passport'
-      preLoaderRoute: typeof PassportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rates': {
       id: '/rates'
       path: '/rates'
@@ -446,7 +426,6 @@ const rootRouteChildren: RootRouteChildren = {
   JobsRoute: JobsRoute,
   MomentsRoute: MomentsRoute,
   NewsRoute: NewsRoute,
-  PassportRoute: PassportRoute,
   RatesRoute: RatesRoute,
   RequestsRoute: RequestsRoute,
   ServicesRoute: ServicesRoute,
